@@ -15,7 +15,7 @@ With your site beside local `arcane_lexicon` and `arcane_jaspr` checkouts:
 
 ```yaml
 dependencies:
-  jaspr: ^0.23.1
+  jaspr: ^0.23.5
   arcane_lexicon:
     path: ../arcane_lexicon
   arcane_jaspr_shadcn:

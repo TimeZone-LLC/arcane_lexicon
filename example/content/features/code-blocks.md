@@ -11,7 +11,7 @@ author: Arcane Arts
 date: 2025-01-11
 ---
 
-Code blocks are automatically syntax highlighted using Highlight.js. Hover over any code block to see the **copy button** in the top-right corner.
+Code blocks are automatically syntax highlighted using the bundled Highlight.js 11.12.0 assets. Hover over any code block to see the **copy button** in the top-right corner.
 
 > [!TIP]
 > Click the copy icon to copy code to your clipboard. The icon changes to a checkmark for 2 seconds to confirm.
@@ -79,3 +79,5 @@ cd example && jaspr serve
 - HTML
 - CSS
 - Markdown
+
+The site serves Highlight.js and the configured language grammars from its own origin. Pages without code blocks skip those requests. Set `SiteConfig.highlightLanguages` to the extra grammar names your content uses.

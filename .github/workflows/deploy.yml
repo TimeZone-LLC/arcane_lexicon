@@ -34,15 +34,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Dart
         uses: dart-lang/setup-dart@v1
         with:
-          sdk: stable
+          sdk: 3.13.7
 
       - name: Checkout arcane_jaspr dependency
-        run: git clone --depth 1 https://github.com/ArcaneArts/arcane_jaspr.git ../arcane_jaspr
+        env:
+          ARCANE_REVISION: ${{ github.event.client_payload.arcane_jaspr_sha }}
+        run: |
+          git clone --depth 1 https://github.com/TimeZone-LLC/arcane_jaspr.git ../arcane_jaspr
+          if [[ -n "$ARCANE_REVISION" ]]; then
+            [[ "$ARCANE_REVISION" =~ ^[0-9a-f]{40}$ ]]
+            git -C ../arcane_jaspr fetch --depth 1 origin "$ARCANE_REVISION"
+            git -C ../arcane_jaspr checkout --detach FETCH_HEAD
+          fi
 
       - name: Install package dependencies
         run: dart pub get
@@ -58,11 +66,14 @@ jobs:
         run: dart pub get
 
       - name: Install jaspr CLI
-        run: dart pub global activate jaspr_cli
+        run: dart pub global activate jaspr_cli 0.23.5
 
       - name: Build static site
         working-directory: example
         run: dart pub global run jaspr_cli:jaspr build --dart-define=BASE_URL=/arcane_lexicon
+
+      - name: Extract shared palette styles
+        run: node tool/extract_theme_css.mjs example/build/jaspr
 
       - name: Install browser policy runner
         working-directory: tool/browser_policy
@@ -94,6 +105,11 @@ jobs:
           ARCANE_LEXICON_DOCS_URL=http://127.0.0.1:41738/arcane_lexicon \
             npm --prefix tool/browser_policy run audit
 
+      - name: Record documentation revisions
+        run: |
+          jq -n --arg arcane_lexicon "$GITHUB_SHA" --arg arcane_jaspr "$(git -C "$GITHUB_WORKSPACE/../arcane_jaspr" rev-parse HEAD)" \
+            '{arcane_lexicon: $arcane_lexicon, arcane_jaspr: $arcane_jaspr}' > example/build/jaspr/revisions.json
+
       - name: Add .nojekyll
         working-directory: example
         run: touch build/jaspr/.nojekyll
@@ -103,10 +119,10 @@ jobs:
         run: cp build/jaspr/index.html build/jaspr/404.html
 
       - name: Setup Pages
-        uses: actions/configure-pages@v4
+        uses: actions/configure-pages@v6
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: example/build/jaspr
 
@@ -119,4 +135,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

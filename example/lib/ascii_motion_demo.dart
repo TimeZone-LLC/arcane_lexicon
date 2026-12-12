@@ -75,7 +75,7 @@ class _AsciiMotionDemoState extends State<AsciiMotionDemo> {
             },
           ),
           dom.div(<Widget>[
-            Button.outline(
+            Button.ghost(
               label: _paused ? 'Resume motion' : 'Pause motion',
               attributes: <String, String>{
                 'aria-pressed': '$_paused',

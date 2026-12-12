@@ -636,6 +636,11 @@ try {
   });
   try {
     await verifyDeploymentAssets(deploymentPage);
+    const origin = new URL(baseUrl).origin;
+    await deploymentPage.route('**/*', route => new URL(route.request().url()).origin === origin
+      ? route.continue() : route.abort());
+    await loadRoute(deploymentPage, '/features/code-blocks');
+    await deploymentPage.locator('.kb-style-slot-active .prose pre code.language-dart .hljs-keyword').first().waitFor();
   } catch (error) {
     failures.push(`deployment assets: ${error.message}`);
   }

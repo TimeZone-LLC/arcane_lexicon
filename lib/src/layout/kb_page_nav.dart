@@ -1,5 +1,6 @@
 import 'package:arcane_jaspr/arcane_jaspr.dart';
 import 'package:arcane_jaspr/html.dart' show ArcaneDiv, ArcaneLink;
+import 'package:arcane_jaspr/web.dart' as dom;
 import 'package:arcane_lexicon/src/config/site_config.dart';
 import 'package:arcane_lexicon/src/icons/kb_icon.dart';
 import 'package:arcane_lexicon/src/navigation/nav_builder.dart';
@@ -54,124 +55,44 @@ class KBPageNav extends StatelessWidget {
       return const ArcaneDiv(children: []);
     }
 
-    return ArcaneDiv(
-      classes: <String>['kb-page-nav-section'],
-      styles: const ArcaneStyleData(
-        margin: MarginPreset.topXl,
-        padding: PaddingPreset.topLg,
-      ),
-      children: [
-        const ArcaneDiv(
-          classes: <String>['kb-section-divider'],
-          children: <Widget>[],
-        ),
-        ArcaneDiv(
-          classes: <String>['kb-page-nav'],
-          styles: const ArcaneStyleData(
-            display: Display.flex,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            gap: Gap.lg,
-          ),
-          children: <Widget>[
-            // Previous link
-            if (prevPage != null)
-              ArcaneLink(
-                href: config.fullPath(prevPage.path),
-                classes: <String>['kb-page-nav-link kb-page-nav-prev'],
-                styles: const ArcaneStyleData(
-                  display: Display.flex,
-                  flexDirection: FlexDirection.column,
-                  gap: Gap.xs,
-                  padding: PaddingPreset.md,
-                  flex: FlexPreset.expand,
-                  textDecoration: TextDecoration.none,
-                ),
-                child: Column(
-                  spacing: 4,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Row(
-                      spacing: 4,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        KBIcon.build('arrow-left', size: IconSize.sm),
-                        const ArcaneDiv(
-                          styles: ArcaneStyleData(
-                            fontSize: FontSize.sm,
-                            textColor: TextColor.mutedForeground,
-                          ),
-                          children: [Text('Previous')],
-                        ),
-                      ],
-                    ),
-                    ArcaneDiv(
-                      styles: const ArcaneStyleData(
-                        fontWeight: FontWeight.w500,
-                        textColor: TextColor.primary,
-                      ),
-                      children: [Text(prevPage.title)],
-                    ),
-                  ],
-                ),
-              )
-            else
-              const ArcaneDiv(
-                classes: <String>['kb-page-nav-spacer'],
-                styles: ArcaneStyleData(flex: FlexPreset.expand),
-                children: [],
-              ),
+    return dom.nav(
+      classes: 'kb-page-nav',
+      attributes: const <String, String>{
+        'aria-label': 'Previous and next page',
+      },
+      <Widget>[
+        if (prevPage != null) _link(prevPage, next: false),
+        if (nextPage != null) _link(nextPage, next: true),
+      ],
+    );
+  }
 
-            // Next link
-            if (nextPage != null)
-              ArcaneLink(
-                href: config.fullPath(nextPage.path),
-                classes: <String>['kb-page-nav-link kb-page-nav-next'],
-                styles: const ArcaneStyleData(
-                  display: Display.flex,
-                  flexDirection: FlexDirection.column,
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  gap: Gap.xs,
-                  padding: PaddingPreset.md,
-                  flex: FlexPreset.expand,
-                  textAlign: TextAlign.right,
-                  textDecoration: TextDecoration.none,
-                ),
-                child: Column(
-                  spacing: 4,
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Row(
-                      spacing: 4,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        const ArcaneDiv(
-                          styles: ArcaneStyleData(
-                            fontSize: FontSize.sm,
-                            textColor: TextColor.mutedForeground,
-                          ),
-                          children: [Text('Next')],
-                        ),
-                        KBIcon.build('arrow-right', size: IconSize.sm),
-                      ],
-                    ),
-                    ArcaneDiv(
-                      styles: const ArcaneStyleData(
-                        fontWeight: FontWeight.w500,
-                        textColor: TextColor.primary,
-                      ),
-                      children: [Text(nextPage.title)],
-                    ),
-                  ],
-                ),
-              )
-            else
-              const ArcaneDiv(
-                classes: <String>['kb-page-nav-spacer'],
-                styles: ArcaneStyleData(flex: FlexPreset.expand),
-                children: [],
-              ),
-          ],
-        ),
+  /// One bordered card; the whole card is the link and the arrow sits on
+  /// the outer side.
+  Widget _link(PageNavLink page, {required bool next}) {
+    Widget arrow = dom.span(
+      classes: 'kb-page-nav-arrow',
+      attributes: const <String, String>{'aria-hidden': 'true'},
+      <Widget>[
+        KBIcon.build(next ? 'arrow-right' : 'arrow-left', size: IconSize.sm),
+      ],
+    );
+    return dom.a(
+      href: config.fullPath(page.path),
+      classes:
+          'kb-page-nav-link ${next ? 'kb-page-nav-next' : 'kb-page-nav-prev'}',
+      attributes: <String, String>{'rel': next ? 'next' : 'prev'},
+      <Widget>[
+        if (!next) arrow,
+        dom.span(classes: 'kb-page-nav-text', <Widget>[
+          dom.span(classes: 'kb-page-nav-label', <Widget>[
+            Widget.text(next ? 'Next' : 'Previous'),
+          ]),
+          dom.span(classes: 'kb-page-nav-title', <Widget>[
+            Widget.text(page.title),
+          ]),
+        ]),
+        if (next) arrow,
       ],
     );
   }

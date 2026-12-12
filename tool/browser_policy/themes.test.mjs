@@ -98,13 +98,14 @@ async function verifyMotion(page, dark) {
     (element) => getComputedStyle(element).animationPlayState,
   ), 'paused');
   assert.equal(await demo.locator('[data-ascii-replay-control]').isDisabled(), true);
-  const pausedTransform = await track.evaluate(
-    (element) => getComputedStyle(element).transform,
-  );
+  const pausedFrame = await track.evaluate(async element => {
+    const animation = element.getAnimations()[0];
+    await animation.ready;
+    return animation.currentTime;
+  });
   await page.waitForTimeout(100);
-  assert.equal(await track.evaluate(
-    (element) => getComputedStyle(element).transform,
-  ), pausedTransform, 'Pausing must hold the orbit in place');
+  assert.equal(await track.evaluate(element => element.getAnimations()[0].currentTime),
+    pausedFrame, 'Pausing must hold the orbit in place');
 
   await pause.click();
   await page.waitForFunction(() => document.querySelector(

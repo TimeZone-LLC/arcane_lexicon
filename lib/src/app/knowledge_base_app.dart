@@ -2,16 +2,22 @@ import 'dart:io' as io;
 
 import 'package:arcane_jaspr/arcane_jaspr.dart' hide ReadingTimeExtension;
 import 'package:jaspr_content/jaspr_content.dart';
+import 'package:jaspr_content/theme.dart' show ContentTheme;
 import 'package:yaml/yaml.dart';
 
 import '../config/site_config.dart';
 import '../navigation/nav_builder.dart';
 import '../layout/kb_layout.dart';
 import '../scripts/kb_scripts.dart';
+import '../components/kb_section_index.dart';
 import '../components/rich_markdown_components.dart';
 import '../extensions/reading_time_extension.dart';
 import '../extensions/callout_extension.dart';
 import '../extensions/media_extension.dart';
+import '../extensions/content_title_extension.dart';
+import '../extensions/heading_anchors_extension.dart';
+import '../extensions/table_scroll_extension.dart';
+import '../extensions/nested_links_extension.dart';
 import '../utils/search_index_generator.dart';
 
 export '../layout/kb_layout.dart' show DemoBuilder;
@@ -95,6 +101,9 @@ class KnowledgeBaseApp {
       basePath: config.baseUrl,
       stylesheetOptions: stylesheetOptions,
       defaultStylesheetId: _defaultStylesheetId(stylesheet, stylesheetOptions),
+      themeMode: config.defaultTheme,
+      rememberThemeMode: config.themeToggleEnabled,
+      highlightLanguages: config.highlightLanguages,
     );
 
     // Create layout
@@ -109,15 +118,20 @@ class KnowledgeBaseApp {
 
     // Default extensions for markdown processing
     final List<PageExtension> defaultExtensions = <PageExtension>[
+      const ContentTitleExtension(),
       const MediaExtension(),
       const CalloutExtension(),
-      HeadingAnchorsExtension(),
+      const KBNestedLinksExtension(),
+      const KBHeadingAnchorsExtension(),
+      const KBTableScrollExtension(),
       const TableOfContentsExtension(),
       const ReadingTimeExtension(),
     ];
 
-    final List<CustomComponent> defaultComponents =
-        KBRichMarkdownComponents.defaults();
+    final List<CustomComponent> defaultComponents = <CustomComponent>[
+      ...KBRichMarkdownComponents.defaults(),
+      KBSectionIndexComponent(config: config, manifest: manifest),
+    ];
 
     return _contentApp(
       config: config,
@@ -165,6 +179,9 @@ class KnowledgeBaseApp {
       basePath: config.baseUrl,
       stylesheetOptions: stylesheetOptions,
       defaultStylesheetId: _defaultStylesheetId(stylesheet, stylesheetOptions),
+      themeMode: config.defaultTheme,
+      rememberThemeMode: config.themeToggleEnabled,
+      highlightLanguages: config.highlightLanguages,
     );
 
     // Create layout
@@ -179,15 +196,20 @@ class KnowledgeBaseApp {
 
     // Default extensions for markdown processing
     final List<PageExtension> defaultExtensions = <PageExtension>[
+      const ContentTitleExtension(),
       const MediaExtension(),
       const CalloutExtension(),
-      HeadingAnchorsExtension(),
+      const KBNestedLinksExtension(),
+      const KBHeadingAnchorsExtension(),
+      const KBTableScrollExtension(),
       const TableOfContentsExtension(),
       const ReadingTimeExtension(),
     ];
 
-    final List<CustomComponent> defaultComponents =
-        KBRichMarkdownComponents.defaults();
+    final List<CustomComponent> defaultComponents = <CustomComponent>[
+      ...KBRichMarkdownComponents.defaults(),
+      KBSectionIndexComponent(config: config, manifest: manifest),
+    ];
 
     return _contentApp(
       config: config,
@@ -253,11 +275,17 @@ class KnowledgeBaseApp {
         dataLoaders: <DataLoader>[
           FilesystemDataLoader('${config.contentDirectory}/_data'),
           MemoryDataLoader(<String, Object?>{
-            'site': <String, Object?>{'base': _documentBase(config.baseUrl)},
+            'site': <String, Object?>{
+              'base': _documentBase(config.baseUrl),
+              'lang': config.language,
+            },
           }),
         ],
         parsers: const <PageParser>[MarkdownParser()],
         layouts: <PageLayout>[layout],
+        // The Arcane stylesheet owns every token; the default content theme
+        // would add a second, light :root palette.
+        theme: const ContentTheme.none(),
         extensions: extensions,
         components: components,
       ),

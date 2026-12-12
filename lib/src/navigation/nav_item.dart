@@ -33,7 +33,7 @@ class NavItem {
   /// Optional date from frontmatter (e.g., publication date).
   final String? date;
 
-  /// File last modified timestamp (ISO 8601 string).
+  /// Last update date from the `updated` frontmatter key (ISO 8601).
   final String? lastModified;
 
   const NavItem({

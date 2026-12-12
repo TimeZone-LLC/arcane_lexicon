@@ -86,7 +86,7 @@ same Arcane Jaspr checkout:
 
 ```yaml
 dependencies:
-  jaspr: ^0.23.1
+  jaspr: ^0.23.5
   arcane_lexicon:
     path: ../arcane_lexicon
   arcane_jaspr_shadcn:
@@ -245,3 +245,7 @@ The package examples and matching reference docs live in:
 ## License
 
 GPL-3.0
+
+### Static hosting
+
+Build the example with Dart 3.13.7 and Jaspr CLI 0.23.5. From the repository root, run `node tool/extract_theme_css.mjs example/build/jaspr` after the Jaspr build. The initial theme stays inline and alternate palettes share cacheable stylesheets across pages.

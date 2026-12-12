@@ -6,11 +6,11 @@ import 'package:arcane_lexicon/src/config/site_config.dart';
 class KBIcons {
   /// Copy icon (Lucide copy)
   static const String copy = '''
-<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>''';
+<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>''';
 
   /// Check icon for copied state (Lucide check)
   static const String check = '''
-<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>''';
+<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>''';
 }
 
 /// Configuration constants for scripts.
@@ -18,7 +18,6 @@ class KBScriptConfig {
   static const int maxSearchResults = 10;
   static const int minSearchQueryLength = 2;
   static const int copyFeedbackTimeout = 2000;
-  static const String defaultThemeMode = 'dark';
 }
 
 /// Generates client-side JavaScript for the knowledge base.
@@ -28,12 +27,41 @@ class KBScripts {
   final String defaultStylesheetId;
   final bool paletteSwitcherEnabled;
 
+  /// Mode used when no stored preference applies.
+  final KBThemeMode themeMode;
+
+  /// Whether a mode stored by the theme toggle overrides [themeMode]. Sites
+  /// without a toggle pass false so an old stored preference cannot apply.
+  final bool rememberThemeMode;
+
+  /// highlight.js grammars loaded next to the common bundle.
+  final List<String> highlightLanguages;
+
   const KBScripts({
     this.basePath = '',
     this.stylesheetOptions = const <KBStylesheetOption>[],
     this.defaultStylesheetId = '',
     this.paletteSwitcherEnabled = false,
+    this.themeMode = KBThemeMode.dark,
+    this.rememberThemeMode = true,
+    this.highlightLanguages = const <String>['dart'],
   });
+
+  /// JavaScript function `resolveThemeMode()` returning 'dark' or 'light'.
+  String _resolveThemeModeFunction() =>
+      '''
+function resolveThemeMode() {
+  var stored = null;
+  if ($rememberThemeMode) {
+    try { stored = localStorage.getItem('arcane-theme-mode'); } catch (e) {}
+  }
+  var mode = stored === 'dark' || stored === 'light' ? stored : '${themeMode.name}';
+  if (mode === 'system') {
+    mode = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  }
+  return mode;
+}
+''';
 
   /// Generate the complete knowledge base scripts.
   String generate() {
@@ -82,7 +110,8 @@ class KBScripts {
     String fallbackStylesheetId = _fallbackStylesheetId();
     return '''
 (function() {
-  var mode = localStorage.getItem('arcane-theme-mode') || '${KBScriptConfig.defaultThemeMode}';
+  ${_resolveThemeModeFunction()}
+  var mode = resolveThemeMode();
   var stylesheetOptions = $stylesheetJson;
   var stylesheetId = localStorage.getItem('arcane-stylesheet-id') || '$fallbackStylesheetId';
   if (stylesheetOptions.length && !stylesheetOptions.some(function(option) { return option.id === stylesheetId; })) {
@@ -214,11 +243,12 @@ class KBScripts {
 ''';
   }
 
-  static String _themeUtilities() =>
+  String _themeUtilities() =>
       '''
 // ===== THEME UTILITIES =====
+${_resolveThemeModeFunction()}
 function getCurrentMode() {
-  return localStorage.getItem('arcane-theme-mode') || '${KBScriptConfig.defaultThemeMode}';
+  return resolveThemeMode();
 }
 function updateClasses() {
   var mode = getCurrentMode();
@@ -234,7 +264,7 @@ function updateClasses() {
   }
 }
 function setMode(mode) {
-  localStorage.setItem('arcane-theme-mode', mode);
+  try { localStorage.setItem('arcane-theme-mode', mode); } catch (e) {}
   updateClasses();
   updateModeToggleIcon(mode);
   if (typeof notifyStylesheetChanged === 'function') {
@@ -547,10 +577,43 @@ document.addEventListener('change', function(e) {
     return closed;
   }
 
+  // Sidebar titles are searchable at once; search-index.json adds each
+  // page's description and opening text when it arrives.
+  var fullIndex = null;
+  var fullIndexRequest = null;
+
+  function loadFullIndex() {
+    if (fullIndexRequest) return fullIndexRequest;
+    fullIndexRequest = fetch(basePath + '/search-index.json', { credentials: 'same-origin' })
+      .then(function(response) {
+        if (!response.ok) throw new Error('search_index_unavailable');
+        return response.json();
+      })
+      .then(function(data) {
+        var entries = data && Array.isArray(data.entries) ? data.entries : [];
+        fullIndex = entries.map(function(entry) {
+          return {
+            title: entry.title || '',
+            href: entry.path || '/',
+            category: entry.category || '',
+            description: entry.description || '',
+            title_lc: (entry.title || '').toLowerCase(),
+            body_lc: ((entry.description || '') + ' ' + (entry.excerpt || '')).toLowerCase()
+          };
+        });
+        return fullIndex;
+      })
+      .catch(function() {
+        return null;
+      });
+    return fullIndexRequest;
+  }
+
   function buildSearchIndex(scope) {
+    if (fullIndex) return fullIndex;
     var searchIndex = [];
     scope.querySelectorAll('.sidebar-link').forEach(function(link) {
-      var text = link.textContent.trim();
+      var text = link.getAttribute('data-kb-title') || link.textContent.trim();
       var href = link.getAttribute('href');
       if (text && href) {
         var parts = href.split('/');
@@ -560,7 +623,8 @@ document.addEventListener('change', function(e) {
           title: text,
           href: href,
           category: category,
-          searchText: text.toLowerCase()
+          title_lc: text.toLowerCase(),
+          body_lc: ''
         });
       }
     });
@@ -586,10 +650,35 @@ document.addEventListener('change', function(e) {
     return state;
   }
 
+  // Every word of the query must appear; title matches rank first.
   function filterSearchResults(state, query) {
-    return state.searchIndex.filter(function(item) {
-      return item.searchText.includes(query);
-    }).slice(0, ${KBScriptConfig.maxSearchResults});
+    var words = query.split(/\\s+/).filter(Boolean);
+    var scored = [];
+    state.searchIndex.forEach(function(item) {
+      var haystack = item.title_lc + ' ' + item.body_lc;
+      for (var i = 0; i < words.length; i++) {
+        if (haystack.indexOf(words[i]) === -1) return;
+      }
+      var score = item.title_lc.indexOf(query) === 0 ? 0
+          : item.title_lc.indexOf(query) !== -1 ? 1
+          : words.every(function(word) { return item.title_lc.indexOf(word) !== -1; }) ? 2
+          : 3;
+      scored.push({ item: item, score: score });
+    });
+    scored.sort(function(a, b) { return a.score - b.score; });
+    return scored.slice(0, ${KBScriptConfig.maxSearchResults}).map(function(entry) {
+      return entry.item;
+    });
+  }
+
+  function runSearch(input) {
+    var state = refreshState(input);
+    var query = input.value.toLowerCase().trim();
+    if (query.length < ${KBScriptConfig.minSearchQueryLength}) {
+      hideResults(input);
+      return;
+    }
+    showResults(input, filterSearchResults(state, query));
   }
 
   function updateHighlight(input) {
@@ -597,11 +686,13 @@ document.addEventListener('change', function(e) {
     var state = stateForInput(input);
     if (!searchResults) return;
     var items = searchResults.querySelectorAll('a[data-index]');
+    input.removeAttribute('aria-activedescendant');
     items.forEach(function(item, i) {
       var selected = i === state.selectedIndex;
       item.classList.toggle('is-selected', selected);
       item.setAttribute('aria-selected', selected ? 'true' : 'false');
       if (selected) {
+        input.setAttribute('aria-activedescendant', item.id);
         item.scrollIntoView({ block: 'nearest' });
       }
     });
@@ -614,6 +705,7 @@ document.addEventListener('change', function(e) {
     state.currentResults = results;
     state.selectedIndex = -1;
     searchResults.replaceChildren();
+    input.removeAttribute('aria-activedescendant');
     searchResults.hidden = false;
     searchResults.style.display = 'block';
     input.setAttribute('aria-expanded', 'true');
@@ -632,6 +724,7 @@ document.addEventListener('change', function(e) {
       link.className = 'kb-search-result';
       link.href = fullHref;
       link.dataset.index = String(index);
+      link.id = searchResults.id + '-option-' + index;
       link.setAttribute('role', 'option');
       link.setAttribute('aria-selected', 'false');
 
@@ -644,6 +737,13 @@ document.addEventListener('change', function(e) {
       category.className = 'kb-search-result-category';
       category.textContent = item.category;
       link.appendChild(category);
+
+      if (item.description) {
+        var description = document.createElement('div');
+        description.className = 'kb-search-result-description';
+        description.textContent = item.description;
+        link.appendChild(description);
+      }
 
       link.addEventListener('mouseenter', function() {
         state.selectedIndex = parseInt(this.dataset.index, 10);
@@ -660,6 +760,7 @@ document.addEventListener('change', function(e) {
     searchResults.style.display = 'none';
     searchResults.hidden = true;
     input.setAttribute('aria-expanded', 'false');
+    input.removeAttribute('aria-activedescendant');
     state.selectedIndex = -1;
     state.currentResults = [];
   }
@@ -695,19 +796,18 @@ document.addEventListener('change', function(e) {
     input.setAttribute('aria-expanded', 'false');
 
     input.addEventListener('input', function() {
-      var state = refreshState(this);
-      var query = this.value.toLowerCase().trim();
-      if (query.length < ${KBScriptConfig.minSearchQueryLength}) {
-        hideResults(this);
-        return;
-      }
-      showResults(this, filterSearchResults(state, query));
+      runSearch(this);
     });
 
     input.addEventListener('focus', function() {
-      var state = refreshState(this);
-      if (this.value.length >= ${KBScriptConfig.minSearchQueryLength}) {
-        showResults(this, filterSearchResults(state, this.value.toLowerCase().trim()));
+      var focusedInput = this;
+      if (!fullIndex) {
+        loadFullIndex().then(function(index) {
+          if (index && document.activeElement === focusedInput) runSearch(focusedInput);
+        });
+      }
+      if (this.value.trim().length >= ${KBScriptConfig.minSearchQueryLength}) {
+        runSearch(this);
       }
     });
 
@@ -725,12 +825,18 @@ document.addEventListener('change', function(e) {
       var key = e.key;
       var state = stateForInput(this);
 
+      // Focus stays in the field: the first Escape closes the results, the
+      // next one clears the query.
       if (key === 'Escape') {
         e.preventDefault();
         e.stopPropagation();
-        hideResults(this);
-        closeCommandDrawer(this);
-        this.blur();
+        if (isResultsVisible(this)) {
+          hideResults(this);
+        } else if (this.value) {
+          this.value = '';
+        } else {
+          closeCommandDrawer(this);
+        }
         return;
       }
 
@@ -792,7 +898,9 @@ document.addEventListener('change', function(e) {
           e.stopPropagation();
           hideResults(input);
           closeCommandDrawer(input);
-          input.blur();
+          if (input.closest('[data-kb-search]').contains(document.activeElement)) {
+            input.focus();
+          }
         }
       });
       if (closedDrawer) {
@@ -886,7 +994,13 @@ document.addEventListener('change', function(e) {
       try {
         var linkUrl = new URL(link.href, window.location.origin);
         var linkPath = normalizePath(linkUrl.pathname);
-        link.classList.toggle('active', linkPath === targetPath);
+        var isActive = linkPath === targetPath;
+        link.classList.toggle('active', isActive);
+        if (isActive) {
+          link.setAttribute('aria-current', 'page');
+        } else {
+          link.removeAttribute('aria-current');
+        }
       } catch (_) {}
     });
   }
@@ -912,7 +1026,11 @@ document.addEventListener('change', function(e) {
     var currentSlots = document.querySelectorAll('[data-kb-style-slot]');
     if (nextSlots.length && currentSlots.length === nextSlots.length) {
       for (var i = 0; i < currentSlots.length; i++) {
+        var oldSidebar = currentSlots[i].querySelector('.kb-sidebar');
+        var sidebarScroll = oldSidebar ? oldSidebar.scrollTop : 0;
         currentSlots[i].replaceWith(nextSlots[i]);
+        var newSidebar = nextSlots[i].querySelector('.kb-sidebar');
+        if (newSidebar) newSidebar.scrollTop = sidebarScroll;
       }
       updateStylesheetClasses();
       updateStylesheetSelect(getCurrentStylesheetId());
@@ -923,6 +1041,27 @@ document.addEventListener('change', function(e) {
       return true;
     }
     return false;
+  }
+
+  var headMetadataSelector = 'meta[name="description"], link[rel="canonical"], ' +
+      'meta[property^="og:"], meta[name^="twitter:"]';
+
+  function syncHeadMetadata(nextDocument) {
+    document.head.querySelectorAll(headMetadataSelector).forEach(function(node) {
+      node.remove();
+    });
+    nextDocument.head.querySelectorAll(headMetadataSelector).forEach(function(node) {
+      document.head.appendChild(node.cloneNode(true));
+    });
+  }
+
+  // Moves focus to the new page title so keyboard and screen reader users
+  // start reading the page that just loaded.
+  function focusPageHeading() {
+    var heading = getActiveKbSlot().querySelector('.kb-main-area h1');
+    if (!heading) return;
+    heading.setAttribute('tabindex', '-1');
+    heading.focus({ preventScroll: true });
   }
 
   function navigateTo(href, pushHistory) {
@@ -1003,16 +1142,7 @@ document.addEventListener('change', function(e) {
           document.title = nextDocument.title;
         }
 
-        var nextDescription = nextDocument.querySelector('meta[name="description"]');
-        var currentDescription = document.querySelector('meta[name="description"]');
-        if (nextDescription && currentDescription) {
-          currentDescription.setAttribute(
-            'content',
-            nextDescription.getAttribute('content') || '',
-          );
-        } else if (nextDescription && !currentDescription) {
-          document.head.appendChild(nextDescription.cloneNode(true));
-        }
+        syncHeadMetadata(nextDocument);
 
         if (pushHistory) {
           history.pushState({ href: destination.href }, '', destination.href);
@@ -1021,6 +1151,7 @@ document.addEventListener('change', function(e) {
 
         if (!destination.hash) {
           window.scrollTo({ top: 0, behavior: 'auto' });
+          focusPageHeading();
         } else {
           var anchorTarget = document.getElementById(destination.hash.substring(1));
           if (anchorTarget) {
@@ -1102,7 +1233,10 @@ proseBlocks.forEach(function(pre) {
   wrapper.className = 'code-block-wrapper';
   pre.parentNode.insertBefore(wrapper, pre);
   wrapper.appendChild(pre);
-  pre.style.paddingRight = '50px';
+
+  var actions = document.createElement('div');
+  actions.className = 'code-block-actions';
+  wrapper.appendChild(actions);
 
   var copyBtn = document.createElement('button');
   copyBtn.className = 'copy-code-btn';
@@ -1111,7 +1245,7 @@ proseBlocks.forEach(function(pre) {
   copyBtn.setAttribute('title', 'Copy code');
   copyBtn.setAttribute('aria-live', 'polite');
   copyBtn.innerHTML = copyIconSvg;
-  wrapper.appendChild(copyBtn);
+  actions.appendChild(copyBtn);
 
   copyBtn.onclick = function(e) {
     e.preventDefault();
@@ -1153,107 +1287,74 @@ proseBlocks.forEach(function(pre) {
 });
 ''';
 
-  static String _syntaxHighlighting() => '''
+  /// Loads highlight.js only on pages that have code blocks, after the page
+  /// is interactive, so pages without code never request it.
+  String _syntaxHighlighting() =>
+      '''
 // ===== SYNTAX HIGHLIGHTING =====
 (function() {
-  if (window.__kbSyntaxHighlightInitialized) return;
-  window.__kbSyntaxHighlightInitialized = true;
+  if (window.__kbHighlightCode) {
+    window.__kbHighlightCode();
+    return;
+  }
+  var assetRoot = ${jsonEncode('${basePath.replaceFirst(RegExp(r'/$'), '')}/packages/arcane_lexicon/highlight/')};
+  var extraLanguages = ${jsonEncode(highlightLanguages)};
+  var defaultLanguage = extraLanguages.length ? extraLanguages[0] : 'plaintext';
+  var loading = null;
 
-  var maxRetries = 30;
-  var retryDelayMs = 60;
-  var highlightAttribute = 'data-kb-highlighted';
-  var languageClasses = ['dart', 'javascript', 'yaml', 'bash', 'json', 'html', 'css'];
-
-  function hasLanguageClass(className) {
-    if (!className) return false;
-    return className.split(' ').some(function(token) {
-      return token === 'language-dart' ||
-             token === 'language-javascript' ||
-             token === 'language-yaml' ||
-             token === 'language-bash' ||
-             token === 'language-json' ||
-             token === 'language-html' ||
-             token === 'language-css' ||
-             token === 'language-js' ||
-             token === 'language-shell' ||
-             token === 'language-sh';
+  function loadScript(src) {
+    return new Promise(function(resolve, reject) {
+      var script = document.createElement('script');
+      script.src = src;
+      script.async = false;
+      script.onload = resolve;
+      script.onerror = reject;
+      document.head.appendChild(script);
     });
   }
 
-  function normalizeLanguageClasses(block) {
-    if (block.getAttribute(highlightAttribute) === '1') return;
-    var className = block.className || '';
-    if (!hasLanguageClass(className) &&
-        className.indexOf('language-') === -1) {
-      block.classList.add('language-dart');
-      return;
+  function loadHighlighter() {
+    if (!loading) {
+      loading = loadScript(assetRoot + 'highlight.min.js').then(function() {
+        return Promise.all(extraLanguages.map(function(language) {
+          if (!/^[a-z0-9_-]+\$/i.test(language) || hljs.getLanguage(language)) return;
+          return loadScript(assetRoot + 'languages/' + language + '.min.js').catch(function() {});
+        }));
+      }).catch(function(error) {
+        loading = null;
+        throw error;
+      });
     }
-    if (!hasLanguageClass(className) && className.indexOf('language-') !== -1) {
-      var classes = className.trim().split(/\\s+/);
-      var languageClass = null;
-      for (var i = 0; i < classes.length; i++) {
-        if (classes[i].indexOf('language-') === 0) {
-          languageClass = classes[i];
-          break;
-        }
-      }
-      if (!languageClass) return;
-      if (languageClass === 'language-js' || languageClass === 'language-shell') {
-        block.classList.remove(languageClass);
-        block.classList.add(languageClass.replace('language-js', 'language-javascript'));
-      }
-    }
+    return loading;
+  }
+
+  function pendingBlocks() {
+    return Array.prototype.filter.call(document.querySelectorAll('.prose pre code'), function(block) {
+      return block.getAttribute('data-kb-highlighted') !== '1';
+    });
   }
 
   function highlight() {
-    if (typeof hljs === 'undefined' || typeof hljs.highlightElement !== 'function') {
-      return false;
-    }
-
-    hljs.configure({
-      ignoreUnescapedHTML: true,
-      languages: languageClasses,
-    });
-
-    document.querySelectorAll('pre code').forEach(function(block) {
-      normalizeLanguageClasses(block);
-      if (block.getAttribute(highlightAttribute) === '1') return;
-      if (block.className.indexOf('hljs-') !== -1) return;
-      hljs.highlightElement(block);
-      block.setAttribute(highlightAttribute, '1');
-    });
-
-    return true;
+    if (!pendingBlocks().length) return;
+    loadHighlighter().then(function() {
+      hljs.configure({ ignoreUnescapedHTML: true });
+      // The common bundle has no Java properties grammar; ini reads key=value
+      // pairs and # comments the same way.
+      if (!hljs.getLanguage('properties') && hljs.getLanguage('ini')) {
+        hljs.registerAliases(['properties'], { languageName: 'ini' });
+      }
+      pendingBlocks().forEach(function(block) {
+        if (!/(^|\\s)language-/.test(block.className)) {
+          block.classList.add('language-' + defaultLanguage);
+        }
+        hljs.highlightElement(block);
+        block.setAttribute('data-kb-highlighted', '1');
+      });
+    }).catch(function() {});
   }
 
-  function initWithRetry(retriesLeft) {
-    if (highlight()) return;
-    if (retriesLeft <= 0) return;
-    window.setTimeout(function() {
-      initWithRetry(retriesLeft - 1);
-    }, retryDelayMs);
-  }
-
-  function observeDynamicCodeBlocks() {
-    if (window.__kbSyntaxHighlightObserver || !window.MutationObserver) return;
-    window.__kbSyntaxHighlightObserver = new MutationObserver(function() {
-      highlight();
-    });
-    window.__kbSyntaxHighlightObserver.observe(document.documentElement, {
-      childList: true,
-      subtree: true,
-    });
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function() {
-      initWithRetry(maxRetries);
-      observeDynamicCodeBlocks();
-    });
-  } else {
-    initWithRetry(maxRetries);
-    observeDynamicCodeBlocks();
-  }
+  window.__kbHighlightCode = highlight;
+  highlight();
 })();
 ''';
 
@@ -1497,76 +1598,44 @@ if (twitterContainers.length > 0) {
 }
 ''';
 
+  /// ArcaneToc marks the entry for the section in view with `toc-active`.
+  /// A long contents list scrolls inside the rail, so this keeps that entry
+  /// visible there without scrolling the page.
   static String _tocScrollTracking() => '''
-// ===== TOC SCROLL TRACKING =====
-if (window.__kbTocObserver) {
-  window.__kbTocObserver.disconnect();
-  window.__kbTocObserver = null;
-}
-if (window.__kbTocScrollHandler) {
-  window.removeEventListener('scroll', window.__kbTocScrollHandler);
-  window.__kbTocScrollHandler = null;
+// ===== TOC ACTIVE ENTRY =====
+if (window.__kbTocActiveObserver) {
+  window.__kbTocActiveObserver.disconnect();
+  window.__kbTocActiveObserver = null;
 }
 
 var tocScope = typeof getActiveKbSlot === 'function' ? getActiveKbSlot() : document;
 var tocContainer = tocScope.querySelector('.toc-content');
-if (tocContainer) {
-  var tocLinks = tocContainer.querySelectorAll('a');
-  var headings = [];
-
-  tocLinks.forEach(function(link) {
-    var href = link.getAttribute('href');
-    if (href && href.startsWith('#')) {
-      var id = href.slice(1);
-      var heading = document.getElementById(id);
-      if (heading) {
-        headings.push({ id: id, element: heading, link: link });
-      }
+if (tocContainer && window.MutationObserver) {
+  var keepTocLinkVisible = function(link) {
+    var box = link.parentElement;
+    while (box && box !== tocScope &&
+        !(box.scrollHeight > box.clientHeight &&
+          /(auto|scroll)/.test(getComputedStyle(box).overflowY))) {
+      box = box.parentElement;
     }
+    if (!box || box === tocScope) return;
+    var boxRect = box.getBoundingClientRect();
+    var linkRect = link.getBoundingClientRect();
+    if (linkRect.top < boxRect.top) {
+      box.scrollTop -= boxRect.top - linkRect.top + 16;
+    } else if (linkRect.bottom > boxRect.bottom) {
+      box.scrollTop += linkRect.bottom - boxRect.bottom + 16;
+    }
+  };
+  window.__kbTocActiveObserver = new MutationObserver(function() {
+    var active = tocContainer.querySelector('a.toc-active');
+    if (active) keepTocLinkVisible(active);
   });
-
-  if (headings.length > 0) {
-    var currentActive = null;
-
-    function updateActiveLink(activeId) {
-      if (currentActive === activeId) return;
-      currentActive = activeId;
-      tocLinks.forEach(function(link) {
-        var href = link.getAttribute('href');
-        var isActive = href === '#' + activeId;
-        link.classList.toggle('toc-active', isActive);
-      });
-    }
-
-    var observerOptions = {
-      root: null,
-      rootMargin: '-80px 0px -70% 0px',
-      threshold: 0
-    };
-
-    var observer = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        if (entry.isIntersecting) {
-          updateActiveLink(entry.target.id);
-        }
-      });
-    }, observerOptions);
-    window.__kbTocObserver = observer;
-
-    headings.forEach(function(h) {
-      observer.observe(h.element);
-    });
-
-    var scrollHandler = function() {
-      if (window.scrollY < 100 && headings.length > 0) {
-        updateActiveLink(headings[0].id);
-      }
-    };
-    window.addEventListener('scroll', scrollHandler);
-    window.__kbTocScrollHandler = scrollHandler;
-
-    updateActiveLink(headings[0].id);
-  }
+  window.__kbTocActiveObserver.observe(tocContainer, {
+    attributes: true,
+    attributeFilter: ['class'],
+    subtree: true
+  });
 }
 ''';
 
@@ -1584,8 +1653,10 @@ window.__kbApplySidebarCollapseState = function() {
   document.querySelectorAll('.sidebar-details').forEach(function(details) {
     var key = getCollapseStorageKey(details);
     if (!key) return;
-    var stored = localStorage.getItem(key);
-    if (stored === 'closed') {
+    var stored = null;
+    try { stored = localStorage.getItem(key); } catch (_) {}
+    // The group holding the current page always stays open.
+    if (stored === 'closed' && !details.querySelector('.sidebar-link.active')) {
       details.removeAttribute('open');
     } else if (stored === 'open') {
       details.setAttribute('open', '');
@@ -1603,7 +1674,7 @@ if (!window.__kbSidebarInitialized) {
     }
     var key = getCollapseStorageKey(details);
     if (!key) return;
-    localStorage.setItem(key, details.open ? 'open' : 'closed');
+    try { localStorage.setItem(key, details.open ? 'open' : 'closed'); } catch (_) {}
   }, true);
 }
 
@@ -1616,6 +1687,7 @@ function setSidebarOpen(scope, open, restoreFocus) {
   }
   var mobile = window.matchMedia('(max-width: 900px)').matches;
   var nextOpen = mobile && open;
+  var wasOpen = sidebar.classList.contains('open');
   sidebar.classList.toggle('open', nextOpen);
   sidebar.setAttribute('aria-hidden', mobile && !nextOpen ? 'true' : 'false');
   if (mobile && !nextOpen) {
@@ -1628,12 +1700,82 @@ function setSidebarOpen(scope, open, restoreFocus) {
     toggle.setAttribute('aria-controls', sidebar.id);
     toggle.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
   });
+  setDrawerModal(scope, sidebar, nextOpen);
+  if (nextOpen && !wasOpen) {
+    var first = sidebar.querySelector('.sidebar-link.active, .sidebar-link, .sidebar-summary');
+    if (first) first.focus();
+  }
   if (restoreFocus && !nextOpen && toggles.length > 0) {
     toggles[0].focus();
   }
 }
 
+// An open drawer is modal: the page content leaves the tab order and the
+// pointer, scrolling stops, and the scrollbar's width is padded back so the
+// layout does not move. The top bar stays live so its menu button can close
+// the drawer.
+function setDrawerModal(scope, sidebar, locked) {
+  var root = document.documentElement;
+  scope.querySelectorAll('[data-kb-drawer-inert]').forEach(function(node) {
+    node.removeAttribute('inert');
+    node.removeAttribute('data-kb-drawer-inert');
+  });
+  if (!locked) {
+    root.classList.remove('kb-drawer-open');
+    document.body.style.removeProperty('padding-right');
+    return;
+  }
+  Array.prototype.forEach.call(sidebar.parentElement.children, function(node) {
+    if (node === sidebar || node.classList.contains('kb-sidebar-backdrop')) return;
+    node.setAttribute('inert', '');
+    node.setAttribute('data-kb-drawer-inert', 'true');
+  });
+  scope.querySelectorAll('.kb-skip-link').forEach(function(node) {
+    node.setAttribute('inert', '');
+    node.setAttribute('data-kb-drawer-inert', 'true');
+  });
+  if (!root.classList.contains('kb-drawer-open')) {
+    var before = root.clientWidth;
+    root.classList.add('kb-drawer-open');
+    var freed = root.clientWidth - before;
+    if (freed > 0) document.body.style.setProperty('padding-right', freed + 'px');
+  }
+}
+
+// Tab cycles through the top bar and the drawer while the drawer is open.
+function trapDrawerFocus(e, scope, sidebar) {
+  var topbar = scope.querySelector('.kb-topbar');
+  var selector = 'a[href], button:not([disabled]), input:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
+  var stops = Array.prototype.filter.call(
+    (topbar ? Array.prototype.slice.call(topbar.querySelectorAll(selector)) : [])
+      .concat(Array.prototype.slice.call(sidebar.querySelectorAll(selector))),
+    function(node) { return node.offsetParent !== null; }
+  );
+  if (stops.length === 0) return;
+  var first = stops[0];
+  var last = stops[stops.length - 1];
+  var active = document.activeElement;
+  if (e.shiftKey && (active === first || !stops.includes(active))) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && (active === last || !stops.includes(active))) {
+    e.preventDefault();
+    first.focus();
+  }
+}
+
+// Scrolls the sidebar, not the page, so the current page's link is visible.
+function revealActiveSidebarLink(sidebar) {
+  var active = sidebar.querySelector('.sidebar-link.active');
+  if (!active || sidebar.scrollHeight <= sidebar.clientHeight) return;
+  var sidebarBox = sidebar.getBoundingClientRect();
+  var linkBox = active.getBoundingClientRect();
+  if (linkBox.top >= sidebarBox.top && linkBox.bottom <= sidebarBox.bottom) return;
+  sidebar.scrollTop += linkBox.top - sidebarBox.top - sidebar.clientHeight / 3;
+}
+
 window.__kbInitializeSidebarChrome = function() {
+  document.querySelectorAll('.kb-sidebar').forEach(revealActiveSidebarLink);
   document.querySelectorAll('[data-kb-sidebar-toggle], .kb-hamburger').forEach(function(hamburger) {
     if (hamburger.getAttribute('data-kb-sidebar-toggle-init') === 'true') return;
     hamburger.setAttribute('data-kb-sidebar-toggle-init', 'true');
@@ -1663,10 +1805,14 @@ window.__kbInitializeSidebarChrome = function() {
 if (!window.__kbSidebarDismissInitialized) {
   window.__kbSidebarDismissInitialized = true;
   document.addEventListener('keydown', function(e) {
-    if (e.key !== 'Escape') return;
     var scope = getActiveKbSlot();
     var sidebar = scope.querySelector('.kb-sidebar.open');
     if (!sidebar) return;
+    if (e.key === 'Tab') {
+      trapDrawerFocus(e, scope, sidebar);
+      return;
+    }
+    if (e.key !== 'Escape') return;
     e.preventDefault();
     setSidebarOpen(scope, false, true);
   });
@@ -1677,7 +1823,7 @@ if (!window.__kbSidebarDismissInitialized) {
     if (target.closest('.kb-sidebar, [data-kb-sidebar-toggle], .kb-hamburger')) return;
     var scope = getActiveKbSlot();
     if (scope.querySelector('.kb-sidebar.open')) {
-      setSidebarOpen(scope, false, false);
+      setSidebarOpen(scope, false, !!target.closest('.kb-sidebar-backdrop'));
     }
   });
   window.addEventListener('resize', function() {
@@ -1688,8 +1834,8 @@ if (!window.__kbSidebarDismissInitialized) {
   });
 }
 
-window.__kbInitializeSidebarChrome();
 window.__kbApplySidebarCollapseState();
+window.__kbInitializeSidebarChrome();
 ''';
 
   static String _backToTop() => '''

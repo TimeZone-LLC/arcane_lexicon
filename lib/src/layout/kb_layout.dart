@@ -4,6 +4,7 @@ import 'package:arcane_jaspr/web.dart' show RawText, div, link, meta, script;
 import 'package:jaspr_content/jaspr_content.dart';
 
 import '../config/site_config.dart';
+import '../extensions/content_title_extension.dart';
 import '../navigation/nav_builder.dart';
 import '../navigation/nav_item.dart';
 import '../navigation/nav_section.dart';
@@ -40,15 +41,19 @@ class KBLayout extends PageLayoutBase {
              basePath: config.baseUrl,
              stylesheetOptions: stylesheetOptions,
              paletteSwitcherEnabled: config.paletteSwitcherEnabled,
+             themeMode: config.defaultTheme,
+             rememberThemeMode: config.themeToggleEnabled,
+             highlightLanguages: config.highlightLanguages,
            );
 
   @override
   Pattern get name => 'kb';
 
+  // PageLayoutBase.buildHead writes a bare title and description that would
+  // duplicate the ones below, so it is replaced rather than extended.
   @override
+  // ignore: must_call_super
   Iterable<Widget> buildHead(Page page) sync* {
-    yield* super.buildHead(page);
-
     final Map<String, dynamic> pageData = page.data.page;
     final String assetPrefix = config.assetPrefix;
     List<KBStylesheetOption> effectiveStylesheetOptions =
@@ -59,26 +64,21 @@ class KBLayout extends PageLayoutBase {
       activeStylesheetId,
     );
 
-    // Title
-    final String title = pageData['title'] as String? ?? config.name;
-    yield Widget.element(
-      tag: 'title',
-      children: [Widget.text('$title - ${config.name}')],
-    );
+    yield* _metadataHead(page, pageData);
 
-    // Description
-    final String? description =
-        pageData['description'] as String? ?? config.description;
-    if (description != null) {
-      yield meta(name: 'description', content: description);
+    yield* _themeColorMeta();
+
+    for (String font in config.preloadFonts) {
+      yield link(
+        rel: 'preload',
+        href: '$assetPrefix$font',
+        attributes: const {
+          'as': 'font',
+          'type': 'font/woff2',
+          'crossorigin': '',
+        },
+      );
     }
-
-    // Viewport and theme color
-    yield const meta(
-      name: 'viewport',
-      content: 'width=device-width, initial-scale=1',
-    );
-    yield const meta(name: 'theme-color', content: '#09090b');
 
     // Favicons
     yield link(
@@ -176,20 +176,6 @@ class KBLayout extends PageLayoutBase {
     // Load custom styles.css after theme variables
     yield link(rel: 'stylesheet', href: '$assetPrefix/styles.css');
 
-    // Highlight.js for syntax highlighting
-    yield const script(
-      attributes: {
-        'src':
-            'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js',
-      },
-    );
-    yield const script(
-      attributes: {
-        'src':
-            'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/dart.min.js',
-      },
-    );
-
     // Theme initialization script
     yield script(content: scripts.generateThemeInit());
   }
@@ -248,6 +234,7 @@ class KBLayout extends PageLayoutBase {
       title: pageData['title'] as String?,
       description: pageData['description'] as String?,
       toc: page.data['toc'] as TableOfContents?,
+      contentTitle: page.data[ContentTitleExtension.dataKey] == true,
       tags: tags,
       readingTime: readingTime,
       author: author,
@@ -258,6 +245,106 @@ class KBLayout extends PageLayoutBase {
       pageNavOverride: pageNavOverride,
       demoBuilder: demoBuilder,
       content: child,
+    );
+  }
+
+  /// Title, description, canonical URL and the Open Graph and Twitter card
+  /// tags. Every page title reads "Page - Site"; the home page uses the
+  /// site name alone.
+  Iterable<Widget> _metadataHead(
+    Page page,
+    Map<String, dynamic> pageData,
+  ) sync* {
+    String? pageTitle = pageData['title'] as String?;
+    bool isHome = _pathsMatch(page.url, config.homeRoute);
+    String title = pageTitle == null || isHome || pageTitle == config.name
+        ? config.name
+        : '$pageTitle - ${config.name}';
+    String? description =
+        pageData['description'] as String? ?? config.description;
+    String? canonical = config.absoluteUrl(page.url);
+    String? image = config.socialImage == null
+        ? null
+        : config.absoluteUrl(config.socialImage!);
+
+    yield Widget.element(tag: 'title', children: <Widget>[Widget.text(title)]);
+    if (description != null) {
+      yield meta(name: 'description', content: description);
+    }
+    if (canonical != null) {
+      yield link(rel: 'canonical', href: canonical);
+    }
+    yield meta(
+      attributes: <String, String>{
+        'property': 'og:type',
+        'content': isHome ? 'website' : 'article',
+      },
+    );
+    yield meta(
+      attributes: <String, String>{
+        'property': 'og:site_name',
+        'content': config.name,
+      },
+    );
+    yield meta(
+      attributes: <String, String>{'property': 'og:title', 'content': title},
+    );
+    if (description != null) {
+      yield meta(
+        attributes: <String, String>{
+          'property': 'og:description',
+          'content': description,
+        },
+      );
+    }
+    if (canonical != null) {
+      yield meta(
+        attributes: <String, String>{
+          'property': 'og:url',
+          'content': canonical,
+        },
+      );
+    }
+    if (image != null) {
+      yield meta(
+        attributes: <String, String>{'property': 'og:image', 'content': image},
+      );
+    }
+    yield const meta(name: 'twitter:card', content: 'summary');
+  }
+
+  /// Browser UI color taken from the stylesheet background of each mode the
+  /// site can open in.
+  Iterable<Widget> _themeColorMeta() sync* {
+    String darkColor = PaletteGenerator.toHex(
+      PaletteGenerator.generate(stylesheet.darkSeed).background,
+    );
+    String lightColor = PaletteGenerator.toHex(
+      PaletteGenerator.generate(stylesheet.lightSeed).background,
+    );
+    if (!config.themeToggleEnabled &&
+        config.defaultTheme != KBThemeMode.system) {
+      yield meta(
+        name: 'theme-color',
+        content: config.defaultTheme == KBThemeMode.light
+            ? lightColor
+            : darkColor,
+      );
+      return;
+    }
+    yield meta(
+      name: 'theme-color',
+      content: darkColor,
+      attributes: const <String, String>{
+        'media': '(prefers-color-scheme: dark)',
+      },
+    );
+    yield meta(
+      name: 'theme-color',
+      content: lightColor,
+      attributes: const <String, String>{
+        'media': '(prefers-color-scheme: light)',
+      },
     );
   }
 
@@ -398,6 +485,7 @@ class ThemedKBPage extends StatefulWidget {
   final String? title;
   final String? description;
   final TableOfContents? toc;
+  final bool contentTitle;
   final List<String> tags;
   final int? readingTime;
   final String? author;
@@ -419,6 +507,7 @@ class ThemedKBPage extends StatefulWidget {
     this.title,
     this.description,
     this.toc,
+    this.contentTitle = false,
     this.tags = const <String>[],
     this.readingTime,
     this.author,
@@ -557,6 +646,7 @@ class _ThemedKBPageState extends State<ThemedKBPage> {
         title: widget.title,
         description: widget.description,
         toc: widget.toc,
+        contentTitle: widget.contentTitle,
         tags: widget.tags,
         readingTime: widget.readingTime,
         author: widget.author,

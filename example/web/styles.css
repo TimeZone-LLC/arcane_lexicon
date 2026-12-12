@@ -56,50 +56,6 @@ textarea {
   font: inherit;
 }
 
-.code-block-wrapper {
-  position: relative !important;
-  margin: 1.5rem 0;
-}
-
-.code-block-wrapper pre {
-  margin: 0;
-  padding-right: 3.125rem;
-}
-
-.copy-code-btn {
-  position: absolute !important;
-  top: 0.75rem !important;
-  right: 0.75rem !important;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--muted-foreground);
-  cursor: pointer;
-  opacity: 0;
-  transition: opacity 0.15s ease, color 0.15s ease;
-}
-
-.code-block-wrapper:hover .copy-code-btn,
-.copy-code-btn:focus-visible,
-.copy-code-btn.copied {
-  opacity: 1;
-}
-
-.copy-code-btn:hover {
-  color: var(--foreground);
-}
-
-.copy-code-btn svg {
-  width: 0.875rem;
-  height: 0.875rem;
-}
-
 .kb-back-to-top {
   position: fixed;
   right: 2rem;

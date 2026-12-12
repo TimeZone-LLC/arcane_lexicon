@@ -15,6 +15,25 @@ class SiteConfig {
   /// Path to a logo image (optional).
   final String? logo;
 
+  /// Public origin of the deployed site, e.g. `https://docs.example.com`.
+  /// Canonical and Open Graph URLs are written only when it is set.
+  final String? siteUrl;
+
+  /// Image path for Open Graph and Twitter cards, resolved against [siteUrl].
+  final String? socialImage;
+
+  /// Extra highlight.js grammars loaded next to the common bundle. Code
+  /// blocks without a language use the first one, or plain text when empty.
+  final List<String> highlightLanguages;
+
+  /// Site-relative paths of woff2 fonts used above the fold. They are
+  /// preloaded so the text does not reflow when the face arrives.
+  final List<String> preloadFonts;
+
+  /// Sidebar label for a section's own index page, so the section title is
+  /// not repeated as its first child.
+  final String sectionIndexLabel;
+
   /// GitHub repository URL (optional, adds link in header).
   final String? githubUrl;
 
@@ -42,8 +61,12 @@ class SiteConfig {
 
   final bool paletteSwitcherEnabled;
 
-  /// Default theme mode.
+  /// Theme mode applied on first visit. When [themeToggleEnabled] is false
+  /// this mode is always used and a previously stored preference is ignored.
   final KBThemeMode defaultTheme;
+
+  /// Document language, written to the `lang` attribute of `<html>`.
+  final String language;
 
   /// Primary accent color for the theme.
   final String? primaryColor;
@@ -57,8 +80,15 @@ class SiteConfig {
   /// Navigation links for the header.
   final List<NavLink> headerLinks;
 
-  /// Social links for the footer/header.
+  /// Social links rendered in the page footer.
   final List<SocialLink> socialLinks;
+
+  /// Heading above top-level pages in the sidebar. Null renders those pages
+  /// without a heading or indent.
+  final String? rootNavTitle;
+
+  /// Whether sidebar links show the `icon` set in page frontmatter.
+  final bool sidebarIconsEnabled;
 
   /// Optional sidebar footer text (always visible at bottom of sidebar).
   final String? sidebarFooter;
@@ -98,6 +128,11 @@ class SiteConfig {
     required this.name,
     this.description,
     this.logo,
+    this.siteUrl,
+    this.socialImage,
+    this.highlightLanguages = const <String>['dart'],
+    this.preloadFonts = const <String>[],
+    this.sectionIndexLabel = 'Overview',
     this.githubUrl,
     this.baseUrl = _envBaseUrl,
     this.contentDirectory = 'content',
@@ -109,11 +144,14 @@ class SiteConfig {
     this.stylesheetSwitcherEnabled = false,
     this.paletteSwitcherEnabled = false,
     this.defaultTheme = KBThemeMode.dark,
+    this.language = 'en',
     this.primaryColor,
     this.footerText,
     this.copyright,
     this.headerLinks = const [],
     this.socialLinks = const [],
+    this.rootNavTitle = 'Pages',
+    this.sidebarIconsEnabled = true,
     this.sidebarFooter,
     this.sidebarFooterUrl,
     this.editBranch = 'main',
@@ -133,6 +171,20 @@ class SiteConfig {
     if (baseUrl.isEmpty) return path;
     if (path == '/') return baseUrl;
     return '$baseUrl$path';
+  }
+
+  /// Absolute URL of [path] on [siteUrl], or null when no site URL is set.
+  String? absoluteUrl(String path) {
+    String? origin = siteUrl;
+    if (origin == null || origin.isEmpty) return null;
+    String trimmedOrigin = origin.endsWith('/')
+        ? origin.substring(0, origin.length - 1)
+        : origin;
+    String fullPathValue = fullPath(path.startsWith('/') ? path : '/$path');
+    if (fullPathValue.length > 1 && fullPathValue.endsWith('/')) {
+      fullPathValue = fullPathValue.substring(0, fullPathValue.length - 1);
+    }
+    return '$trimmedOrigin$fullPathValue';
   }
 
   /// Get the asset prefix for static assets.
@@ -255,6 +307,8 @@ enum KBNavigationBarPosition { top, bottom }
 class NavLink {
   final String label;
   final String href;
+
+  /// Opens the link in a new tab with `rel="noopener noreferrer"`.
   final bool external;
 
   const NavLink({

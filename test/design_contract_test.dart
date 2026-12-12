@@ -506,10 +506,14 @@ void main() {
           .map((ResponseLike response) => utf8.decode(response.body))
           .join('\n');
 
+      // The changelog and rating divide sections; page navigation uses two
+      // framed cards instead.
       expect(
         RegExp('kb-section-divider').allMatches(html).length,
-        greaterThanOrEqualTo(4),
+        greaterThanOrEqualTo(3),
       );
+      expect(html, contains('class="kb-page-nav-link kb-page-nav-next"'));
+      expect(html, contains('rel="next"'));
       expect(html, isNot(contains('border-top:')));
 
       final String layoutSources = <String>[

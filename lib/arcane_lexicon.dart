@@ -62,6 +62,7 @@ export 'src/layout/kb_related_pages.dart';
 export 'src/layout/kb_changelog.dart';
 export 'src/layout/kb_rating.dart';
 export 'src/components/kb_tags.dart';
+export 'src/components/kb_section_index.dart';
 export 'src/components/rich_markdown_components.dart';
 
 // Scripts
@@ -74,6 +75,10 @@ export 'src/styles/kb_styles.dart';
 export 'src/extensions/reading_time_extension.dart';
 export 'src/extensions/callout_extension.dart';
 export 'src/extensions/media_extension.dart';
+export 'src/extensions/content_title_extension.dart';
+export 'src/extensions/heading_anchors_extension.dart';
+export 'src/extensions/table_scroll_extension.dart';
+export 'src/extensions/nested_links_extension.dart';
 
 // Utils
 export 'src/utils/sitemap_generator.dart';

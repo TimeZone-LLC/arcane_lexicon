@@ -421,8 +421,8 @@ environment:
   sdk: ^3.10.0
 
 dependencies:
-  jaspr: ^0.23.1
-  jaspr_content: ^0.5.2
+  jaspr: ^0.23.5
+  jaspr_content: ^0.5.4
   arcane_lexicon:
     git:
       url: https://github.com/ArcaneArts/arcane_lexicon.git
@@ -433,9 +433,9 @@ dependencies:
 
 dev_dependencies:
   build_runner: ^2.15.0
-  build_web_compilers: ^4.8.0
-  jaspr_builder: ^0.23.1
-  jaspr_cli: ^0.23.1
+  build_web_compilers: ^4.8.5
+  jaspr_builder: ^0.23.5
+  jaspr_cli: ^0.23.5
   lints: ^6.1.0
 
 jaspr:
