@@ -594,7 +594,7 @@ document.addEventListener('change', function(e) {
         fullIndex = entries.map(function(entry) {
           return {
             title: entry.title || '',
-            href: entry.path || '/',
+            href: basePath + (entry.path || '/'),
             category: entry.category || '',
             description: entry.description || '',
             title_lc: (entry.title || '').toLowerCase(),
@@ -719,7 +719,7 @@ document.addEventListener('change', function(e) {
     }
 
     results.forEach(function(item, index) {
-      var fullHref = basePath + item.href;
+      var fullHref = item.href;
       var link = document.createElement('a');
       link.className = 'kb-search-result';
       link.href = fullHref;
@@ -773,7 +773,7 @@ document.addEventListener('change', function(e) {
   function navigateToSelected(input) {
     var state = stateForInput(input);
     if (state.selectedIndex >= 0 && state.selectedIndex < state.currentResults.length) {
-      var href = basePath + state.currentResults[state.selectedIndex].href;
+      var href = state.currentResults[state.selectedIndex].href;
       if (window.__kbNavigateTo) {
         window.__kbNavigateTo(href);
       } else {

@@ -23,6 +23,9 @@ try {
           localStorage.setItem('arcane-theme-mode', mode);
         }, { theme, mode });
         const page = await context.newPage();
+        if (width === 375 && mode === 'light') {
+          await page.route('**/search-index.json', route => route.abort());
+        }
         const errors = [];
         page.on('pageerror', (error) => errors.push(error.message));
         assert.ok((await page.goto(`${baseUrl}/reference/theming/`))?.ok());
@@ -79,7 +82,12 @@ try {
             assert.ok(selectBox.height >= minimum && selectBox.width >= 150);
           }
           await search.fill('Ascii');
-          await sidebar.locator('[data-kb-search-results] a').first().waitFor();
+          const result = sidebar.locator('[data-kb-search-results] a').first();
+          await result.waitFor();
+          const destination = await result.getAttribute('href');
+          assert.ok(await sidebar.locator('.sidebar-link').evaluateAll(
+            (links, href) => links.some(link => link.getAttribute('href') === href), destination
+          ), `Search result must match a published sidebar destination: ${destination}`);
           assert.ok(await sidebar.locator('[data-kb-search-results]').evaluate((element) => {
             const bounds = element.getBoundingClientRect();
             const sidebar = element.closest('.kb-sidebar').getBoundingClientRect();
