@@ -15,45 +15,38 @@ void main() {
     await output.delete(recursive: true);
   });
 
-  test(
-    'Ascii starter resolves its renderer and shared renderer source',
-    () async {
+  for (final (theme, version) in [
+    ('Ascii', '^2.0.0'),
+    ('Minimalism', '^1.0.0'),
+  ]) {
+    test('$theme starter resolves its published renderer', () async {
+      final String id = theme.toLowerCase();
       final int result = await const ArcaneLexiconCli().run(<String>[
         'create',
         'sample_docs',
         '--theme',
-        'ascii',
+        id,
         '--output-dir',
         output.path,
       ]);
       expect(result, 0);
-
       final YamlMap manifest =
           loadYaml(await File('${output.path}/pubspec.yaml').readAsString())
               as YamlMap;
       final YamlMap dependencies = manifest['dependencies'] as YamlMap;
-      final YamlMap theme = dependencies['arcane_jaspr_ascii'] as YamlMap;
-      expect((theme['git'] as YamlMap)['path'], 'packages/arcane_jaspr_ascii');
-      final YamlMap overrides = manifest['dependency_overrides'] as YamlMap;
-      final YamlMap core = overrides['arcane_jaspr'] as YamlMap;
-      final YamlMap shadcn = overrides['arcane_jaspr_shadcn'] as YamlMap;
-      expect((core['git'] as YamlMap)['url'], (theme['git'] as YamlMap)['url']);
-      expect(
-        (shadcn['git'] as YamlMap)['path'],
-        'packages/arcane_jaspr_shadcn',
-      );
+      expect(dependencies['arcane_lexicon'], '^4.0.0');
+      expect(dependencies['arcane_jaspr_$id'], version);
+      expect(manifest.containsKey('dependency_overrides'), isFalse);
       final String server = await File(
         '${output.path}/lib/main.server.dart',
       ).readAsString();
       expect(
         server,
-        contains(
-          "import 'package:arcane_jaspr_ascii/arcane_jaspr_ascii.dart';",
-        ),
+        contains("import 'package:arcane_jaspr_$id/arcane_jaspr_$id.dart';"),
       );
-      expect(server, contains('stylesheet: const AsciiStylesheet()'));
-    },
-  );
+      expect(server, contains('stylesheet: const ${theme}Stylesheet()'));
+    });
+  }
 
   test('default starter remains Shadcn', () async {
     final int result = await const ArcaneLexiconCli().run(<String>[

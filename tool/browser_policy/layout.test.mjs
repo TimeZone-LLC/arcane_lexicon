@@ -11,7 +11,7 @@ const browser = await chromium.launch({
 });
 
 try {
-  for (const theme of ['ascii', 'shadcn']) {
+  for (const theme of ['ascii', 'minimalism', 'shadcn']) {
     for (const width of [375, 768, 1440]) {
       for (const mode of ['light', 'dark']) {
         const context = await browser.newContext({
@@ -81,7 +81,7 @@ try {
             const selectBox = await select.boundingBox();
             assert.ok(selectBox.height >= minimum && selectBox.width >= 150);
           }
-          await search.fill('Ascii');
+          await search.fill('Minimalism');
           const result = sidebar.locator('[data-kb-search-results] a').first();
           await result.waitFor();
           const destination = await result.getAttribute('href');
@@ -125,7 +125,7 @@ try {
       }
     }
   }
-  console.log('Knowledge base layout passed: Ascii/Shadcn light/dark, 375/768/1440px, header geometry, drawer search/selectors, navigation wrapping, and TOC scrolling.');
+  console.log('Knowledge base layout passed: Ascii/Minimalism/Shadcn light/dark, 375/768/1440px, header geometry, drawer search/selectors, navigation wrapping, and TOC scrolling.');
 } finally {
   await browser.close();
 }

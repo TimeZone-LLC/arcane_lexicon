@@ -27,4 +27,4 @@ This section contains examples of built-in markdown rendering, navigation UX, an
 
 ## Theme Motion
 
-- [Ascii Motion](/features/ascii-motion)
+- [Minimalism Motion](/features/ascii-motion)

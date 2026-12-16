@@ -36,13 +36,8 @@ Future<void> main() async {
 
 ### AsciiStylesheet
 
-Ascii uses paper and ink palettes, proportional headings and body text,
-monospaced labels, and fine datum lines. Smooth entrances and slow line orbits
-provide motion without moving the reading surface. Its controls share the
-standard Arcane component API, and animations respect the system
-reduced-motion preference. Select Ascii in this site's stylesheet menu, then
-open [Ascii Motion](/features/ascii-motion) for the live preview and component
-examples.
+Ascii draws controls, borders and charts with characters. Choose Ascii in
+the stylesheet menu to see the character grid in light or dark mode.
 
 Create a site with its dependencies already configured:
 
@@ -50,21 +45,7 @@ Create a site with its dependencies already configured:
 arcane_lexicon create my_docs --theme ascii
 ```
 
-For an existing local project, add the renderer and its shared dependency:
-
-```yaml
-dependencies:
-  arcane_lexicon:
-    path: ../arcane_lexicon
-  arcane_jaspr_ascii:
-    path: ../arcane_jaspr/packages/arcane_jaspr_ascii
-
-dependency_overrides:
-  arcane_jaspr:
-    path: ../arcane_jaspr
-  arcane_jaspr_shadcn:
-    path: ../arcane_jaspr/packages/arcane_jaspr_shadcn
-```
+In an existing Jaspr project, run `dart pub add arcane_lexicon arcane_jaspr_ascii`.
 
 ```dart
 import 'package:arcane_jaspr_ascii/arcane_jaspr_ascii.dart';
@@ -74,6 +55,14 @@ KnowledgeBaseApp.create(
   stylesheet: const AsciiStylesheet(),
 )
 ```
+
+### MinimalismStylesheet
+
+Minimalism pairs paper and ink palettes with proportional headings and
+monospaced labels. Import `package:arcane_jaspr_minimalism/arcane_jaspr_minimalism.dart`
+and pass `const MinimalismStylesheet()` to the site. Choose Minimalism in the
+stylesheet menu and open [Minimalism Motion](/features/ascii-motion) to try
+the orbit, entrance and text animations.
 
 ### ShadcnStylesheet
 

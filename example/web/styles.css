@@ -84,34 +84,57 @@ textarea {
   color: var(--foreground);
 }
 
-.lexicon-ascii-demo {
-  container: lexicon-ascii / inline-size;
+#arcane-root :not(pre) > code {
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 
-.lexicon-ascii-preview {
+#arcane-root.arcane-theme-ascii .kb-topbar :is(.kb-hamburger, .kb-theme-toggle, .kb-topbar-github) {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+#arcane-root.arcane-theme-ascii .kb-style-switcher::after {
+  content: none;
+}
+
+#arcane-root.arcane-theme-ascii .kb-sidebar .kb-style-switcher .kb-stylesheet-select {
+  flex: 1;
+  min-width: 150px;
+}
+
+#arcane-root.arcane-theme-ascii .kb-toc-panel .toc.ascii-index {
+  padding-inline: 0 !important;
+}
+
+.lexicon-minimalism-demo {
+  container: lexicon-minimalism / inline-size;
+}
+
+.lexicon-minimalism-preview {
   display: none;
 }
 
-#arcane-root.arcane-theme-ascii .lexicon-ascii-preview {
+#arcane-root.arcane-theme-minimalism .lexicon-minimalism-preview {
   display: block;
 }
 
-#arcane-root.arcane-theme-ascii .lexicon-ascii-theme-hint {
+#arcane-root.arcane-theme-minimalism .lexicon-minimalism-theme-hint {
   display: none;
 }
 
-.lexicon-ascii-composition {
+.lexicon-minimalism-composition {
   display: grid;
   align-items: center;
   gap: 1.5rem;
   padding-block: 2rem 1rem;
 }
 
-.lexicon-ascii-copy {
+.lexicon-minimalism-copy {
   min-width: 0;
 }
 
-#arcane-root.arcane-theme-ascii .lexicon-ascii-title {
+#arcane-root.arcane-theme-minimalism .lexicon-minimalism-title {
   margin: 0;
   max-width: 9ch;
   font-size: clamp(2.5rem, 7cqi, 4.25rem);
@@ -120,40 +143,40 @@ textarea {
   line-height: 1.02;
 }
 
-.lexicon-ascii-description {
+.lexicon-minimalism-description {
   max-width: 31ch;
   margin: 1.25rem 0;
   color: var(--muted-foreground);
   line-height: 1.65;
 }
 
-.lexicon-ascii-caption,
-.lexicon-ascii-motion-status,
-.lexicon-ascii-preference {
+.lexicon-minimalism-caption,
+.lexicon-minimalism-motion-status,
+.lexicon-minimalism-preference {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   line-height: 1.6;
 }
 
-.lexicon-ascii-orbit {
+.lexicon-minimalism-orbit {
   position: relative;
   width: min(100%, 23rem);
   justify-self: center;
 }
 
-.lexicon-ascii-orbit-label {
+.lexicon-minimalism-orbit-label {
   position: absolute;
   inset: 50% auto auto 50%;
   transform: translate(-50%, -50%);
   pointer-events: none;
   background: var(--background);
   padding: 0.25rem;
-  font-size: clamp(2rem, 6cqi, 3.5rem);
+  font-size: clamp(1.25rem, 6cqi, 2.5rem);
   font-weight: 400;
   letter-spacing: -0.06em;
 }
 
-.lexicon-ascii-controls {
+.lexicon-minimalism-controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -162,17 +185,17 @@ textarea {
   border-block: 1px solid var(--border);
 }
 
-.lexicon-ascii-motion-status {
+.lexicon-minimalism-motion-status {
   color: var(--muted-foreground);
 }
 
-.lexicon-ascii-preference {
+.lexicon-minimalism-preference {
   margin: 0.75rem 0 0;
   color: var(--muted-foreground);
 }
 
-@container lexicon-ascii (min-width: 38rem) {
-  .lexicon-ascii-composition {
+@container lexicon-minimalism (min-width: 38rem) {
+  .lexicon-minimalism-composition {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 2rem;
     padding-block: 3rem 2rem;

@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:arcane_jaspr_ascii/arcane_jaspr_ascii.dart';
 import 'package:arcane_jaspr_kb/arcane_jaspr_kb.dart';
+import 'package:arcane_jaspr_minimalism/arcane_jaspr_minimalism.dart';
 import 'package:arcane_jaspr_neon/arcane_jaspr_neon.dart';
 import 'package:arcane_jaspr_neubrutalism/arcane_jaspr_neubrutalism.dart';
 import 'package:arcane_jaspr_shadcn/arcane_jaspr_shadcn.dart';
@@ -64,6 +65,12 @@ const List<KBStylesheetOption> stylesheetOptions = <KBStylesheetOption>[
     id: 'ascii',
     label: 'Ascii',
     stylesheet: AsciiStylesheet(),
+    knowledgeBaseRenderers: AsciiKnowledgeBaseRenderers(),
+  ),
+  KBStylesheetOption(
+    id: 'minimalism',
+    label: 'Minimalism',
+    stylesheet: MinimalismStylesheet(),
   ),
   KBStylesheetOption(
     id: 'shadcn',

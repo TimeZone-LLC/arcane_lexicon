@@ -51,7 +51,7 @@ Create options:
   --name <site name>       Human-readable site name. Defaults to title-cased project name.
   --description <text>     Site description.
   --output-dir <path>      Directory to create. Defaults to <project_name>.
-  --theme <theme>          shadcn, neon, neubrutalism, or ascii. Defaults to shadcn.
+  --theme <theme>          shadcn, neon, neubrutalism, ascii, or minimalism. Defaults to shadcn.
   --force                  Allow writing into an existing directory.
 
 Examples:
@@ -302,7 +302,8 @@ enum _StarterTheme {
   shadcn,
   neon,
   neubrutalism,
-  ascii;
+  ascii,
+  minimalism;
 
   static _StarterTheme parse(String value) {
     switch (value.toLowerCase()) {
@@ -317,25 +318,22 @@ enum _StarterTheme {
         return _StarterTheme.neubrutalism;
       case 'ascii':
         return _StarterTheme.ascii;
+      case 'minimalism':
+        return _StarterTheme.minimalism;
       default:
         throw _UsageException(
-          'Unknown theme `$value`. Use shadcn, neon, neubrutalism, or ascii.',
+          'Unknown theme `$value`. Use shadcn, neon, neubrutalism, ascii, or minimalism.',
         );
     }
   }
 
-  String get packageName {
-    switch (this) {
-      case _StarterTheme.shadcn:
-        return 'arcane_jaspr_shadcn';
-      case _StarterTheme.neon:
-        return 'arcane_jaspr_neon';
-      case _StarterTheme.neubrutalism:
-        return 'arcane_jaspr_neubrutalism';
-      case _StarterTheme.ascii:
-        return 'arcane_jaspr_ascii';
-    }
-  }
+  String get packageName => 'arcane_jaspr_$name';
+
+  String get packageVersion => switch (this) {
+    _StarterTheme.ascii => '^2.0.0',
+    _StarterTheme.minimalism => '^1.0.0',
+    _ => '^6.1.0',
+  };
 
   String get importPath => 'package:$packageName/$packageName.dart';
 
@@ -349,19 +347,8 @@ enum _StarterTheme {
         return 'NeubrutalismStylesheet(theme: NeubrutalismTheme.yellow)';
       case _StarterTheme.ascii:
         return 'AsciiStylesheet()';
-    }
-  }
-
-  String get gitPath {
-    switch (this) {
-      case _StarterTheme.shadcn:
-        return 'packages/arcane_jaspr_shadcn';
-      case _StarterTheme.neon:
-        return 'packages/arcane_jaspr_neon';
-      case _StarterTheme.neubrutalism:
-        return 'packages/arcane_jaspr_neubrutalism';
-      case _StarterTheme.ascii:
-        return 'packages/arcane_jaspr_ascii';
+      case _StarterTheme.minimalism:
+        return 'MinimalismStylesheet()';
     }
   }
 }
@@ -403,15 +390,6 @@ class _StarterWriter {
   }
 
   String _pubspec() {
-    String themePackage = options.theme.packageName;
-    String themePath = options.theme.gitPath;
-    String sharedRendererOverride = options.theme == _StarterTheme.ascii
-        ? '''  arcane_jaspr_shadcn:
-    git:
-      url: https://github.com/ArcaneArts/arcane_jaspr.git
-      path: packages/arcane_jaspr_shadcn
-'''
-        : '';
     return '''name: ${options.projectName}
 description: ${_yamlSingleQuote(options.description)}
 version: 0.1.0
@@ -423,13 +401,8 @@ environment:
 dependencies:
   jaspr: ^0.23.5
   jaspr_content: ^0.5.4
-  arcane_lexicon:
-    git:
-      url: https://github.com/ArcaneArts/arcane_lexicon.git
-  $themePackage:
-    git:
-      url: https://github.com/ArcaneArts/arcane_jaspr.git
-      path: $themePath
+  arcane_lexicon: ^4.0.0
+  ${options.theme.packageName}: ${options.theme.packageVersion}
 
 dev_dependencies:
   build_runner: ^2.15.0
@@ -442,11 +415,6 @@ jaspr:
   mode: static
   port: 8081
 
-dependency_overrides:
-  arcane_jaspr:
-    git:
-      url: https://github.com/ArcaneArts/arcane_jaspr.git
-$sharedRendererOverride
 scripts:
   serve: dart run arcane_lexicon serve
   build: dart run arcane_lexicon build

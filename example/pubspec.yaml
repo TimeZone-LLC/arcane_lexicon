@@ -13,6 +13,8 @@ dependencies:
     path: ../
   arcane_jaspr:
     path: ../../arcane_jaspr
+  arcane_jaspr_minimalism:
+    path: ../../arcane_jaspr/packages/arcane_jaspr_minimalism
   arcane_jaspr_ascii:
     path: ../../arcane_jaspr/packages/arcane_jaspr_ascii
   arcane_jaspr_shadcn:

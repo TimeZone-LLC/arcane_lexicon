@@ -35,6 +35,7 @@ analysis_benchmark.json
 **/doc/api/
 .dart_tool/
 **/pubspec_overrides.yaml
+!/pubspec_overrides.yaml
 .flutter-plugins
 .flutter-plugins-dependencies
 **/generated_plugin_registrant.dart

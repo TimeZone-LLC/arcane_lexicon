@@ -2,14 +2,14 @@
 
 Transform markdown directories into documentation websites with generated navigation, search, theming, and rich markdown components. Built on Jaspr.
 
-**[Live Demo](https://timezone-llc.github.io/arcane_lexicon/)** | **[GitHub](https://github.com/ArcaneArts/arcane_lexicon)**
+**[Live Demo](https://timezone-llc.github.io/arcane_lexicon/)** | **[GitHub](https://github.com/TimeZone-LLC/arcane_lexicon)**
 
 ## Fastest Start
 
 Create a starter docs site, then drop markdown files into `content/`:
 
 ```bash
-dart pub global activate --source git https://github.com/ArcaneArts/arcane_lexicon.git
+dart pub global activate arcane_lexicon
 arcane_lexicon create my_docs
 cd my_docs
 dart pub get
@@ -66,19 +66,18 @@ arcane_lexicon doctor
 | `--name <site name>` | Human-readable site name. Defaults to title-cased project name. |
 | `--description <text>` | Site description used in generated config/frontmatter. |
 | `--output-dir <path>` | Directory to create. Defaults to `<project_name>`. |
-| `--theme <theme>` | `shadcn`, `neon`, `neubrutalism`, or `ascii`. Defaults to `shadcn`. |
+| `--theme <theme>` | `shadcn`, `neon`, `neubrutalism`, `ascii`, or `minimalism`. Defaults to `shadcn`. |
 | `--force` | Allow merging starter files into an existing directory. Existing files are preserved unless `--force` is set. |
 
 ## Manual Setup
 
-Arcane Lexicon 4 requires Arcane Jaspr 6. The Ascii theme pairs paper and ink
-palettes with proportional type, monospaced labels, and fine datum lines.
-Its orbit and entrance components add smooth motion while respecting
-reduced-motion preferences. The example's **Features / Ascii Motion** page
-includes a live preview with pause and replay controls.
-Choose Ascii in the example site's stylesheet selector or create a site with
-`--theme ascii`; its starter resolves the core and shared Shadcn renderer from
-the same Git checkout.
+Arcane Lexicon 4 requires Arcane Jaspr 6.1. Choose `--theme ascii` for
+character graphics or `--theme minimalism` for paper and ink palettes.
+The **Features / Minimalism Motion** page demonstrates the orbit and entrance
+animations with pause and replay controls.
+
+To add Lexicon and the default theme to an existing Jaspr site, run
+`dart pub add arcane_lexicon arcane_jaspr_shadcn`.
 
 For local development, keep the site, `arcane_lexicon`, and `arcane_jaspr`
 checkouts in the same parent directory. Resolve the core and renderer from that
@@ -97,10 +96,7 @@ dependency_overrides:
     path: ../arcane_jaspr
 ```
 
-The CLI starter uses Git dependencies. Apply these local paths to its generated
-`pubspec.yaml` when working against an unreleased checkout. A dependency override
-inside Lexicon does not propagate to a consuming site; declare the core override
-in the site's own pubspec.
+For local checkouts, declare the core override in the site's own pubspec.
 
 Then create a Jaspr server entrypoint:
 
