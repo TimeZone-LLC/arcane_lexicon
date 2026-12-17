@@ -55,6 +55,13 @@ jobs:
       - name: Install package dependencies
         run: dart pub get
 
+      - name: Check the portable book compiler and runtime
+        working-directory: packages/arcane_lexicon_core
+        run: |
+          dart pub get
+          dart analyze
+          dart test
+
       - name: Analyze package
         run: dart analyze
 

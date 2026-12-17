@@ -4,6 +4,10 @@ Transform markdown directories into documentation websites with generated naviga
 
 **[Live Demo](https://timezone-llc.github.io/arcane_lexicon/)** | **[GitHub](https://github.com/TimeZone-LLC/arcane_lexicon)**
 
+## Use Markdown in a Dart application
+
+The [arcane_lexicon_core preview](packages/arcane_lexicon_core/README.md) in this checkout compiles Markdown into a Dart library. A web or native application can read the pages, search offline and follow internal links using the same data. The application supplies its own renderer. Existing Lexicon 4 sites can keep their Jaspr setup and content unchanged.
+
 ## Fastest Start
 
 Create a starter docs site, then drop markdown files into `content/`:
