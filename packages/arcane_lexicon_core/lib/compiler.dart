@@ -157,6 +157,7 @@ _Group? _readPage(File file, String parent, String section, String slug) {
     body: body,
     description: _text(data['description']) ?? '',
     component: _text(data['component']),
+    icon: _text(data['icon']),
     tags: tags is List
         ? List.unmodifiable(tags.map((tag) => tag.toString()))
         : const [],
@@ -186,6 +187,7 @@ String generateBook(LexiconBook book) {
     field('description', page.description);
     field('section', page.section);
     if (page.component case final String value) field('component', value);
+    if (page.icon case final String value) field('icon', value);
     if (page.isIndex) output.writeln('    isIndex: true,');
     if (page.tags.isNotEmpty) {
       output.writeln('    tags: [${page.tags.map(_literal).join(', ')}],');

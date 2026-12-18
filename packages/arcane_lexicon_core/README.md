@@ -37,7 +37,7 @@ Use `book.resolve(currentPage, href)` for internal links. `index.md` maps to its
 
 ## Content conventions
 
-- Use YAML frontmatter for `title`, `description`, `order`, `component` and `tags`. Without a title, the compiler uses a level-one heading or the file name.
+- Use YAML frontmatter for `title`, `description`, `order`, `component`, `icon` and `tags`. Without a title, the compiler uses a level-one heading or the file name. Readers can use `page.icon` to look up an icon by name. Missing or blank icons produce `null`.
 - Set a directory title and order in `_section.json5`, `_section.yaml` or `_section.yml`, in that order of precedence. A section with `ignore: true` is skipped. An index comes before other pages in that directory. Pages precede subsections. Both groups sort by order, title and ID.
 - The compiler skips drafts, hidden pages, empty bodies, underscore-prefixed Markdown files, hidden paths and symbolic links. Page IDs must be unique. Invalid metadata or duplicate routes fail generation before the output is written.
 - Only Markdown text and selected metadata are embedded. Copy any image and media assets the reader needs separately. The generated data does not execute embedded tags.

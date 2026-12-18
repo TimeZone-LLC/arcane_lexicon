@@ -10,6 +10,9 @@ class LexiconPage {
   final String section;
   final String body;
   final String? component;
+
+  /// Optional frontmatter icon name, resolved by the reader.
+  final String? icon;
   final List<String> tags;
 
   /// Directory indexes resolve relative links against their own ID.
@@ -22,6 +25,7 @@ class LexiconPage {
     this.description = '',
     this.section = '',
     this.component,
+    this.icon,
     this.tags = const [],
     this.isIndex = false,
   });

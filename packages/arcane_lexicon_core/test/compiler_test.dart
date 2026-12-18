@@ -57,6 +57,15 @@ void main() {
     expect(book.resolve(book.pages[1], 'z.md'), first);
   });
 
+  test('icons are trimmed and omitted when absent or blank', () {
+    put('index.md', '---\nicon: "  book-open  "\n---\nGuide');
+    put('a.md', '---\nicon: "   "\n---\nEmpty');
+    put('b.md', 'No metadata');
+    final book = compileBook({'kb': root});
+    expect(book.pages.map((page) => page.icon), ['book-open', null, null]);
+    expect('icon:'.allMatches(generateBook(book)), hasLength(1));
+  });
+
   test(
     'invalid metadata and conflicting routes fail with useful diagnostics',
     () {
@@ -95,7 +104,7 @@ void main() {
 ''';
       put(
         'index.md',
-        '---\ntitle: Home\ncomponent: button\ndescription: Shown here\n---\n$body',
+        '---\ntitle: Home\ncomponent: button\nicon: pointer\ndescription: Shown here\n---\n$body',
       );
       final generated = generateBook(compileBook({'jaspr': root}));
       expect(generated, generateBook(compileBook({'jaspr': root})));
@@ -106,7 +115,7 @@ import 'docs.dart';
 
 void main() {
   final page = book.pages.single;
-  print(jsonEncode([page.id, page.component, page.description, page.body]));
+  print(jsonEncode([page.id, page.component, page.icon, page.description, page.body]));
 }
 ''');
       final config = p.absolute('.dart_tool', 'package_config.json');
@@ -118,6 +127,7 @@ void main() {
       expect(jsonDecode(result.stdout as String), [
         'jaspr',
         'button',
+        'pointer',
         'Shown here',
         body,
       ]);
