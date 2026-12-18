@@ -7,6 +7,8 @@ class LexiconPage {
   final String id;
   final String title;
   final String description;
+  final String? author;
+  final String? date;
   final String section;
   final String body;
   final String? component;
@@ -23,6 +25,8 @@ class LexiconPage {
     required this.title,
     required this.body,
     this.description = '',
+    this.author,
+    this.date,
     this.section = '',
     this.component,
     this.icon,

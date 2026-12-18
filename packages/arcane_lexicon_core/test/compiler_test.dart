@@ -66,6 +66,19 @@ void main() {
     expect('icon:'.allMatches(generateBook(book)), hasLength(1));
   });
 
+  test('absent or blank author and date are omitted', () {
+    put('index.md', '---\nauthor: "   "\ndate: ""\n---\nGuide');
+    put('a.md', 'No metadata');
+    final book = compileBook({'kb': root});
+    for (final page in book.pages) {
+      expect(page.author, isNull);
+      expect(page.date, isNull);
+    }
+    final generated = generateBook(book);
+    expect(generated, isNot(contains('author:')));
+    expect(generated, isNot(contains('date:')));
+  });
+
   test(
     'invalid metadata and conflicting routes fail with useful diagnostics',
     () {
@@ -104,7 +117,8 @@ void main() {
 ''';
       put(
         'index.md',
-        '---\ntitle: Home\ncomponent: button\nicon: pointer\ndescription: Shown here\n---\n$body',
+        '---\ntitle: Home\ncomponent: button\nicon: pointer\ndescription: Shown here\n'
+            'author: "  Arcane Arts  "\ndate: 2025-01-11\n---\n$body',
       );
       final generated = generateBook(compileBook({'jaspr': root}));
       expect(generated, generateBook(compileBook({'jaspr': root})));
@@ -115,7 +129,9 @@ import 'docs.dart';
 
 void main() {
   final page = book.pages.single;
-  print(jsonEncode([page.id, page.component, page.icon, page.description, page.body]));
+  print(jsonEncode([
+    page.id, page.component, page.icon, page.description, page.author, page.date, page.body,
+  ]));
 }
 ''');
       final config = p.absolute('.dart_tool', 'package_config.json');
@@ -129,6 +145,8 @@ void main() {
         'button',
         'pointer',
         'Shown here',
+        'Arcane Arts',
+        '2025-01-11',
         body,
       ]);
     },

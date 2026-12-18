@@ -156,6 +156,8 @@ _Group? _readPage(File file, String parent, String section, String slug) {
     section: section,
     body: body,
     description: _text(data['description']) ?? '',
+    author: _text(data['author']),
+    date: _text(data['date']),
     component: _text(data['component']),
     icon: _text(data['icon']),
     tags: tags is List
@@ -185,6 +187,8 @@ String generateBook(LexiconBook book) {
     field('id', page.id);
     field('title', page.title);
     field('description', page.description);
+    if (page.author case final String value) field('author', value);
+    if (page.date case final String value) field('date', value);
     field('section', page.section);
     if (page.component case final String value) field('component', value);
     if (page.icon case final String value) field('icon', value);
