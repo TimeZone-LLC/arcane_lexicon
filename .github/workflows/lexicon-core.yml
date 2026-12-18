@@ -1,0 +1,33 @@
+name: Lexicon Core
+
+# Core-only changes need the same checks as the site build without publishing Pages.
+on:
+  pull_request:
+    paths:
+      - 'packages/arcane_lexicon_core/**'
+      - 'analysis_options.yaml'
+      - '.github/workflows/lexicon-core.yml'
+  push:
+    branches: [master, arcane-ui/preview]
+    paths:
+      - 'packages/arcane_lexicon_core/**'
+      - 'analysis_options.yaml'
+      - '.github/workflows/lexicon-core.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/arcane_lexicon_core
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: 3.13.7
+      - run: dart pub get
+      - run: dart analyze
+      - run: dart test
