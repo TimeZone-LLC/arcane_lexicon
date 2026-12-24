@@ -236,3 +236,8 @@ pnpm-lock.yaml
 
 CHANGELOG.md
 example/web/search-index.json
+
+# Notes stay local
+*.md
+!README.md
+!example/content/**/*.md
