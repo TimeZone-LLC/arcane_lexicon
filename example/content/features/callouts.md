@@ -1,101 +1,54 @@
 ---
-title: Callout Blocks
-description: GitHub callout markdown and callout tag components
+title: Callouts
+description: Notes, tips and warnings
 icon: info
 order: 6
-tags:
-  - callouts
-  - alerts
-  - admonitions
-author: Arcane Arts
-date: 2026-03-03
 ---
 
-Arcane Lexicon supports two callout authoring styles:
-
-1. GitHub-style callout markdown (`> [!TYPE]`).
-2. Rich markdown callout tags (`<Note>`, `<Warning>`, etc.).
-
-Both forms render as open, compact sections with a single semantic icon and neutral dividers.
-
-## GitHub-Style Callouts
-
-### Note
+```markdown
+> [!NOTE]
+> Pages with `draft: true` are not part of the site.
+```
 
 > [!NOTE]
-> Informational content for additional context.
+> Pages with `draft: true` are not part of the site.
 
-### Tip
+There are five kinds:
 
 > [!TIP]
-> Suggestions and best-practice guidance.
-
-### Important
+> Something that saves time.
 
 > [!IMPORTANT]
-> High-priority content that should not be skipped.
-
-### Warning
+> Something that the reader needs to know.
 
 > [!WARNING]
-> Potentially problematic operations or caveats.
-
-### Caution
+> Something that can go wrong.
 
 > [!CAUTION]
-> Dangerous or irreversible actions.
+> Something that cannot be undone.
 
-### Optional Title
-
-> [!WARNING] Java 21 Required
-> Arcane Lexicon tooling requires Java 21 or newer in this environment.
-
-## Rich Callout Tags
-
-<Note title="Tag Note">
-  Tag-based callouts are component-rendered.
-</Note>
-
-<Tip title="Tag Tip">
-  These use Arcane Lucide icons.
-</Tip>
-
-<Info title="Tag Info">
-  Info maps to note styling.
-</Info>
-
-<Check title="Tag Check">
-  Check maps to tip styling.
-</Check>
-
-<Warning title="Tag Warning">
-  Warning style variant.
-</Warning>
-
-<Caution title="Tag Caution">
-  Caution style variant.
-</Caution>
-
-<Important title="Tag Important">
-  Important style variant.
-</Important>
-
-## Syntax
-
-### GitHub Syntax
+## A title of your own
 
 ```markdown
-> [!NOTE]
-> Note body text
-
-> [!WARNING] Optional title
-> Warning body text
+> [!WARNING] Back up first
+> The command deletes the old files.
 ```
 
-### Tag Syntax
+> [!WARNING] Back up first
+> The command deletes the old files.
 
-```markdown
-<Warning title="Java 21 Required">
-  Warning body text
+## As a tag
+
+The same callout as a tag, for use inside of [components](/features/rich-markdown):
+
+```html
+<Warning title="Back up first">
+  The command deletes the old files.
 </Warning>
 ```
+
+<Warning title="Back up first">
+  The command deletes the old files.
+</Warning>
+
+`<Info>` is another name for `<Note>`, and `<Check>` for `<Tip>`, each with its own title.

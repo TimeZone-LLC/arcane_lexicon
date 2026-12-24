@@ -1,33 +1,23 @@
 ---
 title: Typography
-description: Headings, lists, and text formatting
+description: Headings, text, lists, quotes and rules
 icon: type
 order: 2
-tags:
-  - typography
-  - formatting
-  - markdown
-author: Arcane Arts
-date: 2024-12-15
 ---
-
-Arcane Lexicon renders standard Markdown typography. Headings appear in the table of contents on the right.
 
 ## Headings
 
-All headings from H2-H4 are tracked in the table of contents.
+The contents list beside the text has the headings of the second and third level.
 
-### Third Level (H3)
+### Third level
 
-Nested headings create hierarchy in your documentation.
+Three number signs.
 
-#### Fourth Level (H4)
+#### Fourth level
 
-Even deeper nesting for detailed sections.
+Four number signs.
 
-## Text Formatting
-
-Standard markdown formatting is supported:
+## Text
 
 - **Bold text** with `**double asterisks**`
 - *Italic text* with `*single asterisks*`
@@ -36,7 +26,7 @@ Standard markdown formatting is supported:
 
 ## Lists
 
-### Unordered Lists
+### Bullets
 
 - First item
 - Second item
@@ -44,7 +34,7 @@ Standard markdown formatting is supported:
   - Another nested item
 - Third item
 
-### Ordered Lists
+### Numbers
 
 1. Step one
 2. Step two
@@ -54,14 +44,14 @@ Standard markdown formatting is supported:
 
 ## Blockquotes
 
-> Blockquotes are styled with a left border and slightly muted text.
+> A quote can have several paragraphs.
 >
-> They can span multiple paragraphs.
+> This is the second one.
 
-## Horizontal Rules
+## Rules
 
-Use three dashes to create a horizontal rule:
+Three dashes draw a line:
 
 ---
 
-Content continues after the rule.
+The text goes on after it.

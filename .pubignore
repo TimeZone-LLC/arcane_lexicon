@@ -11,4 +11,5 @@ node_modules/
 .run/
 .codegraph/
 docs/
+native/
 pubspec_overrides.yaml

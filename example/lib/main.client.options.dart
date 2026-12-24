@@ -6,11 +6,6 @@
 
 import 'package:jaspr/client.dart';
 
-import 'package:arcane_lexicon_example/ascii_motion_demo.dart'
-    deferred as _ascii_motion_demo;
-import 'package:jaspr_content/components/_internal/tab_bar.dart'
-    deferred as _tab_bar;
-
 /// Default [ClientOptions] for use with your Jaspr project.
 ///
 /// Use this to initialize Jaspr **before** calling [runApp].
@@ -27,18 +22,4 @@ import 'package:jaspr_content/components/_internal/tab_bar.dart'
 ///   runApp(...);
 /// }
 /// ```
-ClientOptions get defaultClientOptions => ClientOptions(
-  clients: {
-    'ascii_motion_demo': ClientLoader(
-      (p) => _ascii_motion_demo.AsciiMotionDemo(),
-      loader: _ascii_motion_demo.loadLibrary,
-    ),
-    'jaspr_content:tab_bar': ClientLoader(
-      (p) => _tab_bar.TabBar(
-        initialValue: p['initialValue'] as String,
-        items: (p['items'] as Map<String, Object?>).cast<String, String>(),
-      ),
-      loader: _tab_bar.loadLibrary,
-    ),
-  },
-);
+ClientOptions get defaultClientOptions => ClientOptions();

@@ -1,0 +1,360 @@
+[
+ {
+  "name": "headings",
+  "markdown": "# Page title\n\n## Getting started\n\n### Install the `core` package\n\n#### Deep heading\n\n## Getting started\n\nSetext one\n==========\n\nSetext two\n----------\n\n## Symbols & \"quotes\" <Tag> [link](/x)\n\n### 1. Numbered, with *emphasis* and 100%\n",
+  "html": "<h1 id=\"page-title\">Page title</h1>\n<div class=\"kb-heading kb-heading-h2\">\n  <h2 id=\"getting-started\">Getting started</h2>\n  <a class=\"kb-heading-anchor\" href=\"/x#getting-started\" aria-label=\"Link to section: Getting started\">#</a>\n</div>\n<div class=\"kb-heading kb-heading-h3\">\n  <h3 id=\"install-the-core-package\">Install the <code>core</code> package</h3>\n  <a class=\"kb-heading-anchor\" href=\"/x#install-the-core-package\" aria-label=\"Link to section: Install the core package\">#</a>\n</div>\n<h4 id=\"deep-heading\">Deep heading</h4>\n<div class=\"kb-heading kb-heading-h2\">\n  <h2 id=\"getting-started\">Getting started</h2>\n  <a class=\"kb-heading-anchor\" href=\"/x#getting-started\" aria-label=\"Link to section: Getting started\">#</a>\n</div>\n<h1 id=\"setext-one\">Setext one</h1>\n<div class=\"kb-heading kb-heading-h2\">\n  <h2 id=\"setext-two\">Setext two</h2>\n  <a class=\"kb-heading-anchor\" href=\"/x#setext-two\" aria-label=\"Link to section: Setext two\">#</a>\n</div>\n<div class=\"kb-heading kb-heading-h2\">\n  <h2 id=\"symbols--quotes-tag-linkx\">Symbols &amp; \"quotes\" <tag> <a href=\"/x\">link</a></tag></h2>\n  <a class=\"kb-heading-anchor\" href=\"/x#symbols--quotes-tag-linkx\" aria-label=\"Link to section: Symbols &amp; &quot;quotes&quot;  link\">#</a>\n</div>\n<div class=\"kb-heading kb-heading-h3\">\n  <h3 id=\"1-numbered-with-emphasis-and-100\">1. Numbered, with <em>emphasis</em> and 100%</h3>\n  <a class=\"kb-heading-anchor\" href=\"/x#1-numbered-with-emphasis-and-100\" aria-label=\"Link to section: 1. Numbered, with emphasis and 100%\">#</a>\n</div>\n",
+  "contents": [
+   [
+    "Getting started",
+    "getting-started",
+    [
+     [
+      "Install the core package",
+      "install-the-core-package",
+      []
+     ]
+    ]
+   ],
+   [
+    "Getting started",
+    "getting-started",
+    []
+   ],
+   [
+    "Setext two",
+    "setext-two",
+    []
+   ],
+   [
+    "Symbols & \"quotes\"  link",
+    "symbols--quotes-tag-linkx",
+    [
+     [
+      "1. Numbered, with emphasis and 100%",
+      "1-numbered-with-emphasis-and-100",
+      []
+     ]
+    ]
+   ]
+  ],
+  "opensWithTitle": true,
+  "readingTime": 1
+ },
+ {
+  "name": "contents nesting",
+  "markdown": "### Orphan third level\n\n## First\n\n### First child\n\n##### Skipped\n\n### Second child\n\n> ## Quoted heading\n\n- ## Heading in a list\n\n<Card title=\"Box\">\n\n### Heading in a card\n\n</Card>\n",
+  "html": "<div class=\"kb-heading kb-heading-h3\">\n  <h3 id=\"orphan-third-level\">Orphan third level</h3>\n  <a class=\"kb-heading-anchor\" href=\"/x#orphan-third-level\" aria-label=\"Link to section: Orphan third level\">#</a>\n</div>\n<div class=\"kb-heading kb-heading-h2\">\n  <h2 id=\"first\">First</h2>\n  <a class=\"kb-heading-anchor\" href=\"/x#first\" aria-label=\"Link to section: First\">#</a>\n</div>\n<div class=\"kb-heading kb-heading-h3\">\n  <h3 id=\"first-child\">First child</h3>\n  <a class=\"kb-heading-anchor\" href=\"/x#first-child\" aria-label=\"Link to section: First child\">#</a>\n</div>\n<h5 id=\"skipped\">Skipped</h5>\n<div class=\"kb-heading kb-heading-h3\">\n  <h3 id=\"second-child\">Second child</h3>\n  <a class=\"kb-heading-anchor\" href=\"/x#second-child\" aria-label=\"Link to section: Second child\">#</a>\n</div>\n<blockquote>\n  <div class=\"kb-heading kb-heading-h2\">\n    <h2 id=\"quoted-heading\">Quoted heading</h2>\n    <a class=\"kb-heading-anchor\" href=\"/x#quoted-heading\" aria-label=\"Link to section: Quoted heading\">#</a>\n  </div>\n</blockquote>\n<ul>\n  <li>\n    <div class=\"kb-heading kb-heading-h2\"><h2 id=\"heading-in-a-list\">Heading in a list</h2><a class=\"kb-heading-anchor\" href=\"/x#heading-in-a-list\" aria-label=\"Link to section: Heading in a list\">#</a></div>\n  </li>\n</ul>\n<a class=\"kb-card kb-card-internal\" href=\"#\">\n  <div class=\"kb-card-content kb-card-content-no-icon\">\n    <div class=\"kb-card-copy\">\n      <div class=\"kb-card-title\"><span class=\"arcane-text\">Box</span></div>\n      <div class=\"kb-card-body\">\n        <div class=\"kb-heading kb-heading-h3\">\n          <h3 id=\"heading-in-a-card\">Heading in a card</h3>\n          <a class=\"kb-heading-anchor\" href=\"/x#heading-in-a-card\" aria-label=\"Link to section: Heading in a card\">#</a>\n        </div>\n      </div>\n    </div>\n  </div>\n</a>\n",
+  "contents": [
+   [
+    "First",
+    "first",
+    [
+     [
+      "First child",
+      "first-child",
+      []
+     ],
+     [
+      "Second child",
+      "second-child",
+      []
+     ]
+    ]
+   ],
+   [
+    "Quoted heading",
+    "quoted-heading",
+    []
+   ],
+   [
+    "Heading in a list",
+    "heading-in-a-list",
+    [
+     [
+      "Heading in a card",
+      "heading-in-a-card",
+      []
+     ]
+    ]
+   ]
+  ],
+  "opensWithTitle": false,
+  "readingTime": 1
+ },
+ {
+  "name": "paragraph whitespace",
+  "markdown": "First   line with    spaces\ncontinues here   \nhard break above\\\nand by backslash.\n\n**Bold** *italic* ***both*** ~~gone~~ `code  with  spaces` and `` a ` tick ``.\n\nTrailing **bold **text and a non&nbsp;breaking space &amp; &lt;tag&gt; &copy; 5 < 6.\n",
+  "html": "<p>\n  First   line with    spaces\n  continues here<br/>hard break above<br/>and by backslash.\n</p>\n<p>\n  <strong>Bold</strong> <em>italic</em> <em><strong>both</strong></em> <del>gone</del> <code>code  with  spaces</code>\n   and <code>a ` tick</code>.\n</p>\n<p>Trailing **bold **text and a non breaking space &amp; &lt;tag&gt; © 5 &lt; 6.</p>\n",
+  "contents": [],
+  "opensWithTitle": false,
+  "readingTime": 1
+ },
+ {
+  "name": "links",
+  "markdown": "[Plain](/a \"Title here\") and [`code` link](b.md) and <https://example.org/x?a=1&b=2>.\n\n[https://example.org](https://example.org) has an autolink inside, so has [www.example.org/path](/real).\n\nBare https://example.org/page, www.example.com and mail support@example.org.\n\n[Reference][ref] and [ref].\n\n[ref]: ../other/page.md#part \"Ref title\"\n",
+  "html": "<p>\n  <a href=\"/a\" title=\"Title here\">Plain</a> and <a href=\"b.md\"><code>code</code> link</a> and <a href=\"https://example.org/x?a=1&amp;amp;b=2\">https://example.org/x?a=1&amp;b=2</a>.\n</p>\n<p>\n  <a href=\"https://example.org\">https://example.org</a> has an autolink inside, so has <a href=\"/real\">www.example.org/path</a>.\n</p>\n<p>\n  Bare <a href=\"https://example.org/page\">https://example.org/page</a>, <a href=\"http://www.example.com\">www.example.com</a>\n   and mail <a href=\"mailto:support@example.org\">support@example.org</a>.\n</p>\n<p>\n  <a href=\"../other/page.md#part\" title=\"Ref title\">Reference</a> and <a href=\"../other/page.md#part\" title=\"Ref title\">ref</a>.\n</p>\n",
+  "contents": [],
+  "opensWithTitle": false,
+  "readingTime": 1
+ },
+ {
+  "name": "images",
+  "markdown": "![Alone](/img/a.png \"Shown alone\")\n\nText with ![inline](b.png) image.\n\n[![Badge](badge.svg)](https://example.org)\n\n<img src=\"/c.png\" alt=\"Raw\" width=\"320\" height=\"200\">\n\n- ![In a list](d.png)\n",
+  "html": "<p><img src=\"/img/a.png\" alt=\"Alone\" title=\"Shown alone\"/></p>\n<p>Text with <img src=\"b.png\" alt=\"inline\"/> image.</p>\n<p><a href=\"https://example.org\"><img src=\"badge.svg\" alt=\"Badge\"/></a></p>\n<img src=\"/c.png\" alt=\"Raw\" width=\"320\" height=\"200\"/>\n<ul><li><img src=\"d.png\" alt=\"In a list\"/></li></ul>\n",
+  "contents": [],
+  "opensWithTitle": false,
+  "readingTime": 1
+ },
+ {
+  "name": "fences",
+  "markdown": "```yaml title=\"config/server.yml\" {2-3}\nmotd: \"A  server\"\n  nested: true\n\n```\n\n```\nno language\n```\n\n~~~text\ntilde ``` fence\n~~~\n\n    indented code\n      keeps spaces\n\n```dart\n```\n\n```js showLineNumbers title='single quoted'\nconst a = `<b>&amp;</b>`;\n```\n",
+  "html": "<pre data-metadata=\"title=&amp;quot;config/server.yml&amp;quot; {2-3}\"><code class=\"language-yaml\">motd: \"A  server\"\n  nested: true\n\n</code></pre>\n<pre><code>no language\n</code></pre>\n<pre><code class=\"language-text\">tilde ``` fence\n</code></pre>\n<pre><code>indented code\n  keeps spaces\n</code></pre>\n<pre><code class=\"language-dart\"></code></pre>\n<pre data-metadata=\"showLineNumbers title='single quoted'\"><code class=\"language-js\">const a = `&lt;b&gt;&amp;amp;&lt;/b&gt;`;\n</code></pre>\n",
+  "contents": [],
+  "opensWithTitle": false,
+  "readingTime": 1
+ },
+ {
+  "name": "tight lists",
+  "markdown": "- one\n- two with **bold**\n  continuation line\n- three\n  - nested a\n  - nested b\n    1. deep\n    2. deeper\n- four\n\n5. five\n6. six\n",
+  "html": "<ul>\n  <li>one</li>\n  <li>\n    two with <strong>bold</strong>\n    continuation line\n  </li>\n  <li>three<ul><li>nested a</li><li>nested b<ol><li>deep</li><li>deeper</li></ol></li></ul></li>\n  <li>four</li>\n</ul>\n<ol start=\"5\"><li>five</li><li>six</li></ol>\n",
+  "contents": [],
+  "opensWithTitle": false,
+  "readingTime": 1
+ },
+ {
+  "name": "loose lists",
+  "markdown": "- first paragraph\n\n  second paragraph\n\n- item two\n\n  ```bash\n  echo hi\n  ```\n\n1. alpha\n\n2. beta\n   > quote in item\n",
+  "html": "<ul>\n  <li><p>first paragraph</p><p>second paragraph</p></li>\n  <li>\n    <p>item two</p><pre><code class=\"language-bash\">echo hi\n</code></pre>\n  </li>\n</ul>\n<ol><li><p>alpha</p></li><li><p>beta</p><blockquote><p>quote in item</p></blockquote></li></ol>\n",
+  "contents": [],
+  "opensWithTitle": false,
+  "readingTime": 1
+ },
+ {
+  "name": "mixed list",
+  "markdown": "* tight item\n* item with code\n  ```yaml\n  a: 1\n  ```\n  after the code\n* item with table\n\n  | A | B |\n  | - | - |\n  | 1 | 2 |\n",
+  "html": "<ul>\n  <li><p>tight item</p></li>\n  <li>\n    <p>item with code</p><pre><code class=\"language-yaml\">a: 1\n</code></pre><p>after the code</p>\n  </li>\n  <li>\n    <p>item with table</p><div class=\"kb-table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Table\"><table><thead><tr><th>A</th><th>B</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr></tbody></table></div>\n  </li>\n</ul>\n",
+  "contents": [],
+  "opensWithTitle": false,
+  "readingTime": 1
+ },
+ {
+  "name": "tasks",
+  "markdown": "- [ ] open task\n- [x] done **task**\n- plain item\n\n1. [x] numbered task\n\n- [ ] loose task\n\n- [X] another\n\n  with a paragraph\n",
+  "html": "<ul class=\"contains-task-list\">\n  <li class=\"task-list-item\"><input type=\"checkbox\"/>open task</li>\n  <li class=\"task-list-item\"><input type=\"checkbox\" checked=\"true\"/>done <strong>task</strong></li>\n  <li>plain item</li>\n</ul>\n<ol class=\"contains-task-list\"><li class=\"task-list-item\"><input type=\"checkbox\" checked=\"true\"/>numbered task</li></ol>\n<ul class=\"contains-task-list\">\n  <li class=\"task-list-item\"><p><input type=\"checkbox\"/>loose task</p></li>\n  <li class=\"task-list-item\"><p><input type=\"checkbox\" checked=\"true\"/>another</p><p>with a paragraph</p></li>\n</ul>\n",
+  "contents": [],
+  "opensWithTitle": false,
+  "readingTime": 1
+ },
+ {
+  "name": "tables",
+  "markdown": "| Left | Center | Right | None |\n| :--- | :----: | ----: | ---- |\n| a | `b|c` | **c** | d \\| e |\n| short |\n| [l](/l) | <kbd>K</kbd> | 3 | x | extra |\n\nText after.\n",
+  "html": "<div class=\"kb-table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Table\">\n  <table>\n    <thead>\n      <tr><th align=\"left\">Left</th><th align=\"center\">Center</th><th align=\"right\">Right</th><th>None</th></tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td align=\"left\">a</td>\n        <td align=\"center\">`b</td>\n        <td align=\"right\">c`</td>\n        <td><strong>c</strong></td>\n      </tr>\n      <tr><td align=\"left\">short</td><td></td><td></td><td></td></tr>\n      <tr>\n        <td align=\"left\"><a href=\"/l\">l</a></td>\n        <td align=\"center\"><kbd class=\"kb-kbd\"><span class=\"arcane-text\">K</span></kbd></td>\n        <td align=\"right\">3</td>\n        <td>x</td>\n      </tr>\n    </tbody>\n  </table>\n</div>\n<p>Text after.</p>\n",
+  "contents": [],
+  "opensWithTitle": false,
+  "readingTime": 1
+ },
+ {
+  "name": "quotes",
+  "markdown": "> Simple quote\n> on two lines\n>\n> - with a list\n>\n> > nested quote\n\n> lazy\ncontinuation\n",
+  "html": "<blockquote>\n  <p>\n    Simple quote\n    on two lines\n  </p>\n  <ul><li>with a list</li></ul>\n  <blockquote><p>nested quote</p></blockquote>\n</blockquote>\n<blockquote>\n  <p>\n    lazy\n    continuation\n  </p>\n</blockquote>\n",
+  "contents": [],
+  "opensWithTitle": false,
+  "readingTime": 1
+ },
+ {
+  "name": "alerts",
+  "markdown": "> [!NOTE]\n> Standard note with `code`.\n\n> [!TIP] Custom title\n> Tip body.\n>\n> Second paragraph.\n\n> [!warning]\n> Lower case.\n\n> [!IMPORTANT]\n>\n> - list\n> - items\n\n> [!CAUTION] Only a title\n\n> [!OTHER]\n> Not an alert.\n",
+  "html": "<div class=\"markdown-alert markdown-alert-note\"><p class=\"markdown-alert-title\">Note</p><p>Standard note with <code>code</code>.</p></div>\n<div class=\"markdown-alert markdown-alert-tip\"><p class=\"markdown-alert-title\">Custom title</p><p>Tip body.</p><p>Second paragraph.</p></div>\n<div class=\"markdown-alert markdown-alert-warning\"><p class=\"markdown-alert-title\">Warning</p><p>Lower case.</p></div>\n<div class=\"markdown-alert markdown-alert-important\"><p class=\"markdown-alert-title\">Important</p><ul><li>list</li><li>items</li></ul></div>\n<div class=\"markdown-alert markdown-alert-caution\"><p class=\"markdown-alert-title\">Only a title</p></div>\n<blockquote>\n  <p>\n    [!OTHER]\n    Not an alert.\n  </p>\n</blockquote>\n",
+  "contents": [],
+  "opensWithTitle": false,
+  "readingTime": 1
+ },
+ {
+  "name": "dividers and entities",
+  "markdown": "Before\n\n---\n\nMiddle\n\n***\n\nAfter :rocket: and :smile: and a colour `#ff8800` and `rgb(1,2,3)`.\n",
+  "html": "<p>Before</p>\n<hr/>\n<p>Middle</p>\n<hr/>\n<p>\n  After 🚀 and 😄 and a colour <code class=\"gfm-color_chip\">#ff8800<span style=\"background-color:#ff8800;\"></span></code>\n   and <code class=\"gfm-color_chip\">rgb(1,2,3)<span style=\"background-color:rgb(1,2,3);\"></span></code>.\n</p>\n",
+  "contents": [],
+  "opensWithTitle": false,
+  "readingTime": 1
+ },
+ {
+  "name": "inline html",
+  "markdown": "Press <kbd>Ctrl</kbd> + <kbd>C</kbd>, H<sub>2</sub>O and x<sup>2</sup>.<br>New line<br/>and <mark>marked</mark> text.\n\nA <span style=\"color:red\">styled **bold** span</span> and <u>under</u>, <b>b</b>, <i>i</i>.\n\n<abbr title=\"Frames per second\">FPS</abbr> matters. <!-- hidden --> Visible.\n",
+  "html": "<p>\n  Press <kbd class=\"kb-kbd\"><span class=\"arcane-text\">Ctrl</span></kbd> + <kbd class=\"kb-kbd\"><span class=\"arcane-text\">C</span></kbd>, H<sub>2</sub>O and x<sup>2</sup>.<br/>New line<br/>and \n  <mark>marked</mark> text.\n</p>\n<p>\n  A <span style=\"color:red\">styled </span><strong>bold</strong> span and <u>under</u>, <b>b</b>, <i>i</i>.\n</p>\n<p><abbr title=\"Frames per second\">FPS</abbr> matters. <!-- hidden --> Visible.</p>\n",
+  "contents": [],
+  "opensWithTitle": false,
+  "readingTime": 1
+ },
+ {
+  "name": "raw html blocks",
+  "markdown": "<div class=\"note\" data-x=\"1\">\n  <h2 id=\"raw\">Raw heading</h2>\n  <p>Raw   paragraph with <strong>bold</strong>\n  text.</p>\n</div>\n\n<details>\n<summary>More</summary>\n\nMarkdown **inside** details.\n\n- a\n- b\n\n</details>\n\n<!-- a comment -->\n\n<table>\n<tr><td>cell</td></tr>\n</table>\n\n<section id=\"part\">Direct text <em>here</em></section>\n\n<p align=\"center\">Centered</p>\n",
+  "html": "<div class=\"note\" data-x=\"1\">\n  <div class=\"kb-heading kb-heading-h2\"><h2 id=\"raw\">Raw heading</h2><a class=\"kb-heading-anchor\" href=\"/x#raw\" aria-label=\"Link to section: Raw heading\">#</a></div>\n  <p>Raw   paragraph with <strong>bold</strong>\n  text.</p>\n</div>\n<details>\n<summary>More</summary><p>Markdown <strong>inside</strong> details.</p><ul><li>a</li><li>b</li></ul></details>\n<!-- a comment -->\n<div class=\"kb-table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Table\">\n  <table>\n<tr><td>cell</td></tr>\n</table>\n</div>\n<section id=\"part\">Direct text <em>here</em></section>\n<p align=\"center\">Centered</p>\n",
+  "contents": [
+   [
+    "Raw heading",
+    "raw",
+    []
+   ]
+  ],
+  "opensWithTitle": false,
+  "readingTime": 1
+ },
+ {
+  "name": "raw lists",
+  "markdown": "<ul>\n  <li>One</li>\n  <li>Two <a href=\"/two\">link</a></li>\n</ul>\n\n<ol start=\"3\">\n<li>Three</li>\n</ol>\n\n<dl><dt>Term</dt><dd>Definition</dd></dl>\n",
+  "html": "<ul>\n  <li>One</li>\n  <li>Two <a href=\"/two\">link</a></li>\n</ul>\n<ol start=\"3\">\n<li>Three</li>\n</ol>\n<dl><dt>Term</dt><dd>Definition</dd></dl>\n",
+  "contents": [],
+  "opensWithTitle": false,
+  "readingTime": 1
+ },
+ {
+  "name": "footnotes",
+  "markdown": "Text with a note[^1] and another[^long].\n\n[^1]: First note.\n\n[^long]: Second note with `code`.\n",
+  "html": "<p>\n  Text with a note<sup class=\"footnote-ref\"><a href=\"#fn-1\" id=\"fnref-1\">1</a></sup> and another<sup class=\"footnote-ref\"><a href=\"#fn-long\" id=\"fnref-long\">2</a></sup>.\n</p>\n<section class=\"footnotes\">\n  <ol>\n    <li id=\"fn-1\"><p>First note. <a href=\"#fnref-1\" class=\"footnote-backref\">↩</a></p></li>\n    <li id=\"fn-long\"><p>Second note with <code>code</code>. <a href=\"#fnref-long\" class=\"footnote-backref\">↩</a></p></li>\n  </ol>\n</section>\n",
+  "contents": [],
+  "opensWithTitle": false,
+  "readingTime": 1
+ },
+ {
+  "name": "cards",
+  "markdown": "<CardGroup>\n  <Card title=\"First\" href=\"/first\" icon=\"rocket\">\n    Short text with <b>bold</b>.\n  </Card>\n  <Card title=\"Second\" href=\"https://example.org\">\n\nMarkdown **body** with `code`.\n\n- item\n\nAfter the list.\n\n  </Card>\n  <Card></Card>\n</CardGroup>\n\n<Columns cols={3}>\n<Column>\n\nLeft\n\n</Column>\n<Column>Right</Column>\n</Columns>\n\n<Tiles>\n  <Tile title=\"Static\" icon=\"box\">Tile text</Tile>\n  <Tile title=\"Linked\" href=\"/tile\" />\n</Tiles>\n",
+  "html": "<div class=\"kb-card-group\">\n  \n  <a class=\"kb-card kb-card-internal\" href=\"/first\"><div class=\"kb-card-content\"><div class=\"kb-card-icon\"><i style=\"font-family: 'lucide', sans-serif; font-style: normal; font-weight: normal; font-size: 20.0px; line-height: 1; display: inline-block; width: 20.0px; height: 20.0px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale\" aria-hidden=\"true\"></i></div><div class=\"kb-card-copy\"><div class=\"kb-card-title\"><span class=\"arcane-text\">First</span></div><div class=\"kb-card-body\">\n    Short text with <b>bold</b>.\n  </div></div></div></a>\n  <a class=\"kb-card kb-card-external\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://example.org\"><div class=\"kb-card-content kb-card-content-no-icon\"><div class=\"kb-card-copy\"><div class=\"kb-card-title\"><span class=\"arcane-text\">Second</span></div><div class=\"kb-card-body\"><p>Markdown <strong>body</strong> with <code>code</code>.</p><ul><li>item</li></ul><p>After the list.</p>  </div></div></div></a>\n  <a class=\"kb-card kb-card-internal\" href=\"#\"><div class=\"kb-card-content kb-card-content-no-icon\"><div class=\"kb-card-copy\"><div class=\"kb-card-title\"><span class=\"arcane-text\">Card</span></div><div class=\"kb-card-body\"></div></div></div></a>\n\n</div>\n<div class=\"kb-columns kb-columns-3\">\n  \n<div class=\"kb-column\"><p>Left</p></div>\n<div class=\"kb-column\">Right</div>\n\n</div>\n<div class=\"kb-tiles\">\n  \n  <div class=\"kb-tile kb-tile-static\"><div class=\"kb-tile-content\"><div class=\"kb-tile-icon\"><i style=\"font-family: 'lucide', sans-serif; font-style: normal; font-weight: normal; font-size: 20.0px; line-height: 1; display: inline-block; width: 20.0px; height: 20.0px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale\" aria-hidden=\"true\"></i></div><div class=\"kb-tile-copy\"><div class=\"kb-tile-title\"><span class=\"arcane-text\">Static</span></div><div class=\"kb-tile-body\">Tile text</div></div></div></div>\n  <a class=\"kb-tile kb-tile-link kb-tile-internal\" href=\"/tile\"><div class=\"kb-tile-content kb-tile-content-no-icon\"><div class=\"kb-tile-copy\"><div class=\"kb-tile-title\"><span class=\"arcane-text\">Linked</span></div><div class=\"kb-tile-body\"></div></div></div></a>\n\n</div>\n",
+  "contents": [],
+  "opensWithTitle": false,
+  "readingTime": 1
+ },
+ {
+  "name": "steps",
+  "markdown": "<Steps>\n  <Step title=\"Install\">\n\nRun this.\n\n```bash\ndart pub get\n```\n\n  </Step>\n  <Step>\n    Plain step text\n  </Step>\n</Steps>\n",
+  "html": "<div class=\"kb-steps\">\n  \n  <div class=\"kb-step\"><div class=\"kb-step-marker\"></div><div class=\"kb-step-main\"><div class=\"kb-step-title\"><span class=\"arcane-text\">Install</span></div><div class=\"kb-step-body\"><p>Run this.</p><pre><code class=\"language-bash\">dart pub get\n</code></pre>  </div></div></div>\n  <div class=\"kb-step\"><div class=\"kb-step-marker\"></div><div class=\"kb-step-main\"><div class=\"kb-step-title\"><span class=\"arcane-text\">Step</span></div><div class=\"kb-step-body\">\n    Plain step text\n  </div></div></div>\n\n</div>\n",
+  "contents": [],
+  "opensWithTitle": false,
+  "readingTime": 1
+ },
+ {
+  "name": "disclosures",
+  "markdown": "<AccordionGroup>\n<Accordion title=\"Closed\">\n\nBody one.\n\n</Accordion>\n<Accordion title=\"Open\" defaultOpen>\nBody two.\n</Accordion>\n<Accordion open=\"false\" title=\"Still closed\">x</Accordion>\n</AccordionGroup>\n\n<Expandable title=\"Details here\" defaultOpen={true}>\n\nExpanded text.\n\n</Expandable>\n\n<Expandable>\nDefault title\n</Expandable>\n",
+  "html": "<div class=\"kb-accordion-group\">\n  \n<details class=\"kb-accordion\"><summary class=\"kb-accordion-summary\"><div class=\"kb-accordion-title\"><span class=\"arcane-text\">Closed</span></div><div class=\"kb-accordion-chevron\"><i style=\"font-family: 'lucide', sans-serif; font-style: normal; font-weight: normal; font-size: 16.0px; line-height: 1; display: inline-block; width: 16.0px; height: 16.0px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale\" aria-hidden=\"true\"></i></div></summary><div class=\"kb-accordion-content\"><p>Body one.</p></div></details>\n<details class=\"kb-accordion\" open><summary class=\"kb-accordion-summary\"><div class=\"kb-accordion-title\"><span class=\"arcane-text\">Open</span></div><div class=\"kb-accordion-chevron\"><i style=\"font-family: 'lucide', sans-serif; font-style: normal; font-weight: normal; font-size: 16.0px; line-height: 1; display: inline-block; width: 16.0px; height: 16.0px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale\" aria-hidden=\"true\"></i></div></summary><div class=\"kb-accordion-content\">\nBody two.\n</div></details>\n<details class=\"kb-accordion\"><summary class=\"kb-accordion-summary\"><div class=\"kb-accordion-title\"><span class=\"arcane-text\">Still closed</span></div><div class=\"kb-accordion-chevron\"><i style=\"font-family: 'lucide', sans-serif; font-style: normal; font-weight: normal; font-size: 16.0px; line-height: 1; display: inline-block; width: 16.0px; height: 16.0px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale\" aria-hidden=\"true\"></i></div></summary><div class=\"kb-accordion-content\">x</div></details>\n\n</div>\n<details class=\"kb-expandable\" open>\n  <summary class=\"kb-expandable-summary\">\n    <div class=\"kb-expandable-title\"><span class=\"arcane-text\">Details here</span></div>\n    <div class=\"kb-expandable-chevron\">\n      <i style=\"font-family: 'lucide', sans-serif; font-style: normal; font-weight: normal; font-size: 16.0px; line-height: 1; display: inline-block; width: 16.0px; height: 16.0px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale\" aria-hidden=\"true\"></i>\n    </div>\n  </summary>\n  <div class=\"kb-expandable-content\"><p>Expanded text.</p></div>\n</details>\n<details class=\"kb-expandable\">\n  <summary class=\"kb-expandable-summary\">\n    <div class=\"kb-expandable-title\"><span class=\"arcane-text\">Details</span></div>\n    <div class=\"kb-expandable-chevron\">\n      <i style=\"font-family: 'lucide', sans-serif; font-style: normal; font-weight: normal; font-size: 16.0px; line-height: 1; display: inline-block; width: 16.0px; height: 16.0px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale\" aria-hidden=\"true\"></i>\n    </div>\n  </summary>\n  <div class=\"kb-expandable-content\">\n    \nDefault title\n\n  </div>\n</details>\n",
+  "contents": [],
+  "opensWithTitle": false,
+  "readingTime": 1
+ },
+ {
+  "name": "tabs",
+  "markdown": "<Tabs defaultValue=\"b\">\n<TabItem label=\"First\" value=\"a\">\n\nTab **one**.\n\n</TabItem>\n<TabItem label=\"Second\" value=\"b\">\n\n```yaml\ntab: two\n```\n\n</TabItem>\n</Tabs>\n",
+  "html": "<div class=\"tabs\">\n  <div class=\"tab-bar\"><button active>First</button><button>Second</button></div>\n  <div>\n    <div class=\"tab-content\" data-tab=\"a\" label=\"First\" active><p>Tab <strong>one</strong>.</p></div>\n    <div class=\"tab-content\" data-tab=\"b\" label=\"Second\">\n      <pre><code class=\"language-yaml\">tab: two\n</code></pre>\n    </div>\n  </div>\n</div>\n",
+  "contents": [],
+  "opensWithTitle": false,
+  "readingTime": 1
+ },
+ {
+  "name": "callout tags",
+  "markdown": "<Note>\n\nNote body.\n\n</Note>\n\n<Warning title=\"Careful now\">\nPlain warning.\n</Warning>\n\n<Info>\nInfo body.\n</Info>\n\n<Check title=\"[!TIP] Marked\">\nCheck body.\n</Check>\n\n<Important>One line important.</Important>\n\n<tip>Lower case one liner.</tip>\n",
+  "html": "<div class=\"kb-callout kb-callout-note\">\n  <div class=\"kb-callout-title\">\n    <div class=\"kb-callout-icon\">\n      <i style=\"font-family: 'lucide', sans-serif; font-style: normal; font-weight: normal; font-size: 16.0px; line-height: 1; display: inline-block; width: 16.0px; height: 16.0px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale\" aria-hidden=\"true\"></i>\n    </div>\n    <span class=\"arcane-text\">Note</span>\n  </div>\n  <div class=\"kb-callout-content\"><p>Note body.</p></div>\n</div>\n<div class=\"kb-callout kb-callout-warning\">\n  <div class=\"kb-callout-title\">\n    <div class=\"kb-callout-icon\">\n      <i style=\"font-family: 'lucide', sans-serif; font-style: normal; font-weight: normal; font-size: 16.0px; line-height: 1; display: inline-block; width: 16.0px; height: 16.0px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale\" aria-hidden=\"true\"></i>\n    </div>\n    <span class=\"arcane-text\">Careful now</span>\n  </div>\n  <div class=\"kb-callout-content\">\n    \nPlain warning.\n\n  </div>\n</div>\n<div class=\"kb-callout kb-callout-note\">\n  <div class=\"kb-callout-title\">\n    <div class=\"kb-callout-icon\">\n      <i style=\"font-family: 'lucide', sans-serif; font-style: normal; font-weight: normal; font-size: 16.0px; line-height: 1; display: inline-block; width: 16.0px; height: 16.0px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale\" aria-hidden=\"true\"></i>\n    </div>\n    <span class=\"arcane-text\">Info</span>\n  </div>\n  <div class=\"kb-callout-content\">\n    \nInfo body.\n\n  </div>\n</div>\n<div class=\"kb-callout kb-callout-tip\">\n  <div class=\"kb-callout-title\">\n    <div class=\"kb-callout-icon\">\n      <i style=\"font-family: 'lucide', sans-serif; font-style: normal; font-weight: normal; font-size: 16.0px; line-height: 1; display: inline-block; width: 16.0px; height: 16.0px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale\" aria-hidden=\"true\"></i>\n    </div>\n    <span class=\"arcane-text\">Marked</span>\n  </div>\n  <div class=\"kb-callout-content\">\n    \nCheck body.\n\n  </div>\n</div>\n<p>\n  <div class=\"kb-callout kb-callout-important\"><div class=\"kb-callout-title\"><div class=\"kb-callout-icon\"><i style=\"font-family: 'lucide', sans-serif; font-style: normal; font-weight: normal; font-size: 16.0px; line-height: 1; display: inline-block; width: 16.0px; height: 16.0px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale\" aria-hidden=\"true\"></i></div><span class=\"arcane-text\">Important</span></div><div class=\"kb-callout-content\">One line important.</div></div>\n</p>\n<p>\n  <div class=\"kb-callout kb-callout-tip\"><div class=\"kb-callout-title\"><div class=\"kb-callout-icon\"><i style=\"font-family: 'lucide', sans-serif; font-style: normal; font-weight: normal; font-size: 16.0px; line-height: 1; display: inline-block; width: 16.0px; height: 16.0px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale\" aria-hidden=\"true\"></i></div><span class=\"arcane-text\">Tip</span></div><div class=\"kb-callout-content\">Lower case one liner.</div></div>\n</p>\n",
+  "contents": [],
+  "opensWithTitle": false,
+  "readingTime": 1
+ },
+ {
+  "name": "banners and panels",
+  "markdown": "<Banner title=\"Heads up\" type=\"warning\">\n\nBanner **text**.\n\n</Banner>\n\n<Banner href=\"/more\">\nLinked banner\n</Banner>\n\n<Panel title=\"Panel\" icon=\"settings\">\nPanel text.\n</Panel>\n\n<Panel>\n\nUntitled panel.\n\n</Panel>\n\n<Frame label=\"Figure\" caption=\"A caption\">\n<img src=\"/frame.png\" alt=\"Framed\">\n</Frame>\n\n<Update label=\"v2.0\" date=\"2026-01-02\">\n\n- Added a thing\n\n</Update>\n\n<View title=\"Preview\" icon=\"eye\">\nView text\n</View>\n",
+  "html": "<div class=\"kb-banner kb-banner-warning\">\n  <div class=\"kb-banner-inner\">\n    <div class=\"kb-banner-leading\">\n      <div class=\"kb-banner-icon\">\n        <i style=\"font-family: 'lucide', sans-serif; font-style: normal; font-weight: normal; font-size: 16.0px; line-height: 1; display: inline-block; width: 16.0px; height: 16.0px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale\" aria-hidden=\"true\"></i>\n      </div>\n      <div class=\"kb-banner-title\"><span class=\"arcane-text\">Heads up</span></div>\n    </div>\n    <div class=\"kb-banner-body\"><p>Banner <strong>text</strong>.</p></div>\n  </div>\n</div>\n<a class=\"kb-banner kb-banner-info\" href=\"/more\">\n  <div class=\"kb-banner-inner\">\n    <div class=\"kb-banner-leading\">\n      <div class=\"kb-banner-icon\">\n        <i style=\"font-family: 'lucide', sans-serif; font-style: normal; font-weight: normal; font-size: 16.0px; line-height: 1; display: inline-block; width: 16.0px; height: 16.0px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale\" aria-hidden=\"true\"></i>\n      </div>\n      <div class=\"kb-banner-title\"><span class=\"arcane-text\">Notice</span></div>\n    </div>\n    <div class=\"kb-banner-body\">\n      \nLinked banner\n\n    </div>\n  </div>\n</a>\n<div class=\"kb-panel\">\n  <div class=\"kb-panel-title\">\n    <div class=\"kb-panel-icon\">\n      <i style=\"font-family: 'lucide', sans-serif; font-style: normal; font-weight: normal; font-size: 16.0px; line-height: 1; display: inline-block; width: 16.0px; height: 16.0px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale\" aria-hidden=\"true\"></i>\n    </div>\n    <span class=\"arcane-text\">Panel</span>\n  </div>\n  <div class=\"kb-panel-content\">\n    \nPanel text.\n\n  </div>\n</div>\n<div class=\"kb-panel\"><div class=\"kb-panel-content\"><p>Untitled panel.</p></div></div>\n<div class=\"kb-frame\">\n  <div class=\"kb-frame-label\"><span class=\"arcane-text\">Figure</span></div>\n  <div class=\"kb-frame-body\">\n    \n<img src=\"/frame.png\" alt=\"Framed\"/>\n\n  </div>\n  <div class=\"kb-frame-caption\"><span class=\"arcane-text\">A caption</span></div>\n</div>\n<div class=\"kb-update\">\n  <div class=\"kb-update-head\">\n    <div class=\"kb-update-icon\">\n      <i style=\"font-family: 'lucide', sans-serif; font-style: normal; font-weight: normal; font-size: 16.0px; line-height: 1; display: inline-block; width: 16.0px; height: 16.0px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale\" aria-hidden=\"true\"></i>\n    </div>\n    <div class=\"kb-update-label\"><span class=\"arcane-text\">v2.0</span></div>\n    <div class=\"kb-update-date\"><span class=\"arcane-text\">2026-01-02</span></div>\n  </div>\n  <div class=\"kb-update-body\"><ul><li>Added a thing</li></ul></div>\n</div>\n<div class=\"kb-view\">\n  <div class=\"kb-view-title\">\n    <div class=\"kb-view-icon\">\n      <i style=\"font-family: 'lucide', sans-serif; font-style: normal; font-weight: normal; font-size: 16.0px; line-height: 1; display: inline-block; width: 16.0px; height: 16.0px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale\" aria-hidden=\"true\"></i>\n    </div>\n    <span class=\"arcane-text\">Preview</span>\n  </div>\n  <div class=\"kb-view-body\">\n    \nView text\n\n  </div>\n</div>\n",
+  "contents": [],
+  "opensWithTitle": false,
+  "readingTime": 1
+ },
+ {
+  "name": "api fields",
+  "markdown": "<Endpoint method=\"post\" path=\"/v1/items\" />\n\n<Endpoint url=\"/v1/list\" />\n\n<FieldGroup>\n<ParamField path=\"id\" type=\"int\" required>\n\nThe item id.\n\n</ParamField>\n<ParamField name=\"page\" in=\"query\">Page number.</ParamField>\n<ParamField body=\"name\">Body name.</ParamField>\n<ResponseField name=\"items\" type=\"array\" required=\"true\">\n\nList of items.\n\n</ResponseField>\n<ResponseField></ResponseField>\n</FieldGroup>\n",
+  "html": "<div class=\"kb-endpoint kb-endpoint-post\">\n  <div class=\"kb-endpoint-method\"><span class=\"arcane-text\">POST</span></div>\n  <div class=\"kb-endpoint-path\"><span class=\"arcane-text\">/v1/items</span></div>\n</div>\n<div class=\"kb-endpoint kb-endpoint-get\">\n  <div class=\"kb-endpoint-method\"><span class=\"arcane-text\">GET</span></div>\n  <div class=\"kb-endpoint-path\"><span class=\"arcane-text\">/v1/list</span></div>\n</div>\n<div class=\"kb-field-group\">\n  \n<div class=\"kb-field kb-param-field\"><div class=\"kb-field-head\"><div class=\"kb-field-name\"><span class=\"arcane-text\">id</span></div><div class=\"kb-field-badge kb-field-location\"><span class=\"arcane-text\">path</span></div><div class=\"kb-field-type\"><span class=\"arcane-text\">int</span></div><div class=\"kb-field-badge kb-field-required\"><span class=\"arcane-text\">required</span></div></div><div class=\"kb-field-body\"><p>The item id.</p></div></div>\n<div class=\"kb-field kb-param-field\"><div class=\"kb-field-head\"><div class=\"kb-field-name\"><span class=\"arcane-text\">page</span></div><div class=\"kb-field-badge kb-field-location\"><span class=\"arcane-text\">query</span></div><div class=\"kb-field-type\"><span class=\"arcane-text\">string</span></div></div><div class=\"kb-field-body\">Page number.</div></div>\n<div class=\"kb-field kb-param-field\"><div class=\"kb-field-head\"><div class=\"kb-field-name\"><span class=\"arcane-text\">name</span></div><div class=\"kb-field-badge kb-field-location\"><span class=\"arcane-text\">body</span></div><div class=\"kb-field-type\"><span class=\"arcane-text\">string</span></div></div><div class=\"kb-field-body\">Body name.</div></div>\n<div class=\"kb-field kb-response-field\"><div class=\"kb-field-head\"><div class=\"kb-field-name\"><span class=\"arcane-text\">items</span></div><div class=\"kb-field-type\"><span class=\"arcane-text\">array</span></div><div class=\"kb-field-badge kb-field-required\"><span class=\"arcane-text\">required</span></div></div><div class=\"kb-field-body\"><p>List of items.</p></div></div>\n<div class=\"kb-field kb-response-field\"><div class=\"kb-field-head\"><div class=\"kb-field-name\"><span class=\"arcane-text\">field</span></div><div class=\"kb-field-type\"><span class=\"arcane-text\">string</span></div></div><div class=\"kb-field-body\"></div></div>\n\n</div>\n",
+  "contents": [],
+  "opensWithTitle": false,
+  "readingTime": 1
+ },
+ {
+  "name": "resources and trees",
+  "markdown": "<ResourceGrid>\n<Resource title=\"Docs\" href=\"https://example.org\" label=\"Guide\">Read it</Resource>\n<Resource icon=\"link\"></Resource>\n</ResourceGrid>\n\n<Tree>\n<Tree.Folder name=\"config\" defaultOpen>\n<Tree.File name=\"server.yml\" />\n<Tree.File label=\"paper.yml\"></Tree.File>\n</Tree.Folder>\n<Tree.Folder name=\"closed\"></Tree.Folder>\n<Tree.File />\n</Tree>\n\n<Color>\n<Color.Item value=\"#ff0000\" label=\"Red\" />\n<Color.Item hex=\"#00ff00\" />\n</Color>\n",
+  "html": "<div class=\"kb-resource-grid\">\n  \n<a class=\"kb-resource kb-resource-link\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://example.org\"><div class=\"kb-resource-content\"><div class=\"kb-resource-icon\"><i style=\"font-family: 'lucide', sans-serif; font-style: normal; font-weight: normal; font-size: 16.0px; line-height: 1; display: inline-block; width: 16.0px; height: 16.0px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale\" aria-hidden=\"true\"></i></div><div class=\"kb-resource-copy\"><div class=\"kb-resource-label\"><span class=\"arcane-text\">Guide</span></div><div class=\"kb-resource-title\"><span class=\"arcane-text\">Docs</span></div><div class=\"kb-resource-body\">Read it</div></div></div></a>\n<div class=\"kb-resource kb-resource-static\"><div class=\"kb-resource-content\"><div class=\"kb-resource-icon\"><i style=\"font-family: 'lucide', sans-serif; font-style: normal; font-weight: normal; font-size: 16.0px; line-height: 1; display: inline-block; width: 16.0px; height: 16.0px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale\" aria-hidden=\"true\"></i></div><div class=\"kb-resource-copy\"><div class=\"kb-resource-title\"><span class=\"arcane-text\">Resource</span></div><div class=\"kb-resource-body\"></div></div></div></div>\n\n</div>\n<ul class=\"kb-tree\">\n  \n<li class=\"kb-tree-item kb-tree-folder\"><details class=\"kb-tree-folder-details\" open><summary class=\"kb-tree-folder-summary\"><div class=\"kb-tree-folder-label\"><span class=\"arcane-text\">config</span></div><div class=\"kb-tree-folder-chevron\"><i style=\"font-family: 'lucide', sans-serif; font-style: normal; font-weight: normal; font-size: 16.0px; line-height: 1; display: inline-block; width: 16.0px; height: 16.0px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale\" aria-hidden=\"true\"></i></div></summary><ul class=\"kb-tree-branch\">\n<li class=\"kb-tree-item kb-tree-file\"><div class=\"kb-tree-file-row\"><div class=\"kb-tree-file-icon\"><i style=\"font-family: 'lucide', sans-serif; font-style: normal; font-weight: normal; font-size: 16.0px; line-height: 1; display: inline-block; width: 16.0px; height: 16.0px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale\" aria-hidden=\"true\"></i></div><div class=\"kb-tree-file-label\"><span class=\"arcane-text\">server.yml</span></div></div><div class=\"kb-tree-file-extra\"></div></li>\n<li class=\"kb-tree-item kb-tree-file\"><div class=\"kb-tree-file-row\"><div class=\"kb-tree-file-icon\"><i style=\"font-family: 'lucide', sans-serif; font-style: normal; font-weight: normal; font-size: 16.0px; line-height: 1; display: inline-block; width: 16.0px; height: 16.0px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale\" aria-hidden=\"true\"></i></div><div class=\"kb-tree-file-label\"><span class=\"arcane-text\">paper.yml</span></div></div><div class=\"kb-tree-file-extra\"></div></li>\n</ul></details></li>\n<li class=\"kb-tree-item kb-tree-folder\"><details class=\"kb-tree-folder-details\"><summary class=\"kb-tree-folder-summary\"><div class=\"kb-tree-folder-label\"><span class=\"arcane-text\">closed</span></div><div class=\"kb-tree-folder-chevron\"><i style=\"font-family: 'lucide', sans-serif; font-style: normal; font-weight: normal; font-size: 16.0px; line-height: 1; display: inline-block; width: 16.0px; height: 16.0px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale\" aria-hidden=\"true\"></i></div></summary><ul class=\"kb-tree-branch\"></ul></details></li>\n<li class=\"kb-tree-item kb-tree-file\"><div class=\"kb-tree-file-row\"><div class=\"kb-tree-file-icon\"><i style=\"font-family: 'lucide', sans-serif; font-style: normal; font-weight: normal; font-size: 16.0px; line-height: 1; display: inline-block; width: 16.0px; height: 16.0px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale\" aria-hidden=\"true\"></i></div><div class=\"kb-tree-file-label\"><span class=\"arcane-text\">file</span></div></div><div class=\"kb-tree-file-extra\"></div></li>\n\n</ul>\n<div class=\"kb-color-grid\">\n  \n<div class=\"kb-color-item\"><div class=\"kb-color-swatch\" style=\"background: #ff0000\"></div><div class=\"kb-color-meta\"><div class=\"kb-color-label\"><span class=\"arcane-text\">Red</span></div><div class=\"kb-color-value\"><span class=\"arcane-text\">#ff0000</span></div><div class=\"kb-color-extra\"></div></div></div>\n<div class=\"kb-color-item\"><div class=\"kb-color-swatch\" style=\"background: #00ff00\"></div><div class=\"kb-color-meta\"><div class=\"kb-color-label\"><span class=\"arcane-text\">#00ff00</span></div><div class=\"kb-color-value\"><span class=\"arcane-text\">#00ff00</span></div><div class=\"kb-color-extra\"></div></div></div>\n\n</div>\n",
+  "contents": [],
+  "opensWithTitle": false,
+  "readingTime": 1
+ },
+ {
+  "name": "code group",
+  "markdown": "<CodeGroup title=\"Install\">\n```js\nnpm install x\n```\n```sh\necho \"hi\"\n```\n</CodeGroup>\n\n<CodeGroup>\n\n```dart\nvoid main() {}\n```\n\n</CodeGroup>\n",
+  "html": "<div class=\"kb-code-group\">\n  <div class=\"kb-code-group-title\"><span class=\"arcane-text\">Install</span></div>\n  <div class=\"kb-code-group-body\">\n    <pre><code class=\"language-js\">npm install x</code></pre>\n    <pre><code class=\"language-sh\">echo \"hi\"</code></pre>\n  </div>\n</div>\n<div class=\"kb-code-group\">\n  <div class=\"kb-code-group-body\">\n    <pre><code class=\"language-dart\">void main() {}\n</code></pre>\n  </div>\n</div>\n",
+  "contents": [],
+  "opensWithTitle": false,
+  "readingTime": 1
+ },
+ {
+  "name": "inline components",
+  "markdown": "Press <Kbd>Shift</Kbd> then <Key label=\"F3\" /> and open <FilePath path=\"config/a.yml\" />.\n\nHover <Tooltip tip=\"Extra help\">this word</Tooltip> please.\n\n<Badge color=\"success\">New</Badge>\n\n<Badge>\n\nMarkdown *badge*\n\n</Badge>\n\n<Icon name=\"rocket\" size=\"lg\" />\n\n<Kbd key=\"Esc\" />\n\n<FilePath value=\"/etc/hosts\" icon=\"settings\" />\n",
+  "html": "<p>\n  Press <kbd class=\"kb-kbd\"><span class=\"arcane-text\">Shift</span></kbd> then <kbd class=\"kb-kbd\"><span class=\"arcane-text\">F3</span></kbd> and open <code>config/a.yml</code>.\n</p>\n<p>\n  Hover <span class=\"kb-tooltip kb-tooltip-ready\" title=\"Extra help\" data-tip=\"Extra help\">this word</span>\n   please.\n</p>\n<p><span>New</span></p>\n<div class=\"kb-badge kb-badge-default\"><p>Markdown <em>badge</em></p></div>\n<div class=\"kb-inline-icon\">\n  <i style=\"font-family: 'lucide', sans-serif; font-style: normal; font-weight: normal; font-size: 24.0px; line-height: 1; display: inline-block; width: 24.0px; height: 24.0px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale\" aria-hidden=\"true\"></i>\n</div>\n<kbd class=\"kb-kbd\"><span class=\"arcane-text\">Esc</span></kbd>\n<code class=\"kb-path\">\n  <span class=\"kb-path-icon\"><i style=\"font-family: 'lucide', sans-serif; font-style: normal; font-weight: normal; font-size: 12.0px; line-height: 1; display: inline-block; width: 12.0px; height: 12.0px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale\" aria-hidden=\"true\"></i></span>\n  <span class=\"arcane-text\">/etc/hosts</span>\n</code>\n",
+  "contents": [],
+  "opensWithTitle": false,
+  "readingTime": 1
+ },
+ {
+  "name": "unknown components",
+  "markdown": "<ServerStatus server=\"survival\" Region=\"eu\">\n\nChild **text**.\n\n</ServerStatus>\n\n<ServerList />\n\nInline <my-tag data-a=\"1\">x</my-tag> element.\n",
+  "html": "<serverstatus server=\"survival\" region=\"eu\"><p>Child <strong>text</strong>.</p></serverstatus>\n<serverlist></serverlist>\n<p>Inline <my-tag data-a=\"1\">x</my-tag> element.</p>\n",
+  "contents": [],
+  "opensWithTitle": false,
+  "readingTime": 1
+ },
+ {
+  "name": "section index",
+  "markdown": "Intro text.\n\n<SectionIndex />\n\nOutro.\n",
+  "html": "<p>Intro text.</p><ul class=\"kb-section-index\"></ul><p>Outro.</p>\n",
+  "contents": [],
+  "opensWithTitle": false,
+  "readingTime": 1
+ },
+ {
+  "name": "opens with title",
+  "markdown": "# The title\n\nBody.\n",
+  "html": "<h1 id=\"the-title\">The title</h1><p>Body.</p>\n",
+  "contents": [],
+  "opensWithTitle": true,
+  "readingTime": 1
+ },
+ {
+  "name": "empty",
+  "markdown": "\n",
+  "html": "\n",
+  "contents": [],
+  "opensWithTitle": false,
+  "readingTime": 1
+ },
+ {
+  "name": "unclosed component",
+  "markdown": "<Card title=\"Never closed\">\n\nText inside.\n\n## Heading inside\n",
+  "html": "<a class=\"kb-card kb-card-internal\" href=\"#\">\n  <div class=\"kb-card-content kb-card-content-no-icon\">\n    <div class=\"kb-card-copy\">\n      <div class=\"kb-card-title\"><span class=\"arcane-text\">Never closed</span></div>\n      <div class=\"kb-card-body\">\n        <p>Text inside.</p>\n        <div class=\"kb-heading kb-heading-h2\">\n          <h2 id=\"heading-inside\">Heading inside</h2>\n          <a class=\"kb-heading-anchor\" href=\"/x#heading-inside\" aria-label=\"Link to section: Heading inside\">#</a>\n        </div>\n      </div>\n    </div>\n  </div>\n</a>\n",
+  "contents": [
+   [
+    "Heading inside",
+    "heading-inside",
+    []
+   ]
+  ],
+  "opensWithTitle": false,
+  "readingTime": 1
+ },
+ {
+  "name": "mismatched end tags",
+  "markdown": "<Panel title=\"P\">\ntext</Card>\n</Panel>\n\nAfter panel.\n",
+  "html": "<div class=\"kb-panel\">\n  <div class=\"kb-panel-title\"><span class=\"arcane-text\">P</span></div>\n  <div class=\"kb-panel-content\">\n    \ntext\n\n  </div>\n</div>\n<p>After panel.</p>\n",
+  "contents": [],
+  "opensWithTitle": false,
+  "readingTime": 1
+ },
+ {
+  "name": "long reading time",
+  "markdown": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word\n\n```\ncode code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code\n```\n",
+  "html": "<p>\n  word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word\n</p>\n<pre><code>code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code\n</code></pre>\n",
+  "contents": [],
+  "opensWithTitle": false,
+  "readingTime": 3
+ }
+]

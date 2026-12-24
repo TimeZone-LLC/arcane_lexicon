@@ -1,27 +1,7 @@
 ---
 title: Reference
-description: API and behavior reference for Arcane Lexicon
-icon: book
+description: Every option of a site, a folder and a page
 order: 0
 ---
 
-This section documents the current Arcane Lexicon implementation surface.
-
-## Core Configuration
-
-- [SiteConfig](/reference/site-config)
-- [Frontmatter](/reference/frontmatter)
-- [Section Configuration](/reference/section-config)
-- [Theming](/reference/theming)
-
-## Markdown and Components
-
-- [Components](/reference/components)
-- [Extensions](/reference/extensions)
-- [Search](/reference/search)
-- [Icons](/reference/icons)
-
-## Optional Utilities
-
-- [Utilities](/reference/utilities)
-- [Page Rating System](/reference/rating)
+The site itself is Dart code: [`LexiconSite`](/reference/site) and its [look](/reference/look). Folders and pages have their settings in the content, next to the text.

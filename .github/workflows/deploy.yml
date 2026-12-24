@@ -6,18 +6,11 @@ on:
     paths:
       - 'example/**'
       - 'lib/**'
-      - 'scripts/**'
+      - 'packages/**'
       - 'test/**'
       - 'tool/**'
       - 'pubspec.yaml'
       - '.github/workflows/deploy.yml'
-      - '.github/scripts/**'
-  # Sent by the arcane_jaspr docs deploy so this site tracks arcane_jaspr master.
-  repository_dispatch:
-    types: [arcane-jaspr-updated]
-  # Weekly rebuild against arcane_jaspr master in case a dispatch is missed.
-  schedule:
-    - cron: '17 6 * * 1'
   workflow_dispatch:
 
 permissions:
@@ -36,87 +29,42 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Setup Dart
-        uses: dart-lang/setup-dart@v1
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
         with:
-          sdk: 3.13.7
-
-      - name: Checkout arcane_jaspr dependency
-        env:
-          ARCANE_REVISION: ${{ github.event.client_payload.arcane_jaspr_sha }}
-        run: |
-          git clone --depth 1 https://github.com/TimeZone-LLC/arcane_jaspr.git ../arcane_jaspr
-          if [[ -n "$ARCANE_REVISION" ]]; then
-            [[ "$ARCANE_REVISION" =~ ^[0-9a-f]{40}$ ]]
-            git -C ../arcane_jaspr fetch --depth 1 origin "$ARCANE_REVISION"
-            git -C ../arcane_jaspr checkout --detach FETCH_HEAD
-          fi
-
-      - name: Install package dependencies
-        run: dart pub get
-
-      - name: Analyze package
-        run: dart analyze
-
-      - name: Run design contracts
-        run: dart test
+          channel: stable
+          flutter-version: 3.47.9
 
       - name: Install dependencies
-        working-directory: example
         run: dart pub get
 
-      - name: Install jaspr CLI
-        run: dart pub global activate jaspr_cli 0.23.5
+      - name: Analyze
+        run: dart analyze
 
-      - name: Build static site
+      - name: Test the compiler
+        working-directory: packages/arcane_lexicon_core
+        run: dart pub get && dart test
+
+      - name: Test the reader
+        run: dart test && dart test -p chrome -j 1
+
+      - name: Test the pages in Flutter
+        working-directory: native
+        run: flutter test
+
+      - name: Build the site
         working-directory: example
-        run: dart pub global run jaspr_cli:jaspr build --dart-define=BASE_URL=/arcane_lexicon
+        run: dart run arcane_lexicon build --dart-define=BASE_URL=/arcane_lexicon
 
-      - name: Extract shared palette styles
-        run: node tool/extract_theme_css.mjs example/build/jaspr
-
-      - name: Install browser policy runner
-        working-directory: tool/browser_policy
+      - name: Check the site in a browser
+        working-directory: tool/browser
         run: |
           npm install --ignore-scripts --no-audit --no-fund
           npx playwright install --with-deps chromium
+          npm run check -- ../../example/build/jaspr /arcane_lexicon
 
-      - name: Verify static build contract
-        working-directory: tool/browser_policy
-        run: npm run test:build
-
-      - name: Verify navigation lifecycle
-        working-directory: tool/browser_policy
-        run: npm run test:navigation
-
-      - name: Enforce browser design policy
-        shell: bash
-        run: |
-          audit_root=$(mktemp -d)
-          ln -s "$GITHUB_WORKSPACE/example/build/jaspr" "$audit_root/arcane_lexicon"
-          python3 -m http.server 41738 --bind 127.0.0.1 \
-            --directory "$audit_root" &
-          server_pid=$!
-          trap 'kill "$server_pid"' EXIT
-          ARCANE_LEXICON_DOCS_URL=http://127.0.0.1:41738/arcane_lexicon \
-            npm --prefix tool/browser_policy run test:themes
-          ARCANE_LEXICON_DOCS_URL=http://127.0.0.1:41738/arcane_lexicon \
-            npm --prefix tool/browser_policy run test:layout
-          ARCANE_LEXICON_DOCS_URL=http://127.0.0.1:41738/arcane_lexicon \
-            npm --prefix tool/browser_policy run audit
-
-      - name: Record documentation revisions
-        run: |
-          jq -n --arg arcane_lexicon "$GITHUB_SHA" --arg arcane_jaspr "$(git -C "$GITHUB_WORKSPACE/../arcane_jaspr" rev-parse HEAD)" \
-            '{arcane_lexicon: $arcane_lexicon, arcane_jaspr: $arcane_jaspr}' > example/build/jaspr/revisions.json
-
-      - name: Add .nojekyll
-        working-directory: example
-        run: touch build/jaspr/.nojekyll
-
-      - name: Copy 404.html for SPA routing
-        working-directory: example
-        run: cp build/jaspr/index.html build/jaspr/404.html
+      - name: Keep folders that start with an underscore
+        run: touch example/build/jaspr/.nojekyll
 
       - name: Setup Pages
         uses: actions/configure-pages@v6

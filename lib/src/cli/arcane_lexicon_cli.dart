@@ -1,561 +1,304 @@
-// ignore_for_file: avoid_print
-
 import 'dart:io';
 
-class ArcaneLexiconCli {
-  const ArcaneLexiconCli();
+import 'package:arcane_lexicon_core/arcane_lexicon_core.dart';
+import 'package:arcane_lexicon_core/compiler.dart';
+import 'package:args/args.dart';
+import 'package:args/command_runner.dart';
+import 'package:path/path.dart' as p;
 
-  Future<int> run(List<String> args) async {
-    if (args.isEmpty || _isHelp(args.first)) {
-      _printUsage();
-      return 0;
-    }
+import 'starter.dart';
 
-    String command = args.first;
-    List<String> rest = args.sublist(1);
-
-    switch (command) {
-      case 'create':
-      case 'init':
-        return _create(rest);
-      case 'serve':
-        return _runJaspr(<String>['serve', ..._withServeDefaults(rest)]);
-      case 'build':
-        return _runJaspr(<String>['build', ...rest]);
-      case 'clean':
-        return _runJaspr(<String>['clean', ...rest]);
-      case 'doctor':
-        return _doctor();
-      default:
-        stderr.writeln('Unknown command: $command');
-        stderr.writeln('');
-        _printUsage();
-        return 64;
-    }
-  }
-
-  void _printUsage() {
-    print('''
-Arcane Lexicon
-
-Create and run markdown-powered documentation sites.
-
-Usage:
-  dart run arcane_lexicon create <project_name> [options]
-  dart run arcane_lexicon serve [jaspr serve args]
-  dart run arcane_lexicon build [jaspr build args]
-  dart run arcane_lexicon clean [jaspr clean args]
-  dart run arcane_lexicon doctor
-
-Create options:
-  --name <site name>       Human-readable site name. Defaults to title-cased project name.
-  --description <text>     Site description.
-  --output-dir <path>      Directory to create. Defaults to <project_name>.
-  --theme <theme>          shadcn, neon, neubrutalism, ascii, or minimalism. Defaults to shadcn.
-  --force                  Allow writing into an existing directory.
-
-Examples:
-  dart run arcane_lexicon create my_docs
-  dart run arcane_lexicon create docs --name "Acme Docs" --theme neon
-  dart run arcane_lexicon serve
-  dart run arcane_lexicon build --dart-define=BASE_URL=/docs
-''');
-  }
-
-  Future<int> _create(List<String> args) async {
-    _CreateOptions options;
-    try {
-      options = _CreateOptions.parse(args);
-    } on _UsageException catch (error) {
-      stderr.writeln(error.message);
-      stderr.writeln('');
-      stderr.writeln(
-        'Run `dart run arcane_lexicon create --help` for create options.',
-      );
-      return 64;
-    }
-
-    if (options.help) {
-      _printUsage();
-      return 0;
-    }
-
-    Directory output = Directory(options.outputDirectory);
-    if (output.existsSync() && !options.force && !_isDirectoryEmpty(output)) {
-      stderr.writeln(
-        'Refusing to write into a non-empty directory: ${output.path}',
-      );
-      stderr.writeln('Pass --force to allow merging starter files into it.');
-      return 73;
-    }
-
-    _StarterWriter writer = _StarterWriter(options);
-    await writer.write();
-
-    print('Created Arcane Lexicon docs site at ${output.path}');
-    print('');
-    print('Next steps:');
-    print('  cd ${output.path}');
-    print('  dart pub get');
-    print('  dart run arcane_lexicon serve');
-    print('');
-    print('Drop markdown files into content/ to add pages.');
-    return 0;
-  }
-
-  Future<int> _runJaspr(List<String> args) async {
-    int doctorExitCode = await _doctor(requireProject: true, quiet: true);
-    if (doctorExitCode != 0) {
-      return doctorExitCode;
-    }
-
-    Process process = await Process.start(Platform.resolvedExecutable, <String>[
-      'run',
-      'jaspr_cli:jaspr',
-      ...args,
-    ], mode: ProcessStartMode.inheritStdio);
-    return process.exitCode;
-  }
-
-  Future<int> _doctor({bool requireProject = false, bool quiet = false}) async {
-    List<String> errors = <String>[];
-    if (!File('pubspec.yaml').existsSync()) {
-      errors.add('Missing pubspec.yaml in ${Directory.current.path}');
-    }
-    if (!Directory('content').existsSync()) {
-      errors.add(
-        'Missing content/ directory. Create it or run `dart run arcane_lexicon create <name>`.',
-      );
-    }
-    if (!File('lib/main.server.dart').existsSync()) {
-      errors.add(
-        'Missing lib/main.server.dart. Run `dart run arcane_lexicon create <name>` for a starter.',
-      );
-    }
-    if (!Directory('web').existsSync() && !quiet) {
-      print('web/ is missing; it will be created when the site writes assets.');
-    }
-
-    if (errors.isNotEmpty) {
-      if (!quiet) {
-        stderr.writeln('Arcane Lexicon project check failed:');
-        for (String error in errors) {
-          stderr.writeln('  - $error');
-        }
-      } else if (requireProject) {
-        stderr.writeln('This does not look like an Arcane Lexicon project.');
-        stderr.writeln('Run `dart run arcane_lexicon doctor` for details.');
-      }
-      return 78;
-    }
-
-    if (!quiet) {
-      print('Arcane Lexicon project check passed.');
-    }
-    return 0;
-  }
-
-  List<String> _withServeDefaults(List<String> args) {
-    List<String> next = <String>[...args];
-    if (!_hasOption(next, '--port')) {
-      next.addAll(<String>['--port', '8081']);
-    }
-    return next;
-  }
-
-  bool _hasOption(List<String> args, String option) {
-    for (String arg in args) {
-      if (arg == option || arg.startsWith('$option=')) {
-        return true;
-      }
-    }
-    return false;
-  }
-
-  bool _isDirectoryEmpty(Directory directory) {
-    if (!directory.existsSync()) {
-      return true;
-    }
-    return directory.listSync().isEmpty;
-  }
-
-  bool _isHelp(String value) =>
-      value == '-h' || value == '--help' || value == 'help';
+/// The exit codes of `sysexits.h`.
+abstract final class _Exit {
+  static const int usage = 64;
+  static const int badContent = 65;
+  static const int badBuild = 70;
+  static const int cannotCreate = 73;
+  static const int notASite = 78;
 }
 
-class _CreateOptions {
-  final String projectName;
-  final String siteName;
-  final String description;
-  final String outputDirectory;
-  final _StarterTheme theme;
-  final bool force;
-  final bool help;
+/// The `arcane_lexicon` command, working in the folder [project].
+final class LexiconCli {
+  final StringSink out;
+  final StringSink error;
+  final Directory project;
 
-  const _CreateOptions({
-    required this.projectName,
-    required this.siteName,
-    required this.description,
-    required this.outputDirectory,
-    required this.theme,
-    required this.force,
-    required this.help,
-  });
+  /// Runs the Jaspr command line and returns its exit code.
+  final Future<int> Function(List<String> arguments) jaspr;
 
-  static _CreateOptions parse(List<String> args) {
-    if (args.any((String arg) => arg == '-h' || arg == '--help')) {
-      return const _CreateOptions(
-        projectName: 'docs',
-        siteName: 'Docs',
-        description: 'Documentation powered by Arcane Lexicon.',
-        outputDirectory: 'docs',
-        theme: _StarterTheme.shadcn,
-        force: false,
-        help: true,
-      );
+  LexiconCli({
+    required this.out,
+    required this.error,
+    required this.project,
+    Future<int> Function(List<String> arguments)? jaspr,
+  }) : jaspr =
+           jaspr ??
+           ((List<String> arguments) async {
+             final Process process = await Process.start(
+               Platform.resolvedExecutable,
+               <String>['run', 'jaspr_cli:jaspr', ...arguments],
+               workingDirectory: project.path,
+               mode: ProcessStartMode.inheritStdio,
+             );
+             return process.exitCode;
+           });
+
+  Future<int> run(List<String> arguments) async {
+    final CommandRunner<int> runner = _Runner(this)
+      ..addCommand(_Create(this))
+      ..addCommand(_Jaspr(this, 'serve', 'Show the site while you write.'))
+      ..addCommand(_Build(this))
+      ..addCommand(_Index(this))
+      ..addCommand(_Book(this))
+      ..addCommand(_Jaspr(this, 'clean', 'Delete the output of builds.'))
+      ..addCommand(_Doctor(this));
+    try {
+      return await runner.run(arguments) ?? 0;
+    } on UsageException catch (problem) {
+      error.writeln(problem);
+      return _Exit.usage;
     }
+  }
 
-    String? projectName;
-    String? siteName;
-    String? description;
-    String? outputDirectory;
-    _StarterTheme theme = _StarterTheme.shadcn;
-    bool force = false;
+  File file(String path) => File(p.join(project.path, path));
 
-    for (int i = 0; i < args.length; i++) {
-      String arg = args[i];
-      if (arg == '--force') {
-        force = true;
-      } else if (arg == '--name') {
-        siteName = _readValue(args, ++i, '--name');
-      } else if (arg.startsWith('--name=')) {
-        siteName = arg.substring('--name='.length);
-      } else if (arg == '--description') {
-        description = _readValue(args, ++i, '--description');
-      } else if (arg.startsWith('--description=')) {
-        description = arg.substring('--description='.length);
-      } else if (arg == '--output-dir') {
-        outputDirectory = _readValue(args, ++i, '--output-dir');
-      } else if (arg.startsWith('--output-dir=')) {
-        outputDirectory = arg.substring('--output-dir='.length);
-      } else if (arg == '--theme') {
-        theme = _StarterTheme.parse(_readValue(args, ++i, '--theme'));
-      } else if (arg.startsWith('--theme=')) {
-        theme = _StarterTheme.parse(arg.substring('--theme='.length));
-      } else if (arg.startsWith('-')) {
-        throw _UsageException('Unknown create option: $arg');
-      } else if (projectName == null) {
-        projectName = arg;
-      } else {
-        throw _UsageException('Unexpected argument: $arg');
-      }
+  List<String> get missing => <String>[
+    for (final String path in <String>['pubspec.yaml', 'lib/main.server.dart'])
+      if (!file(path).existsSync()) path,
+    if (!_content.existsSync()) 'content/',
+  ];
+
+  Directory get _content => Directory(p.join(project.path, 'content'));
+
+  /// Writes what [encode] makes of the content to the file at [path].
+  int write(String path, String Function(LexiconBook book) encode) {
+    try {
+      final String text = encode(compileBook(_content));
+      file(path)
+        ..parent.createSync(recursive: true)
+        ..writeAsStringSync(text);
+      return 0;
+    } on FileSystemException catch (problem) {
+      error.writeln('${problem.message}: ${problem.path}');
+    } on FormatException catch (problem) {
+      error.writeln(problem.message);
     }
+    return _Exit.badContent;
+  }
 
-    projectName ??= 'docs';
-    if (!_isValidPackageName(projectName)) {
-      throw const _UsageException(
-        'Project name must be lower snake_case, for example `my_docs`.',
-      );
-    }
+  /// Writes the file that the search of the site reads.
+  int writeIndex() => write(
+    'web/search-index.json',
+    (LexiconBook book) => encodeSearchIndex(book.searchIndex),
+  );
+}
 
-    return _CreateOptions(
-      projectName: projectName,
-      siteName: siteName?.trim().isNotEmpty == true
-          ? siteName!.trim()
-          : _titleCase(projectName),
-      description: description?.trim().isNotEmpty == true
-          ? description!.trim()
-          : 'Documentation powered by Arcane Lexicon.',
-      outputDirectory: outputDirectory?.trim().isNotEmpty == true
-          ? outputDirectory!.trim()
-          : projectName,
-      theme: theme,
-      force: force,
-      help: false,
+final class _Runner extends CommandRunner<int> {
+  final LexiconCli cli;
+
+  _Runner(this.cli)
+    : super('arcane_lexicon', 'Documentation websites from Markdown files.');
+
+  @override
+  void printUsage() => cli.out.writeln(usage);
+}
+
+abstract base class _Command extends Command<int> {
+  final LexiconCli cli;
+
+  _Command(this.cli);
+
+  @override
+  void printUsage() => cli.out.writeln(usage);
+
+  int complain() {
+    cli.error.writeln(
+      'No documentation site in ${cli.project.path}. '
+      'Missing: ${cli.missing.join(', ')}',
     );
+    return _Exit.notASite;
+  }
+}
+
+final class _Create extends _Command {
+  _Create(super.cli) {
+    argParser
+      ..addOption('name', help: 'What the site is called.')
+      ..addOption(
+        'description',
+        help: 'What search engines show for it.',
+        defaultsTo: 'Documentation',
+      )
+      ..addOption('output-dir', help: 'The folder to write to.')
+      ..addFlag(
+        'force',
+        negatable: false,
+        help: 'Write into a folder with files, over those of the same name.',
+      );
   }
 
-  static String _readValue(List<String> args, int index, String option) {
-    if (index >= args.length || args[index].startsWith('-')) {
-      throw _UsageException('Missing value for $option.');
+  @override
+  String get name => 'create';
+
+  @override
+  String get description => 'Start a new site.';
+
+  @override
+  String get invocation => '${runner!.executableName} create <package_name>';
+
+  static final RegExp _packageName = RegExp(r'^[a-z][a-z0-9_]*[a-z0-9]$');
+
+  @override
+  Future<int> run() async {
+    if (argResults!.rest.length != 1) {
+      usageException('Name one package.');
     }
-    return args[index];
+    final String package = argResults!.rest.single;
+    if (!_packageName.hasMatch(package)) {
+      usageException('"$package" is not in snake_case, as in my_docs.');
+    }
+    final Directory folder = Directory(
+      p.join(cli.project.path, argResults!.option('output-dir') ?? package),
+    );
+    final bool force = argResults!.flag('force');
+    if (!force && folder.existsSync() && folder.listSync().isNotEmpty) {
+      cli.error.writeln(
+        '${folder.path} has files. Add --force to write to it.',
+      );
+      return _Exit.cannotCreate;
+    }
+    final Starter starter = Starter(
+      package: package,
+      name: argResults!.option('name') ?? _titleOf(package),
+      description: argResults!.option('description')!,
+    );
+    for (final MapEntry<String, String> file in starter.files.entries) {
+      File(p.join(folder.path, file.key))
+        ..parent.createSync(recursive: true)
+        ..writeAsStringSync(file.value);
+    }
+    cli.out.writeln('''
+Wrote ${p.normalize(folder.path)}
+
+  cd ${p.normalize(folder.path)}
+  dart pub get
+  dart run arcane_lexicon serve''');
+    return 0;
   }
 
-  static bool _isValidPackageName(String value) =>
-      RegExp(r'^[a-z][a-z0-9_]*$').hasMatch(value) && !value.endsWith('_');
-
-  static String _titleCase(String value) => value
+  static String _titleOf(String package) => package
       .split('_')
-      .where((String part) => part.isNotEmpty)
-      .map((String part) => '${part[0].toUpperCase()}${part.substring(1)}')
+      .where((String word) => word.isNotEmpty)
+      .map((String word) => '${word[0].toUpperCase()}${word.substring(1)}')
       .join(' ');
 }
 
-class _UsageException implements Exception {
-  final String message;
+/// Hands its arguments to the Jaspr command of the same name.
+base class _Jaspr extends _Command {
+  @override
+  final String name;
+  @override
+  final String description;
 
-  const _UsageException(this.message);
-}
+  @override
+  final ArgParser argParser = ArgParser.allowAnything();
 
-enum _StarterTheme {
-  shadcn,
-  neon,
-  neubrutalism,
-  ascii,
-  minimalism;
+  _Jaspr(super.cli, this.name, this.description);
 
-  static _StarterTheme parse(String value) {
-    switch (value.toLowerCase()) {
-      case 'shadcn':
-      case 'shadcn.midnight':
-        return _StarterTheme.shadcn;
-      case 'neon':
-      case 'neon.green':
-        return _StarterTheme.neon;
-      case 'neubrutalism':
-      case 'neubrutalism.yellow':
-        return _StarterTheme.neubrutalism;
-      case 'ascii':
-        return _StarterTheme.ascii;
-      case 'minimalism':
-        return _StarterTheme.minimalism;
-      default:
-        throw _UsageException(
-          'Unknown theme `$value`. Use shadcn, neon, neubrutalism, ascii, or minimalism.',
-        );
+  @override
+  Future<int> run() async {
+    if (cli.missing.isNotEmpty) return complain();
+    if (name != 'clean') {
+      final int written = cli.writeIndex();
+      if (written != 0) return written;
     }
-  }
-
-  String get packageName => 'arcane_jaspr_$name';
-
-  String get packageVersion => switch (this) {
-    _StarterTheme.ascii => '^2.0.0',
-    _StarterTheme.minimalism => '^1.0.0',
-    _ => '^6.1.0',
-  };
-
-  String get importPath => 'package:$packageName/$packageName.dart';
-
-  String get stylesheetExpression {
-    switch (this) {
-      case _StarterTheme.shadcn:
-        return 'ShadcnStylesheet(theme: ShadcnTheme.midnight)';
-      case _StarterTheme.neon:
-        return 'NeonStylesheet(theme: NeonTheme.green)';
-      case _StarterTheme.neubrutalism:
-        return 'NeubrutalismStylesheet(theme: NeubrutalismTheme.yellow)';
-      case _StarterTheme.ascii:
-        return 'AsciiStylesheet()';
-      case _StarterTheme.minimalism:
-        return 'MinimalismStylesheet()';
-    }
+    return cli.jaspr(<String>[name, ...argResults!.arguments]);
   }
 }
 
-class _StarterWriter {
-  final _CreateOptions options;
+/// The build of Jaspr can end while its build daemon, woken by the files that
+/// the first build generates in lib/, has just emptied the output folder. By
+/// the second run these files are there, and the daemon rests.
+final class _Build extends _Jaspr {
+  _Build(LexiconCli cli)
+    : super(cli, 'build', 'Write the finished site to build/.');
 
-  const _StarterWriter(this.options);
+  @override
+  Future<int> run() async {
+    for (int i = 0; i < 2; i++) {
+      final int code = await super.run();
+      if (code != 0 || _lost.isEmpty) return code;
+    }
+    cli.error.writeln('The build ended without ${_lost.join(', ')}.');
+    return _Exit.badBuild;
+  }
 
-  Future<void> write() async {
-    Directory root = Directory(options.outputDirectory);
-    await root.create(recursive: true);
-    await Directory('${root.path}/lib').create(recursive: true);
-    await Directory('${root.path}/content/guide').create(recursive: true);
-    await Directory('${root.path}/web').create(recursive: true);
+  /// The files that the build daemon lists and that are not there.
+  List<String> get _lost {
+    const String site = 'build/jaspr';
+    final File list = cli.file('$site/.build.manifest');
+    return <String>[
+      if (!list.existsSync())
+        site
+      else
+        for (final String name in list.readAsLinesSync())
+          if (!cli.file('$site/$name').existsSync()) name,
+    ];
+  }
+}
 
-    await _writeFile('${root.path}/pubspec.yaml', _pubspec());
-    await _writeFile('${root.path}/jaspr_options.yaml', _jasprOptions());
-    await _writeFile('${root.path}/lib/main.server.dart', _mainServer());
-    await _writeFile('${root.path}/lib/main.client.dart', _mainClient());
-    await _writeFile('${root.path}/content/index.md', _indexPage());
-    await _writeFile(
-      '${root.path}/content/guide/_section.json5',
-      _guideSection(),
+final class _Index extends _Command {
+  _Index(super.cli);
+
+  @override
+  String get name => 'index';
+
+  @override
+  String get description =>
+      'Write web/search-index.json, as serve and build do.';
+
+  @override
+  int run() => cli.missing.isEmpty ? cli.writeIndex() : complain();
+}
+
+final class _Book extends _Command {
+  _Book(super.cli) {
+    argParser.addOption(
+      'out',
+      valueHelp: 'lib/book.dart',
+      help: 'The Dart file to write to.',
     );
-    await _writeFile(
-      '${root.path}/content/guide/getting-started.md',
-      _gettingStartedPage(),
-    );
-    await _writeFile('${root.path}/web/styles.css', _styles());
   }
 
-  Future<void> _writeFile(String path, String content) async {
-    File file = File(path);
-    if (file.existsSync() && !options.force) {
-      return;
+  @override
+  String get name => 'book';
+
+  @override
+  String get description => 'Write the pages as Dart code for a Flutter app.';
+
+  @override
+  int run() {
+    final String? path = argResults!.option('out');
+    if (path == null || !path.endsWith('.dart')) {
+      usageException('Name a Dart file with --out.');
     }
-    await file.writeAsString(content);
+    return cli.write(path, generateBook);
   }
+}
 
-  String _pubspec() {
-    return '''name: ${options.projectName}
-description: ${_yamlSingleQuote(options.description)}
-version: 0.1.0
-publish_to: 'none'
+final class _Doctor extends _Command {
+  _Doctor(super.cli);
 
-environment:
-  sdk: ^3.10.0
+  @override
+  String get name => 'doctor';
 
-dependencies:
-  jaspr: ^0.23.5
-  jaspr_content: ^0.5.4
-  arcane_lexicon: ^4.0.0
-  ${options.theme.packageName}: ${options.theme.packageVersion}
+  @override
+  String get description => 'Look for the files that a site needs.';
 
-dev_dependencies:
-  build_runner: ^2.15.0
-  build_web_compilers: ^4.8.5
-  jaspr_builder: ^0.23.5
-  jaspr_cli: ^0.23.5
-  lints: ^6.1.0
-
-jaspr:
-  mode: static
-  port: 8081
-
-scripts:
-  serve: dart run arcane_lexicon serve
-  build: dart run arcane_lexicon build
-  clean: dart run arcane_lexicon clean
-''';
+  @override
+  int run() {
+    if (cli.missing.isNotEmpty) return complain();
+    cli.out.writeln('All files are there.');
+    return 0;
   }
-
-  String _jasprOptions() => '''targets:
-  \$default:
-    auto_apply_builders: false
-    builders:
-      jaspr_builder|jaspr_web_builder:
-        enabled: true
-      jaspr_builder|jaspr_server_builder:
-        enabled: true
-      jaspr_builder|jaspr_styles_builder:
-        enabled: false
-      jaspr_builder|jaspr_router_builder:
-        enabled: false
-''';
-
-  String _mainServer() {
-    String siteNameLiteral = _dartString(options.siteName);
-    String descriptionLiteral = _dartString(options.description);
-    return '''import '${options.theme.importPath}';
-import 'package:arcane_lexicon/arcane_lexicon.dart' hide runApp;
-import 'package:jaspr/server.dart';
-
-Future<void> main() async {
-  Jaspr.initializeApp();
-
-  runApp(
-    await KnowledgeBaseApp.create(
-      config: const SiteConfig(
-        name: $siteNameLiteral,
-        description: $descriptionLiteral,
-        contentDirectory: 'content',
-      ),
-      stylesheet: const ${options.theme.stylesheetExpression},
-    ),
-  );
-}
-''';
-  }
-
-  String _mainClient() => '''import 'package:jaspr/client.dart';
-
-void main() {
-  Jaspr.initializeApp();
-  runApp(const ClientApp());
-}
-''';
-
-  String _indexPage() =>
-      '''---
-title: ${_yamlSingleQuote(options.siteName)}
-description: ${_yamlSingleQuote(options.description)}
-order: 0
----
-
-# ${options.siteName}
-
-Welcome to your Arcane Lexicon documentation site.
-
-Add markdown files under `content/` and they become pages automatically.
-
-## Start here
-
-- Edit this page at `content/index.md`.
-- Add pages under `content/guide/`.
-- Customize sections with `_section.json5` files.
-''';
-
-  String _guideSection() => '''{
-  title: 'Guide',
-  icon: 'book-open',
-  order: 1,
-  collapsed: false,
-}
-''';
-
-  String _gettingStartedPage() => '''---
-title: Getting Started
-description: Your first Arcane Lexicon page
-icon: rocket
-order: 1
-tags:
-  - setup
----
-
-# Getting Started
-
-This page lives at `content/guide/getting-started.md`.
-
-## Add pages
-
-Create more markdown files in this folder. Arcane Lexicon will add them to the sidebar automatically.
-
-## Add folders
-
-Create a folder with its own `_section.json5` file to make a nested section.
-''';
-
-  String _styles() => ''':root {
-  --font-sans: ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-sans);
-  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Code', monospace;
-}
-
-*, *::before, *::after {
-  box-sizing: border-box;
-}
-
-html {
-  min-height: 100%;
-  font-family: var(--font-sans);
-  scroll-behavior: smooth;
-  background: var(--background);
-  color: var(--foreground);
-}
-
-body {
-  min-height: 100vh;
-  margin: 0;
-  background: var(--background);
-  color: var(--foreground);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-img, svg, video, canvas {
-  max-width: 100%;
-}
-
-button, input, select, textarea {
-  font: inherit;
-}
-''';
-
-  String _yamlSingleQuote(String value) => "'${value.replaceAll("'", "''")}'";
-
-  String _dartString(String value) =>
-      "'${value.replaceAll(r'\', r'\\').replaceAll("'", r"\'").replaceAll(r'$', r'\$').replaceAll('\n', r'\n').replaceAll('\r', r'\r')}'";
 }

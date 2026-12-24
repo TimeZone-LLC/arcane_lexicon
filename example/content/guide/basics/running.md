@@ -1,38 +1,37 @@
 ---
-title: Running
-description: Start the development server
+title: Running and building
+description: The commands for writing and publishing
 icon: play
 order: 3
-author: Arcane Arts
-date: 2025-01-11
 ---
 
-## Development
+## While you write
 
 ```bash
-cd your-project
 dart run arcane_lexicon serve
 ```
 
-Visit http://localhost:8081. The generated starter includes `jaspr_cli`.
+The site is at `http://localhost:8081`. Extra options go to `jaspr serve`, for example `--port 9000`.
 
-From the Lexicon repository, run `dart tool/arcane_lexicon_demo.dart` to
-serve the bundled example.
-
-## Production Build
+## For publishing
 
 ```bash
 dart run arcane_lexicon build
 ```
 
-## With Base URL
+The pages are in `build/jaspr`, ready for any host of static files.
 
-For subdirectory hosting (e.g., GitHub Pages):
+A site in a subfolder needs to know its path. On GitHub Pages that is the name of the repository:
 
 ```bash
 dart run arcane_lexicon build --dart-define=BASE_URL=/my-docs
 ```
 
----
+## Other commands
 
-This is the last page in the Basics section. The **Previous** button takes you back to Configuration.
+| Command | What it does |
+|---------|--------------|
+| `index` | Writes `web/search-index.json`. `serve` and `build` do this as well. |
+| `book --out lib/book.dart` | Writes the pages as Dart code for a [Flutter app](/reference/site#in-a-flutter-app). |
+| `clean` | Deletes the output of builds. |
+| `doctor` | Names files that a site needs and this folder lacks. |

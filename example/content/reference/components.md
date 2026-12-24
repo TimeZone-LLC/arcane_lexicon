@@ -1,537 +1,326 @@
 ---
 title: Components
-description: Complete component catalog for Arcane Lexicon
+description: Every tag with its attributes
 icon: layers
 order: 7
-tags:
-  - reference
-  - components
-  - markdown
-  - layout
 ---
 
-Arcane Lexicon ships two component layers:
+The text between the tags of a component is Markdown, and components can contain each other. [Components in Markdown](/features/rich-markdown) has the rules for tags.
 
-1. Rich markdown components available directly in `.md` files.
-2. Dart layout components you can use when composing custom layouts.
+## Cards
 
-## Rich Markdown Components
-
-The following components are registered by default through `KBRichMarkdownComponents.defaults()`.
-
-### Link Rows
-
-#### CardGroup + Card
-
-```markdown
+```html
 <CardGroup>
-  <Card title="Quick Start" href="/guide/basics/installation" icon="rocket">
-    Install and launch your docs app.
+  <Card title="Installation" href="/guide/basics/installation" icon="rocket">
+    Add the package and start the site.
   </Card>
-  <Card title="GitHub" href="https://github.com/ArcaneArts/arcane_lexicon" icon="github">
-    External links use the same quiet row treatment.
+  <Card title="Look" href="/reference/look" icon="palette">
+    Set the colors and fonts.
   </Card>
 </CardGroup>
 ```
 
 <CardGroup>
-  <Card title="Quick Start" href="/guide/basics/installation" icon="rocket">
-    Install and launch your docs app.
+  <Card title="Installation" href="/guide/basics/installation" icon="rocket">
+    Add the package and start the site.
   </Card>
-  <Card title="SiteConfig" href="/reference/site-config" icon="settings">
-    Configure global behavior and layout toggles.
-  </Card>
-  <Card title="GitHub" href="https://github.com/ArcaneArts/arcane_lexicon" icon="github">
-    External links use the same quiet row treatment.
+  <Card title="Look" href="/reference/look" icon="palette">
+    Set the colors and fonts.
   </Card>
 </CardGroup>
 
-#### Tiles + Tile
-
-```markdown
-<Tiles>
-  <Tile title="Docs" href="/" icon="book">Internal navigation tile.</Tile>
-  <Tile title="Discord" href="https://discord.gg/arcane" icon="message-circle">External support link.</Tile>
-  <Tile title="Status" icon="activity">Tile without href acts as static content.</Tile>
-</Tiles>
-```
+`<Tiles>` with `<Tile>` is the smaller form, with the same attributes:
 
 <Tiles>
-  <Tile title="Docs" href="/" icon="book">Internal navigation tile.</Tile>
-  <Tile title="Discord" href="https://discord.gg/arcane" icon="message-circle">External support link.</Tile>
-  <Tile title="Status" icon="activity">Tile without href acts as static content.</Tile>
+  <Tile title="Tables" href="/features/tables" icon="table">Columns and alignment.</Tile>
+  <Tile title="Notes" icon="notebook">A tile without `href` is no link.</Tile>
 </Tiles>
 
-### Layout Blocks
+`<ResourceGrid>` with `<Resource>` has a `label` above the title:
 
-#### Columns + Column
-
-```markdown
-<Columns cols={2}>
-  <Column>Left column content.</Column>
-  <Column>Right column content.</Column>
-</Columns>
-```
-
-<Columns cols={2}>
-  <Column>
-    <Panel title="Left" icon="columns">Column layout is responsive and stacks on mobile.</Panel>
-  </Column>
-  <Column>
-    <Panel title="Right" icon="columns">Use this for side-by-side comparisons.</Panel>
-  </Column>
-</Columns>
-
-#### Steps + Step
-
-```markdown
-<Steps>
-  <Step title="Install dependency">Add `arcane_lexicon` to `pubspec.yaml`.</Step>
-  <Step title="Run dev server">Execute `jaspr serve`.</Step>
-</Steps>
-```
-
-<Steps>
-  <Step title="Install dependency">Add `arcane_lexicon` to `pubspec.yaml`.</Step>
-  <Step title="Run dev server">Execute `jaspr serve`.</Step>
-  <Step title="Verify output">Confirm navigation, callouts, and cards render.</Step>
-</Steps>
-
-#### AccordionGroup + Accordion
-
-```markdown
-<AccordionGroup>
-  <Accordion title="Can this contain markdown?">Yes.</Accordion>
-  <Accordion title="Can it start open?" defaultOpen={true}>Yes.</Accordion>
-</AccordionGroup>
-```
-
-<AccordionGroup>
-  <Accordion title="Can this contain markdown?">Yes. Tables, code fences, and links are supported.</Accordion>
-  <Accordion title="Can it start open?" defaultOpen={true}>Set `defaultOpen={true}`.</Accordion>
-</AccordionGroup>
-
-#### Expandable
-
-```markdown
-<Expandable title="More details" defaultOpen={false}>
-  Hidden content until expanded.
-</Expandable>
-```
-
-<Expandable title="More details" defaultOpen={false}>
-  Use this when you only need one collapsible block and do not need an accordion group.
-</Expandable>
-
-### Status and Content Wrappers
-
-#### Badge
-
-```markdown
-<Badge color="info">Beta</Badge>
-<Badge color="success">Stable</Badge>
-<Badge color="warning">Preview</Badge>
-<Badge color="danger">Breaking</Badge>
-```
-
-<Badge color="info">Beta</Badge>
-<Badge color="success">Stable</Badge>
-<Badge color="warning">Preview</Badge>
-<Badge color="danger">Breaking</Badge>
-
-#### Banner
-
-```markdown
-<Banner title="Deployment" href="/guide/basics/running" type="info">
-  Review runtime and build commands.
-</Banner>
-```
-
-<Banner title="Deployment" href="/guide/basics/running" type="info">
-  Review runtime and build commands.
-</Banner>
-
-#### Panel
-
-```markdown
-<Panel title="Implementation Notes" icon="panel">
-  Group related text with a titled wrapper.
-</Panel>
-```
-
-<Panel title="Implementation Notes" icon="panel">
-  Group related text with a titled wrapper.
-</Panel>
-
-#### Frame
-
-```markdown
-<Frame label="Preview" caption="Optional caption text.">
-  Content goes here.
-</Frame>
-```
-
-<Frame label="Preview" caption="Optional caption text.">
-  Frame content supports standard markdown.
-</Frame>
-
-#### Update
-
-```markdown
-<Update label="Last updated" date="2026-03-03">
-  Changelog summary.
-</Update>
-```
-
-<Update label="Last updated" date="2026-03-03">
-  This component is useful for release notes or page maintenance history.
-</Update>
-
-### API and Data Display
-
-#### FieldGroup + ParamField + ResponseField
-
-```markdown
-<FieldGroup>
-  <ParamField query="page" type="number" required={true}>Page number.</ParamField>
-  <ResponseField name="items" type="array">Returned items.</ResponseField>
-</FieldGroup>
-```
-
-<FieldGroup>
-  <ParamField query="page" type="number" required={true}>Page number.</ParamField>
-  <ParamField body="filter" type="object">Optional filter object.</ParamField>
-  <ResponseField name="items" type="array" required={true}>Returned items.</ResponseField>
-</FieldGroup>
-
-#### Tree + Tree.Folder + Tree.File
-
-```markdown
-<Tree>
-  <Tree.Folder name="content" defaultOpen={true}>
-    <Tree.File name="index.md" />
-    <Tree.File name="guide/installation.md" />
-  </Tree.Folder>
-</Tree>
-```
-
-<Tree>
-  <Tree.Folder name="content" defaultOpen={true}>
-    <Tree.File name="index.md" />
-    <Tree.File name="guide/installation.md" />
-  </Tree.Folder>
-</Tree>
-
-#### Color + Color.Item
-
-```markdown
-<Color>
-  <Color.Item label="Primary" value="#3b82f6" />
-  <Color.Item label="Success" value="#22c55e" />
-</Color>
-```
-
-<Color>
-  <Color.Item label="Primary" value="#3b82f6" />
-  <Color.Item label="Success" value="#22c55e" />
-  <Color.Item label="Warning" value="#f59e0b" />
-</Color>
-
-#### View
-
-```markdown
-<View title="Configuration Snapshot">
-  Any markdown content can be wrapped.
-</View>
-```
-
-<View title="Configuration Snapshot">
-  Use this as a labeled container for grouped output.
-</View>
-
-### Inline and Utility Components
-
-#### Tooltip
-
-```markdown
-<Tooltip tip="Native tooltip text">Hover me</Tooltip>
-```
-
-<Tooltip tip="Native tooltip text">Hover me</Tooltip>
-
-#### Icon
-
-```markdown
-<Icon name="server" size="sm" />
-```
-
-<Icon name="server" size="sm" />
-<Icon name="palette" size="sm" />
-<Icon name="lightbulb" size="sm" />
-
-#### Kbd
-
-```markdown
-Press <Kbd>⌘</Kbd> + <Kbd>K</Kbd> to focus search.
-```
-
-Press <Kbd>⌘</Kbd> + <Kbd>K</Kbd> to focus search.
-
-#### FilePath
-
-```markdown
-Edit <FilePath>content/reference/components.md</FilePath> before rebuilding.
-```
-
-Edit <FilePath>content/reference/components.md</FilePath> before rebuilding.
-
-#### Endpoint
-
-```markdown
-<Endpoint method="GET" path="/api/docs/search-index.json" />
-<Endpoint method="POST" path="/api/feedback/rating" />
-```
-
-<Endpoint method="GET" path="/api/docs/search-index.json" />
-<Endpoint method="POST" path="/api/feedback/rating" />
-
-#### ResourceGrid + Resource
-
-```markdown
+```html
 <ResourceGrid>
-  <Resource title="Authoring Guide" href="/guide/basics/configuration" icon="book-open" label="Guide">
-    Frontmatter, section config, and site config basics.
-  </Resource>
-  <Resource title="Sitemap Utility" href="/guide/advanced/sitemap" icon="globe" label="SEO">
-    Build sitemap XML for production docs deployments.
-  </Resource>
+  <Resource title="Markdown syntax" label="Website" href="https://daringfireball.net/projects/markdown/syntax" />
 </ResourceGrid>
 ```
 
 <ResourceGrid>
-  <Resource title="Authoring Guide" href="/guide/basics/configuration" icon="book-open" label="Guide">
-    Frontmatter, section config, and site config basics.
-  </Resource>
-  <Resource title="Sitemap Utility" href="/guide/advanced/sitemap" icon="globe" label="SEO">
-    Build sitemap XML for production docs deployments.
-  </Resource>
+  <Resource title="Markdown syntax" label="Website" href="https://daringfireball.net/projects/markdown/syntax" />
 </ResourceGrid>
 
-#### CodeGroup
+| Attribute | Meaning |
+|-----------|---------|
+| `title` | The first line |
+| `href` | A page or a website. The whole card is the link, so links in its text are plain text. |
+| `icon` | An [icon](/reference/icons) |
+| `label` | A small line above the title of a `<Resource>` |
+
+## Columns
+
+```html
+<Columns cols="2">
+  <Column>The first column.</Column>
+  <Column>The second column.</Column>
+</Columns>
+```
+
+<Columns cols="2">
+  <Column>The first column.</Column>
+  <Column>The second column.</Column>
+</Columns>
+
+`cols` is a number from 1 to 4, and 2 without it. On a small screen the columns are below each other.
+
+## Steps
+
+```html
+<Steps>
+  <Step title="Create the site">
+    Run `dart run arcane_lexicon create my_docs`.
+  </Step>
+  <Step title="Write a page">
+    Add a Markdown file to `content/`.
+  </Step>
+</Steps>
+```
+
+<Steps>
+  <Step title="Create the site">
+    Run `dart run arcane_lexicon create my_docs`.
+  </Step>
+  <Step title="Write a page">
+    Add a Markdown file to `content/`.
+  </Step>
+</Steps>
+
+## Tabs
+
+```html
+<Tabs defaultValue="linux">
+  <TabItem label="macOS" value="macos">Open the disk image.</TabItem>
+  <TabItem label="Linux" value="linux">Unpack the archive.</TabItem>
+</Tabs>
+```
+
+<Tabs defaultValue="linux">
+  <TabItem label="macOS" value="macos">Open the disk image.</TabItem>
+  <TabItem label="Linux" value="linux">Unpack the archive.</TabItem>
+</Tabs>
+
+`defaultValue` is the `value` of the tab that shows first. Without it that is the first tab. Paper and browsers without scripts get all tabs below each other.
+
+## Code groups
 
 ````markdown
-<CodeGroup title="CLI">
-```bash
-jaspr serve
+<CodeGroup title="Start the site">
+
+```bash title="Development"
+dart run arcane_lexicon serve
 ```
-```bash
-jaspr build --dart-define=BASE_URL=/docs
+
+```bash title="Production"
+dart run arcane_lexicon build
 ```
+
 </CodeGroup>
 ````
 
-<CodeGroup title="CLI">
-```bash
-jaspr serve
+<CodeGroup title="Start the site">
+
+```bash title="Development"
+dart run arcane_lexicon serve
 ```
-```bash
-jaspr build --dart-define=BASE_URL=/docs
+
+```bash title="Production"
+dart run arcane_lexicon build
 ```
+
 </CodeGroup>
 
-### Callout Tag Components
+A tab has the `title` of its code block, or else the language. If two blocks have the same name, the group shows them below each other.
 
-Callout tag components are available in addition to GitHub callout markdown syntax.
+## Accordions
 
-Supported tags:
-- `Note`
-- `Tip`
-- `Warning`
-- `Info`
-- `Check`
-- `Caution`
-- `Important`
-
-```markdown
-<Warning title="Java 21 Required">
-  Use Java 21 or newer.
-</Warning>
+```html
+<AccordionGroup>
+  <Accordion title="Can it contain a table?">Yes, and code.</Accordion>
+  <Accordion title="Can it start open?" defaultOpen>Yes, with `defaultOpen`.</Accordion>
+</AccordionGroup>
 ```
 
-<Note title="Callout Tag">
-  Tag-based callouts are rendered with Arcane Lucide icons.
-</Note>
+<AccordionGroup>
+  <Accordion title="Can it contain a table?">Yes, and code.</Accordion>
+  <Accordion title="Can it start open?" defaultOpen>Yes, with `defaultOpen`.</Accordion>
+</AccordionGroup>
 
-<Tip title="Pro Tip">
-  Use `title` to override the default heading text.
-</Tip>
+`<Expandable>` is a single one without a group:
 
-<Info title="Info Alias">
-  `Info` renders as the note style variant.
-</Info>
+<Expandable title="More">Text that few readers need.</Expandable>
 
-<Check title="Check Alias">
-  `Check` renders as the tip style variant.
-</Check>
+The contents list of a page leaves out headings in tabs and accordions.
 
-<Warning title="Warning">
-  Warning callout tags are available directly in markdown.
-</Warning>
+## Banners
 
-<Caution title="Caution">
-  Caution callouts use the danger-style icon treatment.
-</Caution>
-
-<Important title="Important">
-  Important callouts use the circle-alert icon treatment.
-</Important>
-
-### Tabs
-
-`Tabs` is provided via `jaspr_content/components/tabs.dart` and is included in defaults.
-
-```markdown
-<Tabs defaultValue="one">
-  <TabItem label="First" value="one">First tab content</TabItem>
-  <TabItem label="Second" value="two">Second tab content</TabItem>
-</Tabs>
+```html
+<Banner title="Version 5 is here" type="success" href="/guide/basics/installation">
+  See how to install it.
+</Banner>
 ```
 
-<Tabs defaultValue="one">
-  <TabItem label="First" value="one">First tab content</TabItem>
-  <TabItem label="Second" value="two">Second tab content</TabItem>
-</Tabs>
+<Banner title="Version 5 is here" type="success" href="/guide/basics/installation">
+  See how to install it.
+</Banner>
 
-## Dart Layout Components
+<Banner title="Read this first" type="warning" />
 
-These components are available for custom layout composition in Dart.
+| Attribute | Default | Meaning |
+|-----------|---------|---------|
+| `title` | `Notice` | The first line |
+| `type` | `info` | `info`, `success`, `warning` or `danger` |
+| `icon` | from the type | An [icon](/reference/icons) |
+| `href` | none | Makes the whole banner a link |
 
-### KBLayout
+## Panels and views
 
-Main page layout used when frontmatter sets `layout: kb`.
-
-```dart
-KBLayout(
-  config: config,
-  manifest: manifest,
-  stylesheet: stylesheet,
-)
+```html
+<Panel title="Before you start" icon="info">
+  You need Dart 3.10.
+</Panel>
 ```
 
-### KBPageNav
+<Panel title="Before you start" icon="info">
+  You need Dart 3.10.
+</Panel>
 
-Sequential previous/next navigation based on sorted visible pages.
+`<Panel>` is for a few lines. `<View>` has a line below its title and keeps the text at its usual size:
 
-- Global toggle: `SiteConfig.pageNavEnabled`
-- Per-page override: frontmatter `pageNav: true|false`
+<View title="pubspec.yaml" icon="file-text">
 
-```dart
-KBPageNav(
-  config: config,
-  manifest: manifest,
-  currentPath: '/guide/basics/installation',
-)
+```yaml
+dependencies:
+  arcane_lexicon: ^5.0.0
 ```
 
-### KBSidebar + KBTopBar
+</View>
 
-Navigation chrome components used by the default layout.
+Both have the attributes `title` and `icon`.
 
-- `navigationBarEnabled`
-- `navigationBarPosition` (`top` or `bottom`)
+## Frames
 
-```dart
-KBSidebar(
-  config: config,
-  manifest: manifest,
-  currentPath: '/reference/components',
-  showSearch: true,
-  showThemeToggle: true,
-)
+```html
+<Frame label="Figure 1" caption="An open book">
+
+![A book with two pages of text](/images/book.svg)
+
+</Frame>
 ```
 
-```dart
-KBTopBar(
-  config: config,
-  currentPath: '/reference/components',
-)
+<Frame label="Figure 1" caption="An open book">
+
+![A book with two pages of text](/images/book.svg)
+
+</Frame>
+
+`label` and `caption` are optional.
+
+## Updates
+
+```html
+<Update label="Version 1.2" date="May 2026">
+
+- Tables scroll on small screens
+- Links to other websites have an arrow
+
+</Update>
 ```
 
-### KBRating
+<Update label="Version 1.2" date="May 2026">
 
-Thumbs up/down rating block controlled by:
+- Tables scroll on small screens
+- Links to other websites have an arrow
 
-- `SiteConfig.ratingEnabled`
-- `SiteConfig.ratingPromptText`
-- `SiteConfig.ratingThankYouText`
+</Update>
 
-```dart
-KBRating(
-  pagePath: '/reference/components',
-  config: RatingConfig(
-    promptText: config.ratingPromptText,
-    thankYouText: config.ratingThankYouText,
-  ),
-)
+`date` is optional and can be any text.
+
+## Endpoints and fields
+
+```html
+<Endpoint method="GET" path="/api/pages" />
+
+<FieldGroup>
+  <ParamField query="limit" type="number" required>At most 100.</ParamField>
+  <ParamField header="Authorization" type="string">A token.</ParamField>
+  <ResponseField name="pages" type="array">The pages in order.</ResponseField>
+</FieldGroup>
 ```
 
-### KBChangelog
+<Endpoint method="GET" path="/api/pages" />
 
-Renderable timeline view for parsed changelog entries.
+<FieldGroup>
+  <ParamField query="limit" type="number" required>At most 100.</ParamField>
+  <ParamField header="Authorization" type="string">A token.</ParamField>
+  <ResponseField name="pages" type="array">The pages in order.</ResponseField>
+</FieldGroup>
 
-```dart
-const ChangelogParser parser = ChangelogParser();
-final List<ChangelogVersion> versions = parser.parse(changelogMarkdown);
+A `<ParamField>` has its name in `path`, `query`, `body` or `header`, which also says where it goes. `type` is `string` without a value.
 
-KBChangelog(
-  versions: versions,
-  maxVersions: 5,
-  githubUrl: config.githubUrl,
-)
+## File trees
+
+```html
+<Tree>
+  <Tree.Folder name="content" defaultOpen>
+    <Tree.File name="index.md">The home page</Tree.File>
+    <Tree.Folder name="guide">
+      <Tree.File name="installation.md" />
+    </Tree.Folder>
+  </Tree.Folder>
+  <Tree.File name="pubspec.yaml" />
+</Tree>
 ```
 
-### KBSubpages and KBRelatedPages
+<Tree>
+  <Tree.Folder name="content" defaultOpen>
+    <Tree.File name="index.md">The home page</Tree.File>
+    <Tree.Folder name="guide">
+      <Tree.File name="installation.md" />
+    </Tree.Folder>
+  </Tree.Folder>
+  <Tree.File name="pubspec.yaml" />
+</Tree>
 
-Both are exported and available for custom layouts.
+## Colors
 
-- `KBSubpages` shows children for the current section.
-- `KBRelatedPages` computes similarity from shared tags.
-
-These are not auto-injected by the default layout; use them explicitly in custom layout composition if needed.
-
-```dart
-KBSubpages(
-  config: config,
-  manifest: manifest,
-  currentPath: '/guide',
-)
+```html
+<Color>
+  <Color.Item label="Ink" value="#1f1b16" />
+  <Color.Item label="Red" value="#b23a2a">Marks and focus rings</Color.Item>
+</Color>
 ```
 
-```dart
-KBRelatedPages(
-  config: config,
-  manifest: manifest,
-  currentPath: '/guide/basics/configuration',
-  currentTags: const <String>['configuration'],
-)
-```
+<Color>
+  <Color.Item label="Ink" value="#1f1b16" />
+  <Color.Item label="Red" value="#b23a2a">Marks and focus rings</Color.Item>
+</Color>
 
-### DemoBuilder
+`value` is a color in the form `#rgb` or `#rrggbb`, each also with two digits for the opacity at the end.
 
-Use `KnowledgeBaseApp.create(..., demoBuilder: ...)` and page frontmatter `component: ...` to render live Dart components above markdown content.
+## In a line of text
 
-```dart
-KnowledgeBaseApp.create(
-  config: config,
-  stylesheet: stylesheet,
-  demoBuilder: (String componentType) {
-    if (componentType == 'ButtonDemo') {
-      return Button(
-        label: 'Demo',
-        onPressed: () {},
-      );
-    }
-    return null;
-  },
-)
-```
+| Markdown | Result |
+|----------|--------|
+| `<Badge color="success">Stable</Badge>` | <Badge color="success">Stable</Badge> |
+| `<Kbd>Ctrl</Kbd>` | <Kbd>Ctrl</Kbd> |
+| `<FilePath>lib/site.dart</FilePath>` | <FilePath>lib/site.dart</FilePath> |
+| `<Icon name="server" size="sm" />` | <Icon name="server" size="sm" /> |
+| `<Tooltip tip="Settings at the top of a page">frontmatter</Tooltip>` | <Tooltip tip="Settings at the top of a page">frontmatter</Tooltip> |
+
+The `color` of a badge is `info`, `success`, `warning` or `danger`. Without one it has the color of the text.
+
+## Sections
+
+`<SectionIndex />` lists the sections of the site with their first pages. The home page of this site ends with it.
+
+## Callouts
+
+`<Note>`, `<Tip>`, `<Important>`, `<Warning>` and `<Caution>` are on the page about [callouts](/features/callouts).

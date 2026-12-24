@@ -1,247 +1,86 @@
 # Arcane Lexicon
 
-Transform markdown directories into documentation websites with generated navigation, search, theming, and rich markdown components. Built on Jaspr.
+Documentation websites from Markdown files. Lexicon reads a folder of content and writes static pages with a sidebar, search, highlighted code and links between neighbors. The same pages run in Flutter apps.
 
-**[Live Demo](https://timezone-llc.github.io/arcane_lexicon/)** | **[GitHub](https://github.com/TimeZone-LLC/arcane_lexicon)**
+[Documentation](https://timezone-llc.github.io/arcane_lexicon/), built from the [`example`](example) folder.
 
-## Fastest Start
-
-Create a starter docs site, then drop markdown files into `content/`:
+## Start a site
 
 ```bash
 dart pub global activate arcane_lexicon
 arcane_lexicon create my_docs
 cd my_docs
 dart pub get
-arcane_lexicon serve
-```
-
-During local package development, use the same flow without global activation:
-
-```bash
-dart run arcane_lexicon create my_docs
-cd my_docs
-dart pub get
-# Optional before this package is published/pushed from your working copy:
-# create a pubspec_overrides.yaml pointing arcane_lexicon at this repo.
 dart run arcane_lexicon serve
 ```
 
-The generated project is intentionally small:
+Add Markdown files to `content/`. A folder becomes a section of the sidebar, and its `_section.json5` sets the title, icon and order.
 
 ```text
 my_docs/
-  pubspec.yaml
-  jaspr_options.yaml
-  lib/
-    main.server.dart
-    main.client.dart
   content/
     index.md
     guide/
       _section.json5
       getting-started.md
+  lib/
+    site.dart           name, links, colors and fonts
+    main.server.dart    draws the pages
+    main.client.dart    runs them in the browser
   web/
-    styles.css
+    styles.css          web fonts
 ```
 
-Add pages by adding markdown files under `content/`. Folders become sidebar sections. `_section.json5` files customize folder titles, icons, order, and collapsed state.
+## Commands
 
-## CLI
+| Command | What it does |
+|---------|--------------|
+| `create <package_name>` | Starts a new site. Options: `--name`, `--description`, `--output-dir`, `--force`. |
+| `serve` | Shows the site at `http://localhost:8081` while you write. Further options go to `jaspr serve`. |
+| `build` | Writes the finished site to `build/jaspr`. A site in a subfolder needs `--dart-define=BASE_URL=/folder`. |
+| `index` | Writes `web/search-index.json`, as `serve` and `build` do. |
+| `book --out lib/book.dart` | Writes the pages as Dart code for a Flutter app. |
+| `clean` | Deletes the output of builds. |
+| `doctor` | Names files that a site needs and the folder lacks. |
 
-```bash
-arcane_lexicon create my_docs
-arcane_lexicon create docs --name "Acme Docs" --theme neon
-arcane_lexicon create docs --name "Acme Docs" --theme ascii
-arcane_lexicon serve
-arcane_lexicon build --dart-define=BASE_URL=/docs
-arcane_lexicon clean
-arcane_lexicon doctor
-```
+## Look
 
-### `create` Options
-
-| Option | Description |
-|---|---|
-| `--name <site name>` | Human-readable site name. Defaults to title-cased project name. |
-| `--description <text>` | Site description used in generated config/frontmatter. |
-| `--output-dir <path>` | Directory to create. Defaults to `<project_name>`. |
-| `--theme <theme>` | `shadcn`, `neon`, `neubrutalism`, `ascii`, or `minimalism`. Defaults to `shadcn`. |
-| `--force` | Allow merging starter files into an existing directory. Existing files are preserved unless `--force` is set. |
-
-## Manual Setup
-
-Arcane Lexicon 4 requires Arcane Jaspr 6.1. Choose `--theme ascii` for
-character graphics or `--theme minimalism` for paper and ink palettes.
-The **Features / Minimalism Motion** page demonstrates the orbit and entrance
-animations with pause and replay controls.
-
-To add Lexicon and the default theme to an existing Jaspr site, run
-`dart pub add arcane_lexicon arcane_jaspr_shadcn`.
-
-For local development, keep the site, `arcane_lexicon`, and `arcane_jaspr`
-checkouts in the same parent directory. Resolve the core and renderer from that
-same Arcane Jaspr checkout:
-
-```yaml
-dependencies:
-  jaspr: ^0.23.5
-  arcane_lexicon:
-    path: ../arcane_lexicon
-  arcane_jaspr_shadcn:
-    path: ../arcane_jaspr/packages/arcane_jaspr_shadcn
-
-dependency_overrides:
-  arcane_jaspr:
-    path: ../arcane_jaspr
-```
-
-For local checkouts, declare the core override in the site's own pubspec.
-
-Then create a Jaspr server entrypoint:
+`LexiconLook` takes colors, fonts and the rounding of corners. Subclass it to replace the style of a single part.
 
 ```dart
-import 'package:arcane_jaspr_shadcn/arcane_jaspr_shadcn.dart';
-import 'package:arcane_lexicon/arcane_lexicon.dart' hide runApp;
-import 'package:jaspr/server.dart';
-
-Future<void> main() async {
-  Jaspr.initializeApp();
-
-  runApp(
-    await KnowledgeBaseApp.create(
-      config: const SiteConfig(
-        name: 'My Docs',
-        contentDirectory: 'content',
-      ),
-      stylesheet: const ShadcnStylesheet(theme: ShadcnTheme.midnight),
+final LexiconSite site = LexiconSite(
+  name: 'My Docs',
+  look: LexiconLook(
+    colors: const LexiconColors(
+      page: Color(0xFFFBF9F4),
+      // ...
     ),
-  );
-}
+    fonts: const LexiconFonts(
+      body: <String>['Charter', 'serif'],
+      heading: <String>['Charter', 'serif'],
+    ),
+    dark: false,
+  ),
+);
 ```
 
-## Content Directory Shape
+## Packages
 
-```text
-content/
-  index.md
-  guide/
-    _section.json5
-    index.md
-    basics/
-      _section.json5
-      installation.md
-      configuration.md
-  reference/
-    _section.json5
-    site-config.md
-    components.md
-```
+- `arcane_lexicon` has the reader, the command line tool, `server.dart` for static pages and `client.dart` for the browser. It draws with [Arcane UI](https://github.com/TimeZone-LLC/arcane_ui).
+- [`arcane_lexicon_core`](packages/arcane_lexicon_core) compiles Markdown into typed pages with navigation, search and highlighting. It has no user interface.
 
-## Page Frontmatter
-
-```yaml
----
-layout: kb
-title: Installation
-description: How to install
-icon: download
-order: 1
-tags:
-  - setup
-author: Arcane Arts
-date: 2026-03-03
-pageNav: true
-component: ExampleDemo
-draft: false
-hidden: false
----
-```
-
-## Section Config
-
-```json5
-{
-  title: 'Getting Started',
-  icon: 'rocket',
-  order: 1,
-  collapsed: false,
-  ignore: false,
-}
-```
-
-## SiteConfig
-
-```dart
-SiteConfig(
-  name: 'Site Name',
-  contentDirectory: 'content',
-  githubUrl: 'https://github.com/...',
-  searchEnabled: true,
-  tocEnabled: true,
-  themeToggleEnabled: true,
-  pageNavEnabled: true,
-  navigationBarEnabled: true,
-  navigationBarPosition: KBNavigationBarPosition.top,
-  sidebarWidth: '280px',
-  sidebarTreeIndent: '10px',
-)
-```
-
-## What Ships by Default
-
-- Generated nav from markdown folders/files.
-- Sidebar + top/bottom navigation bar modes.
-- Breadcrumbs and footer prev/next navigation.
-- GitHub-style callout syntax with optional title.
-- Media embed syntax (`@[youtube]`, `@[video]`, `@[image]`, etc.).
-- Highlight.js code blocks with copy buttons.
-- Reading time + metadata row.
-- `web/search-index.json` is generated automatically during serve/build.
-
-## Default Rich Markdown Components
-
-Registered through `KBRichMarkdownComponents.defaults()`:
-
-- `CardGroup`, `Card`
-- `Columns`, `Column`
-- `Tiles`, `Tile`
-- `Steps`, `Step`
-- `AccordionGroup`, `Accordion`, `Expandable`
-- `Badge`, `Banner`, `Panel`, `Frame`, `Update`
-- `Tooltip`, `Icon`, `CodeGroup`
-- `FieldGroup`, `ParamField`, `ResponseField`
-- `Tree`, `Tree.Folder`, `Tree.File`
-- `Color`, `Color.Item`
-- `View`
-- `Note`, `Tip`, `Warning`, `Info`, `Check`, `Caution`, `Important`
-- `Tabs`, `TabItem`
-
-## Build
+## Work on Lexicon
 
 ```bash
-arcane_lexicon build
-arcane_lexicon build --dart-define=BASE_URL=/docs
+dart pub get
+dart test
+dart test -p chrome -j 1
+(cd packages/arcane_lexicon_core && dart test)
+(cd example && dart run arcane_lexicon serve)
 ```
 
-The legacy demo runner still serves the repository example at `http://localhost:8081`:
-
-```bash
-dart tool/arcane_lexicon_demo.dart
-```
-
-## Package docs coverage
-
-The package examples and matching reference docs live in:
-
-- `example/content/reference` (API + behavior reference)
-- `example/content/features` (visual examples)
-- `example/content/guide` (workflow-oriented setup and utility usage)
+`tool/browser/check_site.mjs` opens every page of a built site at three window sizes and reports errors, dead links and pages that are wider than the window.
 
 ## License
 
 GPL-3.0
-
-### Static hosting
-
-Build the example with Dart 3.13.7 and Jaspr CLI 0.23.5. From the repository root, run `node tool/extract_theme_css.mjs example/build/jaspr` after the Jaspr build. The initial theme stays inline and alternate palettes share cacheable stylesheets across pages.

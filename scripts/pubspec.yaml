@@ -1,9 +1,0 @@
-name: arcane_lexicon_scripts
-description: Build and CI scripts for arcane_lexicon
-publish_to: 'none'
-
-environment:
-  sdk: ^3.10.0
-
-dependencies:
-  yaml: ^3.1.4

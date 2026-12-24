@@ -1,28 +1,24 @@
 ---
 title: Links
-description: Internal and external link handling
+description: Between pages, to headings and to other websites
 icon: link
 order: 5
-author: Arcane Arts
-date: 2025-01-11
 ---
 
 ## Internal Links
 
-Internal links preserve the provided route:
-- [Home](/)
-- [Typography](/features/typography)
-- [Guide Section](/guide)
+Link to a page by its address, or by its path from the current file:
+
+- `[Guide](/guide)` is [Guide](/guide)
+- `[Tables](tables.md)` is [Tables](tables.md)
+- `[Headings](/features/typography#headings)` is [Headings](/features/typography#headings)
 
 ## External Links
 
-External links automatically show an indicator icon:
-- [GitHub](https://github.com)
-- [Jaspr Framework](https://docs.page/schultek/jaspr)
-- [Lucide Icons](https://lucide.dev)
+Links to other websites have an arrow, like [Lucide](https://lucide.dev).
 
 ## Reference Style
 
-You can also use [reference-style links][ref].
+A [reference-style link][ref] keeps its address at the end of the file.
 
-[ref]: https://example.com
+[ref]: https://daringfireball.net/projects/markdown/syntax#link

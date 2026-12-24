@@ -1,0 +1,11 @@
+{
+  "name": "arcane-lexicon-browser-check",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node check_site.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.66.0"
+  }
+}

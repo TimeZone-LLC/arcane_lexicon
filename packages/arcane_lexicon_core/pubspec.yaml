@@ -1,0 +1,15 @@
+name: arcane_lexicon_core
+description: Compile Lexicon Markdown into typed, searchable documentation for Dart applications.
+version: 5.0.0
+repository: https://github.com/TimeZone-LLC/arcane_lexicon
+environment:
+  sdk: ^3.10.0
+dependencies:
+  html: ^0.15.5
+  json5: ^0.8.2
+  markdown: ^7.3.1
+  path: ^1.9.1
+  yaml: ^3.1.4
+dev_dependencies:
+  lints: ^6.1.0
+  test: ^1.31.1

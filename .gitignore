@@ -233,3 +233,6 @@ pnpm-lock.yaml
 .run/
 
 .codegraph/
+
+CHANGELOG.md
+example/web/search-index.json

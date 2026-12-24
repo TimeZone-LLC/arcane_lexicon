@@ -1,0 +1,654 @@
+{
+ "files": {
+  "billing/_section.json5": "{\n  \"title\": \"Billing\",\n  \"icon\": \"credit-card\",\n  \"order\": 4,\n  \"collapsed\": false\n}\n",
+  "billing/index.md": "---\ntitle: Billing\ndescription: Where to manage payments, subscriptions, invoices, plan changes, and refunds.\nicon: credit-card\norder: 1\nauthor: Robin Miller\n---\n\n# Billing\n\nBilling runs in the portal at\n[billing.example.com](https://billing.example.com). It shows current\nprices, the payment methods available to your account, the status of each\nservice, and your invoices. When this knowledgebase and the portal disagree,\nfollow the portal.\n\n## Guides\n\n- [Payment Methods](/billing/payment-methods): add, update, or remove a payment method.\n- [Managing Subscriptions](/billing/subscriptions): check a service's status and cancel it.\n- [Invoices](/billing/invoices): view, pay, and download invoices.\n- [Upgrades and Downgrades](/billing/plan-changes): move a server to another plan.\n- [Refunds](/billing/refunds): ask billing support to review a charge.\n\n## Billing support\n\nOpen a [ticket](https://billing.example.com/submitticket.php) or email\nsupport@example.net. Never send card numbers, passwords, or other payment\ncredentials in a ticket or email.\n",
+  "billing/invoices.md": "---\ntitle: Invoices\ndescription: View, pay, and download your ExampleNode invoices.\nicon: file-text\norder: 4\nauthor: Robin Miller\n---\n",
+  "billing/payment-methods.md": "---\ntitle: Payment Methods\ndescription: Add, update, or remove the payment methods available to your account.\nicon: wallet\norder: 2\nauthor: Robin Miller\n---\n",
+  "billing/plan-changes.md": "---\ntitle: Upgrades and Downgrades\ndescription: Move a game server to a larger or smaller plan from the billing portal.\nicon: arrow-up-down\norder: 5\nauthor: Robin Miller\n---\n",
+  "billing/refunds.md": "---\ntitle: Refunds\ndescription: Where refund terms come from and how to ask billing support for a review.\nicon: rotate-ccw\norder: 6\nauthor: Robin Miller\n---\n",
+  "billing/subscriptions.md": "---\ntitle: Managing Subscriptions\ndescription: Check a service's plan, billing cycle, and due date, and cancel it from the billing portal.\nicon: repeat\norder: 3\nauthor: Robin Miller\n---\n",
+  "game-servers/_section.json5": "{\n  \"title\": \"Game Servers\",\n  \"order\": 2,\n  \"collapsed\": false\n}\n",
+  "game-servers/index.md": "---\ntitle: Game Servers\ndescription: Setup and configuration guides for games in the ExampleNode catalog.\norder: 1\nauthor: Robin Miller\n---\n",
+  "game-servers/minecraft/_section.json5": "{\n  \"title\": \"Minecraft\",\n  \"order\": 7,\n  \"collapsed\": true\n}\n",
+  "game-servers/minecraft/anticheat.md": "---\ntitle: Anticheat Options\ndescription: Compare Grim and Vulcan, turn on Paper Anti-Xray, and review anticheat flags on a Minecraft server.\norder: 28\nauthor: Robin Miller\n---\n",
+  "game-servers/minecraft/change-version.md": "---\ntitle: Changing Software or Version\ndescription: How to update or switch your Minecraft server software and version.\norder: 21\nauthor: Robin Miller\n---\n",
+  "game-servers/minecraft/chunky.md": "---\ntitle: Pre-generate Your World with Chunky\ndescription: Reduce lag by pre-generating world chunks before players explore them.\norder: 13\nauthor: Robin Miller\n---\n",
+  "game-servers/minecraft/commands.md": "---\ntitle: Minecraft Server Commands Reference\ndescription: Vanilla Minecraft commands for operators, whitelists, bans, game modes, world settings, game rules, and saving.\norder: 5\nauthor: Robin Miller\n---\n\n# Minecraft Server Commands Reference\n\nThese are the vanilla commands you will use most when running a server: managing\nplayers, changing world settings, and saving or stopping the server. Plugins and\nmods add their own commands on top of these.\n\n## Command syntax\n\n- Arguments in `<angle brackets>` are required.\n- Arguments in `[square brackets]` are optional.\n- Leave out the brackets when you type the command.\n- Commands typed in the panel's **Console** take no leading `/`. Commands typed\n  in game chat need one.\n- In game, only operators can run these commands.\n\nRun `/help` in game to list every command available to you.\n\n## Player management\n\n### Operators\n\n```text\nop <player>\ndeop <player>\n```\n\n`op` gives a player full admin permissions and `deop` removes them. Operators can\nrun any command, so only op people you trust.\n\n### Whitelist\n\n```text\nwhitelist on\nwhitelist off\nwhitelist add <player>\nwhitelist remove <player>\nwhitelist list\n```\n\nControls who can join. `whitelist on` and `whitelist off` also update\n`white-list` in `server.properties`.\n\n### Bans\n\n```text\nban <player> [reason]\nban-ip <address|player> [reason]\npardon <player>\npardon-ip <address>\nbanlist\n```\n\nBlocks a player or an IP address from joining. `pardon` and `pardon-ip` lift the\nban.\n\n### Online players\n\n```text\nlist\n```\n\nShows who is online.\n\n## Gameplay commands\n\n### Game mode\n\n```text\ngamemode <survival|creative|adventure|spectator> [player]\n```\n\nChanges a player's game mode. From the console you must name the player.\n\n### Teleport\n\n```text\ntp <player> <x> <y> <z>\ntp <player> <target>\n```\n\nMoves a player to coordinates or to another player.\n\n### Items\n\n```text\ngive <player> <item> [count]\nclear <player> [item] [maxCount]\n```\n\nGives items to a player or removes them from their inventory.\n\n### Kill\n\n```text\nkill <targets>\n```\n\nKills players or entities. `kill @e[type=item]` removes dropped items.\n\n## World settings\n\n### Spawn point\n\n```text\nsetworldspawn <x> <y> <z>\n```\n\nSets where new players and players without a bed or respawn anchor appear.\n\n### Time\n\n```text\ntime set <day|night|noon|midnight>\ntime set <ticks>\ntime add <ticks>\n```\n\n### Weather\n\n```text\nweather <clear|rain|thunder> [duration]\n```\n\n### Difficulty\n\n```text\ndifficulty <peaceful|easy|normal|hard>\n```\n\n### Seed\n\n```text\nseed\n```\n\nShows the world seed.\n\n## Game rules\n\nGame rules change game mechanics for the whole world. Run `gamerule` with a rule\nname to see its current value, or add a value to change it:\n\n```text\ngamerule <rule> [value]\n```\n\nMinecraft 1.21.11 renamed game rules to snake_case. Use the name that matches\nyour server version.\n\n| Rule (1.21.11 and later) | Before 1.21.11 | Default | Effect |\n|--------------------------|----------------|---------|--------|\n| `advance_time` | `doDaylightCycle` | `true` | Time of day advances |\n| `spawn_mobs` | `doMobSpawning` | `true` | Mobs spawn naturally |\n| `mob_griefing` | `mobGriefing` | `true` | Mobs can change blocks |\n| `keep_inventory` | `keepInventory` | `false` | Players keep items on death |\n| `pvp` | `pvp` | `true` | Players can damage each other |\n| `spawn_phantoms` | `doInsomnia` | `true` | Phantoms spawn for players who skip sleep |\n| `players_sleeping_percentage` | `playersSleepingPercentage` | `100` | Percent of players who must sleep to skip the night |\n\nMinecraft 1.21.9 replaced `doFireTick` with `fire_spread_radius_around_player`.\nSet it to `0` to stop fire from spreading.\n\nTurn off phantoms on 1.21.11 or later:\n\n```text\ngamerule spawn_phantoms false\n```\n\nLet one sleeping player skip the night:\n\n```text\ngamerule players_sleeping_percentage 1\n```\n\n> [!NOTE]\n> Since Minecraft 1.21.9, PvP, command blocks, and Nether portals are controlled\n> by game rules instead of `server.properties`. See\n> [Configuring server.properties](/game-servers/minecraft/server-properties).\n\n## Saving\n\n```text\nsave-all\nsave-off\nsave-on\n```\n\n`save-all` writes the world to disk now. `save-off` pauses automatic saving and\n`save-on` turns it back on. If you turn saving off for a manual copy of the\nworld, turn it back on afterwards.\n\n## Stopping the server\n\n```text\nstop\n```\n\nSaves the world and shuts the server down.\n\n> [!WARNING]\n> Use `stop` or the panel's **Stop** button instead of **Kill**. Killing the\n> process skips the final save and can corrupt chunks.\n\n## Related guides\n\n- [Configuring server.properties](/game-servers/minecraft/server-properties)\n- [Diagnosing Server Lag](/game-servers/minecraft/diagnosing-lag)\n",
+  "game-servers/minecraft/datapacks.md": "---\ntitle: Adding Datapacks\ndescription: How to install datapacks for vanilla-compatible modifications to your Minecraft server.\norder: 9\nauthor: Robin Miller\n---\n",
+  "game-servers/minecraft/diagnosing-lag.md": "---\ntitle: Diagnosing Server Lag\ndescription: How to identify and fix performance issues on your Minecraft server.\norder: 14\nauthor: Robin Miller\n---\n",
+  "game-servers/minecraft/index.md": "---\ntitle: Minecraft Server Guides\ndescription: Published guides for configuring and operating a ExampleNode Minecraft server.\norder: 1\nauthor: Robin Miller\n---\n",
+  "game-servers/minecraft/minehut.md": "---\ntitle: Connect to Minehut\ndescription: Allow Minehut players to join your ExampleNode server.\norder: 27\nauthor: Robin Miller\n---\n",
+  "game-servers/minecraft/mysql-database.md": "---\ntitle: MySQL Databases\ndescription: Create a MySQL database in the server panel and connect a Minecraft plugin to it.\norder: 24\nauthor: Robin Miller\n---\n",
+  "game-servers/minecraft/proxy-comparison.md": "---\ntitle: Proxy Software Comparison\ndescription: Compare Velocity, BungeeCord, and Waterfall to choose the right proxy for your network.\norder: 26\nauthor: Robin Miller\n---\n",
+  "game-servers/minecraft/reset-world.md": "---\ntitle: Reset Your World\ndescription: How to delete and regenerate your Minecraft world with optional custom settings.\norder: 12\nauthor: Robin Miller\n---\n\n# Reset Your World\n\nResetting deletes the world so the server generates a new one on its next start.\nDo it to start a new season, to apply a new seed or world type, or to regenerate\nonly the Nether or End.\n\n## Before you start\n\n> [!WARNING]\n> Deleting world folders is permanent. Create a backup under **Backups** first\n> if you might want the old world back.\n\nThe folder names depend on your Minecraft version and software. The main world\nfolder matches `level-name` in `server.properties` and is usually `world`.\n\n| Setup | Nether | End |\n|-------|--------|-----|\n| Any software, 26.1 and later | `world/dimensions/minecraft/the_nether` | `world/dimensions/minecraft/the_end` |\n| Paper, Purpur, or Spigot before 26.1 | `world_nether` | `world_the_end` |\n| Vanilla, Fabric, Forge, or NeoForge before 26.1 | `world/DIM-1` | `world/DIM1` |\n\n## Reset the whole world\n\n1. In the server panel, stop the server.\n2. Open **Files**.\n3. Delete the `world` folder. On Paper, Purpur, or Spigot before 26.1, also\n   delete `world_nether` and `world_the_end`.\n4. Optional: open `server.properties` and set a seed. Leave the value empty for\n   a random seed.\n\n   ```properties\n   level-seed=12345678\n   ```\n\n5. Optional: set the world type in the same file.\n\n   ```properties\n   level-type=minecraft:amplified\n   ```\n\n   | Value | Result |\n   |-------|--------|\n   | `minecraft:normal` | Standard generation |\n   | `minecraft:flat` | Superflat world |\n   | `minecraft:large_biomes` | Larger biomes |\n   | `minecraft:amplified` | Much taller terrain |\n   | `minecraft:single_biome_surface` | One biome across the whole world |\n\n6. Save the file and start the server. It generates the new world before players\n   can join.\n\n## Reset only the Nether or End\n\n1. Stop the server.\n2. In **Files**, delete only the Nether or End folder from the table above.\n3. Start the server. The deleted dimension generates again the next time a\n   player enters it.\n\n## Keep player data\n\nPlayer inventories, advancements, and statistics are stored inside the world\nfolder. To keep them through a reset:\n\n1. Stop the server.\n2. Download or move the player data out of the world folder:\n   - 26.1 and later: the `world/players` folder.\n   - Before 26.1: `world/playerdata`, `world/advancements`, and `world/stats`.\n3. Delete the world folders and start the server to generate the new world.\n4. Stop the server.\n5. Put the saved folders back in the same place inside the new `world` folder.\n6. Start the server.\n\n> [!NOTE]\n> Player data also stores each player's position. Players load in at their old\n> coordinates in the new world, which can put them inside terrain. Teleport\n> them to spawn after they join if needed.\n\n## Verify\n\n- **Console** shows the server preparing a new spawn area on startup.\n- Run `seed` in **Console** to confirm the seed you set.\n\n## Troubleshooting\n\n### The old world comes back\n\nThe deleted folder was not the one named by `level-name`. Check\n`server.properties` and delete that folder.\n\n### The seed or world type did not change\n\nThe server only reads these settings when it creates a world. Check that the\nworld folder was fully deleted before the server started.\n\n## Related guides\n\n- [Pre-generating with Chunky](/game-servers/minecraft/chunky)\n- [Configuring server.properties](/game-servers/minecraft/server-properties)\n",
+  "game-servers/minecraft/server-properties.md": "---\ntitle: Configuring server.properties\ndescription: What the common server.properties settings do, how to edit them, and which ones moved to game rules.\norder: 4\nauthor: Robin Miller\n---\n\n# Configuring server.properties\n\n`server.properties` holds the core settings for a Minecraft Java Edition server:\nworld generation, game mode, player limits, and view distance. Edit it when the\ndefaults don't fit how your server is played.\n\n## Edit the file\n\n1. In the server panel, open **Files**.\n2. Open `server.properties` in the server's root folder.\n3. Change the values you need and click **Save Content**.\n4. Restart the server. The server reads this file only at startup.\n\n> [!IMPORTANT]\n> Leave `server-ip` and `server-port` alone. The panel sets them from the\n> server's network allocation, and a changed port stops players from\n> connecting.\n\nThe sections below cover the settings people change most often.\n\n## World settings\n\nWorld generation settings only apply when the server creates a new world. To use\nnew values on an existing server, [reset the world](/game-servers/minecraft/reset-world).\n\n### level-seed\n\n```properties\nlevel-seed=-1696067516\n```\n\nThe seed decides terrain generation. Run `/seed` in a singleplayer world to get\nits seed, then paste it here to generate the same terrain. Leave it empty for a\nrandom seed.\n\n### level-name\n\n```properties\nlevel-name=world\n```\n\nThe name of the world folder the server loads. Change it to switch between\nworlds saved in the server's root folder.\n\n### level-type\n\n```properties\nlevel-type=minecraft:normal\n```\n\n| Value | Result |\n|-------|--------|\n| `minecraft:normal` | Standard generation |\n| `minecraft:flat` | Superflat world |\n| `minecraft:large_biomes` | Larger biomes |\n| `minecraft:amplified` | Much taller terrain |\n| `minecraft:single_biome_surface` | One biome across the whole world |\n\n## Gameplay settings\n\n### gamemode\n\n```properties\ngamemode=survival\n```\n\nValues: `survival`, `creative`, `adventure`, `spectator`. This is the mode new\nplayers start in. Set `force-gamemode=true` to put every player back in this\nmode when they join.\n\n### difficulty\n\n```properties\ndifficulty=normal\n```\n\nValues: `peaceful`, `easy`, `normal`, `hard`.\n\n### hardcore\n\n```properties\nhardcore=false\n```\n\nWhen `true`, difficulty is locked to Hard and players who die are switched to\nSpectator mode.\n\n## Player and access settings\n\n### max-players\n\n```properties\nmax-players=20\n```\n\nThe maximum number of players online at once.\n\n### online-mode\n\n```properties\nonline-mode=true\n```\n\nWhen `true`, the server checks every player's account with Mojang.\n\n> [!CAUTION]\n> Keep this `true`. With it off, anyone can join under any username, including\n> yours. Set it to `false` only on a backend server behind a proxy that handles\n> authentication, as described in [Velocity Proxy Setup](/game-servers/minecraft/velocity-proxy).\n\n### white-list\n\n```properties\nwhite-list=true\n```\n\nEnabled by default. Only players on the whitelist can join. Add players with\n`whitelist add <player>`. Set `enforce-whitelist=true` to kick online players who\nare removed from the list.\n\n## Protection and building\n\n### spawn-protection\n\n```properties\nspawn-protection=16\n```\n\nThe radius in blocks around world spawn that only operators can change. Set it\nto `0` to turn it off. It has no effect until at least one player is an operator.\n\n## Performance settings\n\n### view-distance\n\n```properties\nview-distance=10\n```\n\nHow many chunks around each player the server sends. Lower values reduce\nmemory use and chunk loading work.\n\n### simulation-distance\n\n```properties\nsimulation-distance=10\n```\n\nHow many chunks around each player have mobs, crops, and redstone ticking.\nLower values reduce entity lag, but farms only run inside this range.\n\n> [!TIP]\n> For a laggy server, start with `view-distance=8` and `simulation-distance=6`,\n> then adjust from there.\n\n## Server list message\n\n### motd\n\n```properties\nmotd=Welcome to my server!\n```\n\nThe message shown under the server name in the multiplayer list. Use `\\n` for a\nsecond line. The [mctools.org MOTD Creator](https://mctools.org/motd-creator)\nbuilds color and formatting codes.\n\n## Resource packs\n\n### resource-pack\n\n```properties\nresource-pack=https://download.mc-packs.net/pack/example.zip\n```\n\nA direct download URL for the pack. Players download it when they join.\n\n### resource-pack-sha1\n\n```properties\nresource-pack-sha1=ae1f474756c0011f0837188b6be478da5764d495\n```\n\nThe SHA-1 hash of the pack file. Clients use it to check the download and to\nreuse a cached copy instead of downloading again.\n\n### require-resource-pack\n\n```properties\nrequire-resource-pack=false\n```\n\nWhen `true`, players who decline the pack are disconnected.\n\n## Security settings\n\n### enforce-secure-profile\n\n```properties\nenforce-secure-profile=true\n```\n\nWhen `true`, players must have a Mojang-signed chat key to join, which chat\nreporting relies on. Some proxies and services, such as Minehut, require\n`false`.\n\n### allow-flight\n\n```properties\nallow-flight=true\n```\n\nEnabled by default on ExampleNode. Prevents false \"flying\" kicks when players use minecarts or boats.\n\n## Settings moved to game rules\n\nMinecraft 1.21.9 removed some properties from `server.properties` and replaced\nthem with game rules. Since 1.21.11, game rule names use snake_case. Set them\nwith `/gamerule`, for example `gamerule pvp false`.\n\n| Old property | Game rule |\n|--------------|-----------|\n| `pvp` | `pvp` |\n| `enable-command-block` | `command_blocks_work` |\n| `allow-nether` | `allow_entering_nether_using_portals` |\n| `spawn-monsters` | `spawn_monsters` |\n\n## Quick reference\n\n| Setting | Suggested value | Purpose |\n|---------|-----------------|---------|\n| `online-mode` | `true` | Account verification |\n| `white-list` | `true` | Only listed players can join |\n| `view-distance` | `8-10` | Performance |\n| `simulation-distance` | `6-10` | Performance |\n| `spawn-protection` | `0-16` | Build protection at spawn |\n\n## Troubleshooting\n\n### A change has no effect\n\nRestart the server after saving. If a world generation setting still has no\neffect, the world already exists. Reset the world to apply it.\n\n### The file resets after a restart\n\nCheck for a startup variable on the **Startup** page that controls the same\nsetting. Startup variables are written to the file when the server starts.\n\n## Related guides\n\n- [Server Commands](/game-servers/minecraft/commands)\n- [Resetting a World](/game-servers/minecraft/reset-world)\n- [Diagnosing Server Lag](/game-servers/minecraft/diagnosing-lag)\n",
+  "game-servers/minecraft/server-software.md": "---\ntitle: Choosing Minecraft Server Software\ndescription: Compare Paper, Purpur, Folia, Fabric, NeoForge, Forge, and Vanilla before you build a Minecraft world.\norder: 3\nauthor: Robin Miller\n---\n",
+  "game-servers/minecraft/velocity-proxy.md": "---\ntitle: Velocity Proxy Setup\ndescription: Create a multi-server Minecraft network using Velocity proxy.\norder: 25\nauthor: Robin Miller\n---\n\n# Velocity Proxy Setup\n\n[Velocity](https://papermc.io/software/velocity) is a proxy that puts several\nMinecraft servers behind one address. Players connect to the proxy and move\nbetween backend servers, such as a lobby and a survival world, with `/server`\nand without disconnecting. Set one up when you run more than one server and want\nplayers to share a single address.\n\n```text\nPlayers\n   |\n   v\n[Velocity proxy] ----+---- [Lobby server]\n                     |\n                     +---- [Survival server]\n                     |\n                     +---- [Creative server]\n```\n\n## Before you start\n\n- Two or more backend servers running Paper or a Paper fork, or Fabric with a\n  forwarding mod (see below).\n- A Velocity proxy server (contact ExampleNode support to provision one).\n- The address and port of each backend server, from that server's **Console**\n  or **Network** page in the server panel.\n\n## Configure the proxy\n\n1. In the server panel, open the proxy server and go to **Files**.\n2. Open `velocity.toml`.\n3. Set modern forwarding:\n\n   ```toml\n   player-info-forwarding-mode = \"modern\"\n   ```\n\n4. List your backend servers in the `[servers]` section, and set which server\n   players join first with `try`:\n\n   ```toml\n   [servers]\n   lobby = \"LOBBY_HOST_FROM_PANEL:LOBBY_PORT_FROM_PANEL\"\n   survival = \"SURVIVAL_HOST_FROM_PANEL:SURVIVAL_PORT_FROM_PANEL\"\n   creative = \"CREATIVE_HOST_FROM_PANEL:CREATIVE_PORT_FROM_PANEL\"\n\n   try = [\"lobby\"]\n   ```\n\n   Replace each placeholder with the host and port shown for that backend\n   server. Don't copy an address from another account or an example.\n\n5. Open `forwarding.secret` and copy its contents. Backend servers use this\n   secret to confirm that connections come from your proxy.\n6. Save the files and restart the proxy.\n\n## Configure each Paper backend\n\nRepeat these steps on every backend server.\n\n1. Stop the server.\n2. In `server.properties`, set:\n\n   ```properties\n   online-mode=false\n   network-compression-threshold=-1\n   ```\n\n   The proxy authenticates players, and it handles compression, so the backend\n   doesn't need to.\n\n3. In `spigot.yml`, make sure BungeeCord forwarding is off:\n\n   ```yaml\n   settings:\n     bungeecord: false\n   ```\n\n4. In `config/paper-global.yml`, turn on Velocity forwarding and paste the\n   secret:\n\n   ```yaml\n   proxies:\n     velocity:\n       enabled: true\n       online-mode: true\n       secret: \"paste-your-forwarding-secret-here\"\n   ```\n\n   Set `online-mode` here to the same value as `online-mode` in\n   `velocity.toml`.\n\n5. Start the server.\n\n> [!IMPORTANT]\n> With modern forwarding on, a backend rejects players who connect to it\n> directly instead of through the proxy. Keep the forwarding secret private.\n> Anyone who has it can connect to your backends as any player.\n\n## Fabric and other modded backends\n\nFabric servers need [FabricProxy-Lite](https://modrinth.com/mod/fabricproxy-lite)\nand [Fabric API](https://modrinth.com/mod/fabric-api). Set `online-mode=false` in\n`server.properties` and put the forwarding secret in FabricProxy-Lite's config\nfile. Forge and NeoForge need a mod that supports Velocity modern forwarding\nfor your Minecraft version.\n\n## Bedrock players\n\nRun Geyser on the proxy instead of on each backend:\n\n1. Remove Geyser and Floodgate from the backend servers.\n2. Install the Velocity builds of [Geyser and Floodgate](https://geysermc.org/download)\n   on the proxy.\n3. If you use Floodgate, copy its `key.pem` from the proxy to the Floodgate\n   folder on each backend that runs Floodgate.\n\n## Verify\n\n1. Start the proxy and all backends.\n2. Connect to the proxy's address. You should land on the `try` server.\n3. Run `/server survival` to switch servers.\n\n## Useful proxy plugins\n\n[LuckPerms](https://luckperms.net/) runs on Velocity and on Paper, and can share\npermissions across the network when every server uses the same MySQL database.\nSee [MySQL Databases](/game-servers/minecraft/mysql-database).\n\n## Troubleshooting\n\n### \"If you wish to use IP forwarding, please enable it in your BungeeCord config as well!\"\n\nThe backend expects BungeeCord forwarding. Set `bungeecord: false` in\n`spigot.yml` and `proxies.velocity.enabled: true` in `config/paper-global.yml`.\n\n### \"Unable to verify player details\"\n\nThe secret on the backend doesn't match `forwarding.secret` on the proxy, or the\nproxy isn't using `modern` forwarding. Copy the secret again and restart both.\n\n### Players can't switch servers\n\n- Check that the names after `/server` match the names in `[servers]`.\n- Check that the backend is running and its host and port are correct.\n- Read the proxy console for the connection error.\n\n### High latency between servers\n\nUse the backend host and port values shown in the server panel. Backends far\nfrom the proxy add their latency to every player connection.\n\n## Related guides\n\n- [Proxy Software Comparison](/game-servers/minecraft/proxy-comparison)\n- [MySQL Databases](/game-servers/minecraft/mysql-database)\n",
+  "getting-started/_section.json5": "{\n  \"title\": \"Getting Started\",\n  \"icon\": \"rocket\",\n  \"order\": 1,\n  \"collapsed\": false\n}\n",
+  "getting-started/account-creation.md": "---\ntitle: Creating Your Account\ndescription: Register a ExampleNode account in the billing portal and secure your logins.\nicon: user-plus\norder: 2\nauthor: Robin Miller\n---\n",
+  "getting-started/choosing-a-plan.md": "---\ntitle: Choosing a Plan\ndescription: Compare ExampleNode game server plans, locations, and the starting plan for each game.\nicon: layers\norder: 3\nauthor: Robin Miller\n---\n\n# Choosing a Plan\n\nEvery game server plan runs any game in the supported catalog. Plans differ in\nmemory, CPU, storage, and a few extras. The billing portal shows the current\nprice before you pay.\n\n## Plan comparison\n\n| Feature | Starter | Standard | Performance | Enterprise |\n|---------|---------|----------|-------------|------------|\n| RAM | 2 GB | 4 GB | 8 GB | 16 GB |\n| CPU | 1 vCPU | 2 vCPU | 4 vCPU | 8 vCPU |\n| Storage | 15 GB NVMe | 30 GB NVMe | 60 GB NVMe | 120 GB NVMe |\n| Player guidance | ~10 | ~25 | ~50 | 100+ |\n| Price | $4.99/mo | $9.99/mo | $19.99/mo | $39.99/mo |\n\nAll plans include DDoS protection, backup controls, and the Pterodactyl game\npanel. Standard adds a custom subdomain. Performance adds a custom domain and a\nMySQL database. Enterprise adds a custom domain, unlimited MySQL databases, a\ndedicated IP, and priority support.\n\nPlayer counts are estimates for an unmodded server. Mods, large or old worlds,\nand high entity counts use more memory, so size up if you plan to run them.\n\n## Starting plan by game\n\n| Starting plan | Games |\n|---------------|-------|\n| Starter | Terraria, Unturned, Quake Live |\n| Standard | Minecraft, Valheim, Project Zomboid, Garry's Mod, Rising Storm 2: Vietnam, Farming Simulator |\n| Performance | Hytale, Enshrouded, Factorio, Rust, 7 Days to Die, Conan Exiles, V Rising, Palworld, Counter-Strike 2, Satisfactory |\n| Enterprise | ARK: Survival Evolved, ARK: Survival Ascended |\n\n## Locations\n\n| Location | Region | Endpoint |\n|----------|--------|----------|\n| Los Angeles | Western US | lax-game-01.example.com |\n| Buffalo | Eastern US | buf-game-01.example.com |\n\nPick the location closest to most of your players.\n\n## Before ordering\n\n1. Find your game in the table above.\n2. Compare RAM, CPU, storage, and player guidance against your player count and mods.\n3. Check the price and order details in the billing portal.\n4. If you are unsure which plan fits, open a ticket before ordering.\n\nNext: [create your first server](/getting-started/first-server).\n",
+  "getting-started/dashboard-overview.md": "---\ntitle: Dashboard Overview\ndescription: What the ExampleNode billing portal and game panel each do, tab by tab.\nicon: layout-dashboard\norder: 5\nauthor: Robin Miller\n---\n",
+  "getting-started/first-server.md": "---\ntitle: Creating Your First Server\ndescription: Order a game server, find it in the ExampleNode panel, and connect to it.\nicon: server\norder: 4\nauthor: Robin Miller\n---\n",
+  "getting-started/index.md": "---\ntitle: Getting Started\ndescription: Create an account, choose a plan, and set up your first ExampleNode game server.\nicon: rocket\norder: 1\nauthor: Robin Miller\n---\n",
+  "index.md": "---\ntitle: ExampleNode Docs\ndescription: Guides for ExampleNode game server hosting, billing, and account management.\nicon: book-open\norder: 0\nauthor: Robin Miller\n---\n\n# ExampleNode Docs\n\nExampleNode game servers run on a Pterodactyl-based game panel. Orders,\ninvoices, and support tickets live in a separate billing portal. These guides\ncover both.\n\n## Sections\n\n<SectionIndex />\n\n## Where things live\n\n| Site | Use it for |\n|------|------------|\n| [billing.example.com](https://billing.example.com) | Account details, orders, invoices, payment methods, support tickets |\n| [panel.example.com](https://panel.example.com) | Server console, files, startup settings, backups, schedules |\n| [example.com/status](https://example.com/status) | Current service status |\n\n## Support\n\nOpen a ticket from the [billing portal](https://billing.example.com/submitticket.php)\nor email [support@example.net](mailto:support@example.net). Include the server name and what the console\nshows.\n"
+ },
+ "pages": [
+  {
+   "route": "/billing",
+   "view": {
+    "header": [],
+    "details": [
+     "1 min read",
+     "Robin Miller"
+    ],
+    "contents": [
+     "Guides #guides",
+     "Billing support #billing-support"
+    ],
+    "breadcrumbs": [
+     "Home /",
+     "Billing"
+    ],
+    "neighbors": [
+     "previous Anticheat Options /game-servers/minecraft/anticheat",
+     "next Payment Methods /billing/payment-methods"
+    ],
+    "sidebar": [
+     "Home /",
+     "open Getting Started",
+     "  Overview /getting-started \"Getting Started overview\"",
+     "  Creating Your Account /getting-started/account-creation",
+     "  Choosing a Plan /getting-started/choosing-a-plan",
+     "  Creating Your First Server /getting-started/first-server",
+     "  Dashboard Overview /getting-started/dashboard-overview",
+     "open Game Servers",
+     "  Overview /game-servers \"Game Servers overview\"",
+     "  closed Minecraft",
+     "    Overview /game-servers/minecraft \"Minecraft overview\"",
+     "    Choosing Minecraft Server Software /game-servers/minecraft/server-software",
+     "    Configuring server.properties /game-servers/minecraft/server-properties",
+     "    Minecraft Server Commands Reference /game-servers/minecraft/commands",
+     "    Adding Datapacks /game-servers/minecraft/datapacks",
+     "    Reset Your World /game-servers/minecraft/reset-world",
+     "    Pre-generate Your World with Chunky /game-servers/minecraft/chunky",
+     "    Diagnosing Server Lag /game-servers/minecraft/diagnosing-lag",
+     "    Changing Software or Version /game-servers/minecraft/change-version",
+     "    MySQL Databases /game-servers/minecraft/mysql-database",
+     "    Velocity Proxy Setup /game-servers/minecraft/velocity-proxy",
+     "    Proxy Software Comparison /game-servers/minecraft/proxy-comparison",
+     "    Connect to Minehut /game-servers/minecraft/minehut",
+     "    Anticheat Options /game-servers/minecraft/anticheat",
+     "open Billing",
+     "  Overview /billing \"Billing overview\" current",
+     "  Payment Methods /billing/payment-methods",
+     "  Managing Subscriptions /billing/subscriptions",
+     "  Invoices /billing/invoices",
+     "  Upgrades and Downgrades /billing/plan-changes",
+     "  Refunds /billing/refunds"
+    ]
+   },
+   "article": "\n<h1 id=\"billing\">Billing</h1>\n<p>\nBilling runs in the portal at\n<a href=\"https://billing.example.com\">billing.example.com</a>. It shows current\nprices, the payment methods available to your account, the status of each\nservice, and your invoices. When this knowledgebase and the portal disagree,\nfollow the portal.\n</p>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"guides\">Guides</h2>\n<a class=\"kb-heading-anchor\" href=\"/billing#guides\" aria-label=\"Link to section: Guides\">#</a>\n</div>\n<ul>\n<li><a href=\"/billing/payment-methods\">Payment Methods</a>: add, update, or remove a payment method.</li>\n<li><a href=\"/billing/subscriptions\">Managing Subscriptions</a>: check a service's status and cancel it.</li>\n<li><a href=\"/billing/invoices\">Invoices</a>: view, pay, and download invoices.</li>\n<li><a href=\"/billing/plan-changes\">Upgrades and Downgrades</a>: move a server to another plan.</li>\n<li><a href=\"/billing/refunds\">Refunds</a>: ask billing support to review a charge.</li>\n</ul>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"billing-support\">Billing support</h2>\n<a class=\"kb-heading-anchor\" href=\"/billing#billing-support\" aria-label=\"Link to section: Billing support\">#</a>\n</div>\n<p>\nOpen a <a href=\"https://billing.example.com/submitticket.php\">ticket</a> or email\n<a href=\"mailto:support@example.net\">support@example.net</a>. Never send card numbers, passwords, or other payment\ncredentials in a ticket or email.\n</p>\n"
+  },
+  {
+   "route": "/billing/invoices",
+   "view": {
+    "breadcrumbs": [
+     "Home /",
+     "Billing /billing",
+     "Invoices"
+    ],
+    "neighbors": [
+     "previous Managing Subscriptions /billing/subscriptions",
+     "next Upgrades and Downgrades /billing/plan-changes"
+    ]
+   }
+  },
+  {
+   "route": "/billing/payment-methods",
+   "view": {
+    "breadcrumbs": [
+     "Home /",
+     "Billing /billing",
+     "Payment Methods"
+    ],
+    "neighbors": [
+     "previous Billing /billing",
+     "next Managing Subscriptions /billing/subscriptions"
+    ]
+   }
+  },
+  {
+   "route": "/billing/plan-changes",
+   "view": {
+    "breadcrumbs": [
+     "Home /",
+     "Billing /billing",
+     "Upgrades and Downgrades"
+    ],
+    "neighbors": [
+     "previous Invoices /billing/invoices",
+     "next Refunds /billing/refunds"
+    ]
+   }
+  },
+  {
+   "route": "/billing/refunds",
+   "view": {
+    "breadcrumbs": [
+     "Home /",
+     "Billing /billing",
+     "Refunds"
+    ],
+    "neighbors": [
+     "previous Upgrades and Downgrades /billing/plan-changes"
+    ]
+   }
+  },
+  {
+   "route": "/billing/subscriptions",
+   "view": {
+    "breadcrumbs": [
+     "Home /",
+     "Billing /billing",
+     "Managing Subscriptions"
+    ],
+    "neighbors": [
+     "previous Payment Methods /billing/payment-methods",
+     "next Invoices /billing/invoices"
+    ]
+   }
+  },
+  {
+   "route": "/game-servers",
+   "view": {
+    "breadcrumbs": [
+     "Home /",
+     "Game Servers"
+    ],
+    "neighbors": [
+     "previous Dashboard Overview /getting-started/dashboard-overview",
+     "next Minecraft Server Guides /game-servers/minecraft"
+    ]
+   }
+  },
+  {
+   "route": "/game-servers/minecraft/anticheat",
+   "view": {
+    "breadcrumbs": [
+     "Home /",
+     "Game Servers /game-servers",
+     "Minecraft /game-servers/minecraft",
+     "Anticheat Options"
+    ],
+    "neighbors": [
+     "previous Connect to Minehut /game-servers/minecraft/minehut",
+     "next Billing /billing"
+    ]
+   }
+  },
+  {
+   "route": "/game-servers/minecraft/change-version",
+   "view": {
+    "breadcrumbs": [
+     "Home /",
+     "Game Servers /game-servers",
+     "Minecraft /game-servers/minecraft",
+     "Changing Software or Version"
+    ],
+    "neighbors": [
+     "previous Diagnosing Server Lag /game-servers/minecraft/diagnosing-lag",
+     "next MySQL Databases /game-servers/minecraft/mysql-database"
+    ]
+   }
+  },
+  {
+   "route": "/game-servers/minecraft/chunky",
+   "view": {
+    "breadcrumbs": [
+     "Home /",
+     "Game Servers /game-servers",
+     "Minecraft /game-servers/minecraft",
+     "Pre-generate Your World with Chunky"
+    ],
+    "neighbors": [
+     "previous Reset Your World /game-servers/minecraft/reset-world",
+     "next Diagnosing Server Lag /game-servers/minecraft/diagnosing-lag"
+    ]
+   }
+  },
+  {
+   "route": "/game-servers/minecraft/commands",
+   "view": {
+    "header": [],
+    "details": [
+     "3 min read",
+     "Robin Miller"
+    ],
+    "contents": [
+     "Command syntax #command-syntax",
+     "Player management #player-management",
+     "  Operators #operators",
+     "  Whitelist #whitelist",
+     "  Bans #bans",
+     "  Online players #online-players",
+     "Gameplay commands #gameplay-commands",
+     "  Game mode #game-mode",
+     "  Teleport #teleport",
+     "  Items #items",
+     "  Kill #kill",
+     "World settings #world-settings",
+     "  Spawn point #spawn-point",
+     "  Time #time",
+     "  Weather #weather",
+     "  Difficulty #difficulty",
+     "  Seed #seed",
+     "Game rules #game-rules",
+     "Saving #saving",
+     "Stopping the server #stopping-the-server",
+     "Related guides #related-guides"
+    ],
+    "breadcrumbs": [
+     "Home /",
+     "Game Servers /game-servers",
+     "Minecraft /game-servers/minecraft",
+     "Minecraft Server Commands Reference"
+    ],
+    "neighbors": [
+     "previous Configuring server.properties /game-servers/minecraft/server-properties",
+     "next Adding Datapacks /game-servers/minecraft/datapacks"
+    ],
+    "sidebar": [
+     "Home /",
+     "open Getting Started",
+     "  Overview /getting-started \"Getting Started overview\"",
+     "  Creating Your Account /getting-started/account-creation",
+     "  Choosing a Plan /getting-started/choosing-a-plan",
+     "  Creating Your First Server /getting-started/first-server",
+     "  Dashboard Overview /getting-started/dashboard-overview",
+     "open Game Servers",
+     "  Overview /game-servers \"Game Servers overview\"",
+     "  open Minecraft",
+     "    Overview /game-servers/minecraft \"Minecraft overview\"",
+     "    Choosing Minecraft Server Software /game-servers/minecraft/server-software",
+     "    Configuring server.properties /game-servers/minecraft/server-properties",
+     "    Minecraft Server Commands Reference /game-servers/minecraft/commands current",
+     "    Adding Datapacks /game-servers/minecraft/datapacks",
+     "    Reset Your World /game-servers/minecraft/reset-world",
+     "    Pre-generate Your World with Chunky /game-servers/minecraft/chunky",
+     "    Diagnosing Server Lag /game-servers/minecraft/diagnosing-lag",
+     "    Changing Software or Version /game-servers/minecraft/change-version",
+     "    MySQL Databases /game-servers/minecraft/mysql-database",
+     "    Velocity Proxy Setup /game-servers/minecraft/velocity-proxy",
+     "    Proxy Software Comparison /game-servers/minecraft/proxy-comparison",
+     "    Connect to Minehut /game-servers/minecraft/minehut",
+     "    Anticheat Options /game-servers/minecraft/anticheat",
+     "open Billing",
+     "  Overview /billing \"Billing overview\"",
+     "  Payment Methods /billing/payment-methods",
+     "  Managing Subscriptions /billing/subscriptions",
+     "  Invoices /billing/invoices",
+     "  Upgrades and Downgrades /billing/plan-changes",
+     "  Refunds /billing/refunds"
+    ]
+   },
+   "article": "\n<h1 id=\"minecraft-server-commands-reference\">Minecraft Server Commands Reference</h1>\n<p>\nThese are the vanilla commands you will use most when running a server: managing\nplayers, changing world settings, and saving or stopping the server. Plugins and\nmods add their own commands on top of these.\n</p>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"command-syntax\">Command syntax</h2>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/commands#command-syntax\" aria-label=\"Link to section: Command syntax\">#</a>\n</div>\n<ul>\n<li>Arguments in <code>&lt;angle brackets&gt;</code> are required.</li>\n<li>Arguments in <code>[square brackets]</code> are optional.</li>\n<li>Leave out the brackets when you type the command.</li>\n<li>\nCommands typed in the panel's <strong>Console</strong> take no leading <code>/</code>. Commands typed\nin game chat need one.\n</li>\n<li>In game, only operators can run these commands.</li>\n</ul>\n<p>Run <code>/help</code> in game to list every command available to you.</p>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"player-management\">Player management</h2>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/commands#player-management\" aria-label=\"Link to section: Player management\">#</a>\n</div>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"operators\">Operators</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/commands#operators\" aria-label=\"Link to section: Operators\">#</a>\n</div>\n<pre><code class=\"language-text\">op &lt;player&gt;\ndeop &lt;player&gt;\n</code></pre>\n<p>\n<code>op</code> gives a player full admin permissions and <code>deop</code> removes them. Operators can\nrun any command, so only op people you trust.\n</p>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"whitelist\">Whitelist</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/commands#whitelist\" aria-label=\"Link to section: Whitelist\">#</a>\n</div>\n<pre><code class=\"language-text\">whitelist on\nwhitelist off\nwhitelist add &lt;player&gt;\nwhitelist remove &lt;player&gt;\nwhitelist list\n</code></pre>\n<p>\nControls who can join. <code>whitelist on</code> and <code>whitelist off</code> also update\n<code>white-list</code> in <code>server.properties</code>.\n</p>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"bans\">Bans</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/commands#bans\" aria-label=\"Link to section: Bans\">#</a>\n</div>\n<pre><code class=\"language-text\">ban &lt;player&gt; [reason]\nban-ip &lt;address|player&gt; [reason]\npardon &lt;player&gt;\npardon-ip &lt;address&gt;\nbanlist\n</code></pre>\n<p>\nBlocks a player or an IP address from joining. <code>pardon</code> and <code>pardon-ip</code> lift the\nban.\n</p>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"online-players\">Online players</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/commands#online-players\" aria-label=\"Link to section: Online players\">#</a>\n</div>\n<pre><code class=\"language-text\">list\n</code></pre>\n<p>Shows who is online.</p>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"gameplay-commands\">Gameplay commands</h2>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/commands#gameplay-commands\" aria-label=\"Link to section: Gameplay commands\">#</a>\n</div>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"game-mode\">Game mode</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/commands#game-mode\" aria-label=\"Link to section: Game mode\">#</a>\n</div>\n<pre><code class=\"language-text\">gamemode &lt;survival|creative|adventure|spectator&gt; [player]\n</code></pre>\n<p>Changes a player's game mode. From the console you must name the player.</p>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"teleport\">Teleport</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/commands#teleport\" aria-label=\"Link to section: Teleport\">#</a>\n</div>\n<pre><code class=\"language-text\">tp &lt;player&gt; &lt;x&gt; &lt;y&gt; &lt;z&gt;\ntp &lt;player&gt; &lt;target&gt;\n</code></pre>\n<p>Moves a player to coordinates or to another player.</p>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"items\">Items</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/commands#items\" aria-label=\"Link to section: Items\">#</a>\n</div>\n<pre><code class=\"language-text\">give &lt;player&gt; &lt;item&gt; [count]\nclear &lt;player&gt; [item] [maxCount]\n</code></pre>\n<p>Gives items to a player or removes them from their inventory.</p>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"kill\">Kill</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/commands#kill\" aria-label=\"Link to section: Kill\">#</a>\n</div>\n<pre><code class=\"language-text\">kill &lt;targets&gt;\n</code></pre>\n<p>Kills players or entities. <code>kill @e[type=item]</code> removes dropped items.</p>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"world-settings\">World settings</h2>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/commands#world-settings\" aria-label=\"Link to section: World settings\">#</a>\n</div>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"spawn-point\">Spawn point</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/commands#spawn-point\" aria-label=\"Link to section: Spawn point\">#</a>\n</div>\n<pre><code class=\"language-text\">setworldspawn &lt;x&gt; &lt;y&gt; &lt;z&gt;\n</code></pre>\n<p>Sets where new players and players without a bed or respawn anchor appear.</p>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"time\">Time</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/commands#time\" aria-label=\"Link to section: Time\">#</a>\n</div>\n<pre><code class=\"language-text\">time set &lt;day|night|noon|midnight&gt;\ntime set &lt;ticks&gt;\ntime add &lt;ticks&gt;\n</code></pre>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"weather\">Weather</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/commands#weather\" aria-label=\"Link to section: Weather\">#</a>\n</div>\n<pre><code class=\"language-text\">weather &lt;clear|rain|thunder&gt; [duration]\n</code></pre>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"difficulty\">Difficulty</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/commands#difficulty\" aria-label=\"Link to section: Difficulty\">#</a>\n</div>\n<pre><code class=\"language-text\">difficulty &lt;peaceful|easy|normal|hard&gt;\n</code></pre>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"seed\">Seed</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/commands#seed\" aria-label=\"Link to section: Seed\">#</a>\n</div>\n<pre><code class=\"language-text\">seed\n</code></pre>\n<p>Shows the world seed.</p>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"game-rules\">Game rules</h2>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/commands#game-rules\" aria-label=\"Link to section: Game rules\">#</a>\n</div>\n<p>\nGame rules change game mechanics for the whole world. Run <code>gamerule</code> with a rule\nname to see its current value, or add a value to change it:\n</p>\n<pre><code class=\"language-text\">gamerule &lt;rule&gt; [value]\n</code></pre>\n<p>\nMinecraft 1.21.11 renamed game rules to snake_case. Use the name that matches\nyour server version.\n</p>\n<div class=\"kb-table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Table\">\n<table>\n<thead><tr><th>Rule (1.21.11 and later)</th><th>Before 1.21.11</th><th>Default</th><th>Effect</th></tr></thead>\n<tbody>\n<tr>\n<td><code>advance_time</code></td>\n<td><code>doDaylightCycle</code></td>\n<td><code>true</code></td>\n<td>Time of day advances</td>\n</tr>\n<tr>\n<td><code>spawn_mobs</code></td>\n<td><code>doMobSpawning</code></td>\n<td><code>true</code></td>\n<td>Mobs spawn naturally</td>\n</tr>\n<tr>\n<td><code>mob_griefing</code></td>\n<td><code>mobGriefing</code></td>\n<td><code>true</code></td>\n<td>Mobs can change blocks</td>\n</tr>\n<tr>\n<td><code>keep_inventory</code></td>\n<td><code>keepInventory</code></td>\n<td><code>false</code></td>\n<td>Players keep items on death</td>\n</tr>\n<tr>\n<td><code>pvp</code></td>\n<td><code>pvp</code></td>\n<td><code>true</code></td>\n<td>Players can damage each other</td>\n</tr>\n<tr>\n<td><code>spawn_phantoms</code></td>\n<td><code>doInsomnia</code></td>\n<td><code>true</code></td>\n<td>Phantoms spawn for players who skip sleep</td>\n</tr>\n<tr>\n<td><code>players_sleeping_percentage</code></td>\n<td><code>playersSleepingPercentage</code></td>\n<td><code>100</code></td>\n<td>Percent of players who must sleep to skip the night</td>\n</tr>\n</tbody>\n</table>\n</div>\n<p>\nMinecraft 1.21.9 replaced <code>doFireTick</code> with <code>fire_spread_radius_around_player</code>.\nSet it to <code>0</code> to stop fire from spreading.\n</p>\n<p>Turn off phantoms on 1.21.11 or later:</p>\n<pre><code class=\"language-text\">gamerule spawn_phantoms false\n</code></pre>\n<p>Let one sleeping player skip the night:</p>\n<pre><code class=\"language-text\">gamerule players_sleeping_percentage 1\n</code></pre>\n<div class=\"markdown-alert markdown-alert-note\">\n<p class=\"markdown-alert-title\">Note</p>\n<p>\nSince Minecraft 1.21.9, PvP, command blocks, and Nether portals are controlled\nby game rules instead of <code>server.properties</code>. See\n<a href=\"/game-servers/minecraft/server-properties\">Configuring server.properties</a>.\n</p>\n</div>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"saving\">Saving</h2>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/commands#saving\" aria-label=\"Link to section: Saving\">#</a>\n</div>\n<pre><code class=\"language-text\">save-all\nsave-off\nsave-on\n</code></pre>\n<p>\n<code>save-all</code> writes the world to disk now. <code>save-off</code> pauses automatic saving and\n<code>save-on</code> turns it back on. If you turn saving off for a manual copy of the\nworld, turn it back on afterwards.\n</p>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"stopping-the-server\">Stopping the server</h2>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/commands#stopping-the-server\" aria-label=\"Link to section: Stopping the server\">#</a>\n</div>\n<pre><code class=\"language-text\">stop\n</code></pre>\n<p>Saves the world and shuts the server down.</p>\n<div class=\"markdown-alert markdown-alert-warning\">\n<p class=\"markdown-alert-title\">Warning</p>\n<p>\nUse <code>stop</code> or the panel's <strong>Stop</strong> button instead of <strong>Kill</strong>. Killing the\nprocess skips the final save and can corrupt chunks.\n</p>\n</div>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"related-guides\">Related guides</h2>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/commands#related-guides\" aria-label=\"Link to section: Related guides\">#</a>\n</div>\n<ul>\n<li><a href=\"/game-servers/minecraft/server-properties\">Configuring server.properties</a></li>\n<li><a href=\"/game-servers/minecraft/diagnosing-lag\">Diagnosing Server Lag</a></li>\n</ul>\n"
+  },
+  {
+   "route": "/game-servers/minecraft/datapacks",
+   "view": {
+    "breadcrumbs": [
+     "Home /",
+     "Game Servers /game-servers",
+     "Minecraft /game-servers/minecraft",
+     "Adding Datapacks"
+    ],
+    "neighbors": [
+     "previous Minecraft Server Commands Reference /game-servers/minecraft/commands",
+     "next Reset Your World /game-servers/minecraft/reset-world"
+    ]
+   }
+  },
+  {
+   "route": "/game-servers/minecraft/diagnosing-lag",
+   "view": {
+    "breadcrumbs": [
+     "Home /",
+     "Game Servers /game-servers",
+     "Minecraft /game-servers/minecraft",
+     "Diagnosing Server Lag"
+    ],
+    "neighbors": [
+     "previous Pre-generate Your World with Chunky /game-servers/minecraft/chunky",
+     "next Changing Software or Version /game-servers/minecraft/change-version"
+    ]
+   }
+  },
+  {
+   "route": "/game-servers/minecraft",
+   "view": {
+    "breadcrumbs": [
+     "Home /",
+     "Game Servers /game-servers",
+     "Minecraft Server Guides"
+    ],
+    "neighbors": [
+     "previous Game Servers /game-servers",
+     "next Choosing Minecraft Server Software /game-servers/minecraft/server-software"
+    ]
+   }
+  },
+  {
+   "route": "/game-servers/minecraft/minehut",
+   "view": {
+    "breadcrumbs": [
+     "Home /",
+     "Game Servers /game-servers",
+     "Minecraft /game-servers/minecraft",
+     "Connect to Minehut"
+    ],
+    "neighbors": [
+     "previous Proxy Software Comparison /game-servers/minecraft/proxy-comparison",
+     "next Anticheat Options /game-servers/minecraft/anticheat"
+    ]
+   }
+  },
+  {
+   "route": "/game-servers/minecraft/mysql-database",
+   "view": {
+    "breadcrumbs": [
+     "Home /",
+     "Game Servers /game-servers",
+     "Minecraft /game-servers/minecraft",
+     "MySQL Databases"
+    ],
+    "neighbors": [
+     "previous Changing Software or Version /game-servers/minecraft/change-version",
+     "next Velocity Proxy Setup /game-servers/minecraft/velocity-proxy"
+    ]
+   }
+  },
+  {
+   "route": "/game-servers/minecraft/proxy-comparison",
+   "view": {
+    "breadcrumbs": [
+     "Home /",
+     "Game Servers /game-servers",
+     "Minecraft /game-servers/minecraft",
+     "Proxy Software Comparison"
+    ],
+    "neighbors": [
+     "previous Velocity Proxy Setup /game-servers/minecraft/velocity-proxy",
+     "next Connect to Minehut /game-servers/minecraft/minehut"
+    ]
+   }
+  },
+  {
+   "route": "/game-servers/minecraft/reset-world",
+   "view": {
+    "header": [],
+    "details": [
+     "3 min read",
+     "Robin Miller"
+    ],
+    "contents": [
+     "Before you start #before-you-start",
+     "Reset the whole world #reset-the-whole-world",
+     "Reset only the Nether or End #reset-only-the-nether-or-end",
+     "Keep player data #keep-player-data",
+     "Verify #verify",
+     "Troubleshooting #troubleshooting",
+     "  The old world comes back #the-old-world-comes-back",
+     "  The seed or world type did not change #the-seed-or-world-type-did-not-change",
+     "Related guides #related-guides"
+    ],
+    "breadcrumbs": [
+     "Home /",
+     "Game Servers /game-servers",
+     "Minecraft /game-servers/minecraft",
+     "Reset Your World"
+    ],
+    "neighbors": [
+     "previous Adding Datapacks /game-servers/minecraft/datapacks",
+     "next Pre-generate Your World with Chunky /game-servers/minecraft/chunky"
+    ]
+   },
+   "article": "\n<h1 id=\"reset-your-world\">Reset Your World</h1>\n<p>\nResetting deletes the world so the server generates a new one on its next start.\nDo it to start a new season, to apply a new seed or world type, or to regenerate\nonly the Nether or End.\n</p>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"before-you-start\">Before you start</h2>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/reset-world#before-you-start\" aria-label=\"Link to section: Before you start\">#</a>\n</div>\n<div class=\"markdown-alert markdown-alert-warning\">\n<p class=\"markdown-alert-title\">Warning</p>\n<p>\nDeleting world folders is permanent. Create a backup under <strong>Backups</strong> first\nif you might want the old world back.\n</p>\n</div>\n<p>\nThe folder names depend on your Minecraft version and software. The main world\nfolder matches <code>level-name</code> in <code>server.properties</code> and is usually \n<code>world</code>.\n</p>\n<div class=\"kb-table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Table\">\n<table>\n<thead><tr><th>Setup</th><th>Nether</th><th>End</th></tr></thead>\n<tbody>\n<tr>\n<td>Any software, 26.1 and later</td>\n<td><code>world/dimensions/minecraft/the_nether</code></td>\n<td><code>world/dimensions/minecraft/the_end</code></td>\n</tr>\n<tr>\n<td>Paper, Purpur, or Spigot before 26.1</td>\n<td><code>world_nether</code></td>\n<td><code>world_the_end</code></td>\n</tr>\n<tr>\n<td>Vanilla, Fabric, Forge, or NeoForge before 26.1</td>\n<td><code>world/DIM-1</code></td>\n<td><code>world/DIM1</code></td>\n</tr>\n</tbody>\n</table>\n</div>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"reset-the-whole-world\">Reset the whole world</h2>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/reset-world#reset-the-whole-world\" aria-label=\"Link to section: Reset the whole world\">#</a>\n</div>\n<ol>\n<li><p>In the server panel, stop the server.</p></li>\n<li><p>Open <strong>Files</strong>.</p></li>\n<li>\n<p>Delete the <code>world</code> folder. On Paper, Purpur, or Spigot before 26.1, also\ndelete <code>world_nether</code> and <code>world_the_end</code>.</p>\n</li>\n<li>\n<p>Optional: open <code>server.properties</code> and set a seed. Leave the value empty for\na random seed.</p><pre><code class=\"language-properties\">level-seed=12345678\n</code></pre>\n</li>\n<li>\n<p>Optional: set the world type in the same file.</p><pre><code class=\"language-properties\">level-type=minecraft:amplified\n</code></pre><div class=\"kb-table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Table\"><table><thead><tr><th>Value</th><th>Result</th></tr></thead><tbody><tr><td><code>minecraft:normal</code></td><td>Standard generation</td></tr><tr><td><code>minecraft:flat</code></td><td>Superflat world</td></tr><tr><td><code>minecraft:large_biomes</code></td><td>Larger biomes</td></tr><tr><td><code>minecraft:amplified</code></td><td>Much taller terrain</td></tr><tr><td><code>minecraft:single_biome_surface</code></td><td>One biome across the whole world</td></tr></tbody></table></div>\n</li>\n<li>\n<p>Save the file and start the server. It generates the new world before players\ncan join.</p>\n</li>\n</ol>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"reset-only-the-nether-or-end\">Reset only the Nether or End</h2>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/reset-world#reset-only-the-nether-or-end\" aria-label=\"Link to section: Reset only the Nether or End\">#</a>\n</div>\n<ol>\n<li>Stop the server.</li>\n<li>In <strong>Files</strong>, delete only the Nether or End folder from the table above.</li>\n<li>\nStart the server. The deleted dimension generates again the next time a\nplayer enters it.\n</li>\n</ol>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"keep-player-data\">Keep player data</h2>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/reset-world#keep-player-data\" aria-label=\"Link to section: Keep player data\">#</a>\n</div>\n<p>\nPlayer inventories, advancements, and statistics are stored inside the world\nfolder. To keep them through a reset:\n</p>\n<ol>\n<li>Stop the server.</li>\n<li>\nDownload or move the player data out of the world folder:<ul><li>26.1 and later: the <code>world/players</code> folder.</li><li>Before 26.1: <code>world/playerdata</code>, <code>world/advancements</code>, and <code>world/stats</code>.</li></ul>\n</li>\n<li>Delete the world folders and start the server to generate the new world.</li>\n<li>Stop the server.</li>\n<li>Put the saved folders back in the same place inside the new <code>world</code> folder.</li>\n<li>Start the server.</li>\n</ol>\n<div class=\"markdown-alert markdown-alert-note\">\n<p class=\"markdown-alert-title\">Note</p>\n<p>\nPlayer data also stores each player's position. Players load in at their old\ncoordinates in the new world, which can put them inside terrain. Teleport\nthem to spawn after they join if needed.\n</p>\n</div>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"verify\">Verify</h2>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/reset-world#verify\" aria-label=\"Link to section: Verify\">#</a>\n</div>\n<ul>\n<li><strong>Console</strong> shows the server preparing a new spawn area on startup.</li>\n<li>Run <code>seed</code> in <strong>Console</strong> to confirm the seed you set.</li>\n</ul>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"troubleshooting\">Troubleshooting</h2>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/reset-world#troubleshooting\" aria-label=\"Link to section: Troubleshooting\">#</a>\n</div>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"the-old-world-comes-back\">The old world comes back</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/reset-world#the-old-world-comes-back\" aria-label=\"Link to section: The old world comes back\">#</a>\n</div>\n<p>\nThe deleted folder was not the one named by <code>level-name</code>. Check\n<code>server.properties</code> and delete that folder.\n</p>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"the-seed-or-world-type-did-not-change\">The seed or world type did not change</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/reset-world#the-seed-or-world-type-did-not-change\" aria-label=\"Link to section: The seed or world type did not change\">#</a>\n</div>\n<p>\nThe server only reads these settings when it creates a world. Check that the\nworld folder was fully deleted before the server started.\n</p>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"related-guides\">Related guides</h2>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/reset-world#related-guides\" aria-label=\"Link to section: Related guides\">#</a>\n</div>\n<ul>\n<li><a href=\"/game-servers/minecraft/chunky\">Pre-generating with Chunky</a></li>\n<li><a href=\"/game-servers/minecraft/server-properties\">Configuring server.properties</a></li>\n</ul>\n"
+  },
+  {
+   "route": "/game-servers/minecraft/server-properties",
+   "view": {
+    "header": [],
+    "details": [
+     "4 min read",
+     "Robin Miller"
+    ],
+    "contents": [
+     "Edit the file #edit-the-file",
+     "World settings #world-settings",
+     "  level-seed #level-seed",
+     "  level-name #level-name",
+     "  level-type #level-type",
+     "Gameplay settings #gameplay-settings",
+     "  gamemode #gamemode",
+     "  difficulty #difficulty",
+     "  hardcore #hardcore",
+     "Player and access settings #player-and-access-settings",
+     "  max-players #max-players",
+     "  online-mode #online-mode",
+     "  white-list #white-list",
+     "Protection and building #protection-and-building",
+     "  spawn-protection #spawn-protection",
+     "Performance settings #performance-settings",
+     "  view-distance #view-distance",
+     "  simulation-distance #simulation-distance",
+     "Server list message #server-list-message",
+     "  motd #motd",
+     "Resource packs #resource-packs",
+     "  resource-pack #resource-pack",
+     "  resource-pack-sha1 #resource-pack-sha1",
+     "  require-resource-pack #require-resource-pack",
+     "Security settings #security-settings",
+     "  enforce-secure-profile #enforce-secure-profile",
+     "  allow-flight #allow-flight",
+     "Settings moved to game rules #settings-moved-to-game-rules",
+     "Quick reference #quick-reference",
+     "Troubleshooting #troubleshooting",
+     "  A change has no effect #a-change-has-no-effect",
+     "  The file resets after a restart #the-file-resets-after-a-restart",
+     "Related guides #related-guides"
+    ],
+    "breadcrumbs": [
+     "Home /",
+     "Game Servers /game-servers",
+     "Minecraft /game-servers/minecraft",
+     "Configuring server.properties"
+    ],
+    "neighbors": [
+     "previous Choosing Minecraft Server Software /game-servers/minecraft/server-software",
+     "next Minecraft Server Commands Reference /game-servers/minecraft/commands"
+    ]
+   },
+   "article": "\n<h1 id=\"configuring-serverproperties\">Configuring server.properties</h1>\n<p>\n<code>server.properties</code> holds the core settings for a Minecraft Java Edition server:\nworld generation, game mode, player limits, and view distance. Edit it when the\ndefaults don't fit how your server is played.\n</p>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"edit-the-file\">Edit the file</h2>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/server-properties#edit-the-file\" aria-label=\"Link to section: Edit the file\">#</a>\n</div>\n<ol>\n<li>In the server panel, open <strong>Files</strong>.</li>\n<li>Open <code>server.properties</code> in the server's root folder.</li>\n<li>Change the values you need and click <strong>Save Content</strong>.</li>\n<li>Restart the server. The server reads this file only at startup.</li>\n</ol>\n<div class=\"markdown-alert markdown-alert-important\">\n<p class=\"markdown-alert-title\">Important</p>\n<p>\nLeave <code>server-ip</code> and <code>server-port</code> alone. The panel sets them from the\nserver's network allocation, and a changed port stops players from\nconnecting.\n</p>\n</div>\n<p>The sections below cover the settings people change most often.</p>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"world-settings\">World settings</h2>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/server-properties#world-settings\" aria-label=\"Link to section: World settings\">#</a>\n</div>\n<p>\nWorld generation settings only apply when the server creates a new world. To use\nnew values on an existing server, <a href=\"/game-servers/minecraft/reset-world\">reset the world</a>.\n</p>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"level-seed\">level-seed</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/server-properties#level-seed\" aria-label=\"Link to section: level-seed\">#</a>\n</div>\n<pre><code class=\"language-properties\">level-seed=-1696067516\n</code></pre>\n<p>\nThe seed decides terrain generation. Run <code>/seed</code> in a singleplayer world to get\nits seed, then paste it here to generate the same terrain. Leave it empty for a\nrandom seed.\n</p>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"level-name\">level-name</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/server-properties#level-name\" aria-label=\"Link to section: level-name\">#</a>\n</div>\n<pre><code class=\"language-properties\">level-name=world\n</code></pre>\n<p>\nThe name of the world folder the server loads. Change it to switch between\nworlds saved in the server's root folder.\n</p>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"level-type\">level-type</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/server-properties#level-type\" aria-label=\"Link to section: level-type\">#</a>\n</div>\n<pre><code class=\"language-properties\">level-type=minecraft:normal\n</code></pre>\n<div class=\"kb-table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Table\">\n<table>\n<thead><tr><th>Value</th><th>Result</th></tr></thead>\n<tbody>\n<tr><td><code>minecraft:normal</code></td><td>Standard generation</td></tr>\n<tr><td><code>minecraft:flat</code></td><td>Superflat world</td></tr>\n<tr><td><code>minecraft:large_biomes</code></td><td>Larger biomes</td></tr>\n<tr><td><code>minecraft:amplified</code></td><td>Much taller terrain</td></tr>\n<tr><td><code>minecraft:single_biome_surface</code></td><td>One biome across the whole world</td></tr>\n</tbody>\n</table>\n</div>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"gameplay-settings\">Gameplay settings</h2>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/server-properties#gameplay-settings\" aria-label=\"Link to section: Gameplay settings\">#</a>\n</div>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"gamemode\">gamemode</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/server-properties#gamemode\" aria-label=\"Link to section: gamemode\">#</a>\n</div>\n<pre><code class=\"language-properties\">gamemode=survival\n</code></pre>\n<p>\nValues: <code>survival</code>, <code>creative</code>, <code>adventure</code>, <code>spectator</code>. This is the mode new\nplayers start in. Set <code>force-gamemode=true</code> to put every player back in this\nmode when they join.\n</p>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"difficulty\">difficulty</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/server-properties#difficulty\" aria-label=\"Link to section: difficulty\">#</a>\n</div>\n<pre><code class=\"language-properties\">difficulty=normal\n</code></pre>\n<p>Values: <code>peaceful</code>, <code>easy</code>, <code>normal</code>, <code>hard</code>.</p>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"hardcore\">hardcore</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/server-properties#hardcore\" aria-label=\"Link to section: hardcore\">#</a>\n</div>\n<pre><code class=\"language-properties\">hardcore=false\n</code></pre>\n<p>\nWhen <code>true</code>, difficulty is locked to Hard and players who die are switched to\nSpectator mode.\n</p>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"player-and-access-settings\">Player and access settings</h2>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/server-properties#player-and-access-settings\" aria-label=\"Link to section: Player and access settings\">#</a>\n</div>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"max-players\">max-players</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/server-properties#max-players\" aria-label=\"Link to section: max-players\">#</a>\n</div>\n<pre><code class=\"language-properties\">max-players=20\n</code></pre>\n<p>The maximum number of players online at once.</p>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"online-mode\">online-mode</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/server-properties#online-mode\" aria-label=\"Link to section: online-mode\">#</a>\n</div>\n<pre><code class=\"language-properties\">online-mode=true\n</code></pre>\n<p>When <code>true</code>, the server checks every player's account with Mojang.</p>\n<div class=\"markdown-alert markdown-alert-caution\">\n<p class=\"markdown-alert-title\">Caution</p>\n<p>\nKeep this <code>true</code>. With it off, anyone can join under any username, including\nyours. Set it to <code>false</code> only on a backend server behind a proxy that handles\nauthentication, as described in <a href=\"/game-servers/minecraft/velocity-proxy\">Velocity Proxy Setup</a>.\n</p>\n</div>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"white-list\">white-list</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/server-properties#white-list\" aria-label=\"Link to section: white-list\">#</a>\n</div>\n<pre><code class=\"language-properties\">white-list=true\n</code></pre>\n<p>\nEnabled by default. Only players on the whitelist can join. Add players with\n<code>whitelist add &lt;player&gt;</code>. Set <code>enforce-whitelist=true</code>\nto kick online players who\nare removed from the list.\n</p>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"protection-and-building\">Protection and building</h2>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/server-properties#protection-and-building\" aria-label=\"Link to section: Protection and building\">#</a>\n</div>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"spawn-protection\">spawn-protection</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/server-properties#spawn-protection\" aria-label=\"Link to section: spawn-protection\">#</a>\n</div>\n<pre><code class=\"language-properties\">spawn-protection=16\n</code></pre>\n<p>\nThe radius in blocks around world spawn that only operators can change. Set it\nto <code>0</code> to turn it off. It has no effect until at least one player is an operator.\n</p>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"performance-settings\">Performance settings</h2>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/server-properties#performance-settings\" aria-label=\"Link to section: Performance settings\">#</a>\n</div>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"view-distance\">view-distance</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/server-properties#view-distance\" aria-label=\"Link to section: view-distance\">#</a>\n</div>\n<pre><code class=\"language-properties\">view-distance=10\n</code></pre>\n<p>\nHow many chunks around each player the server sends. Lower values reduce\nmemory use and chunk loading work.\n</p>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"simulation-distance\">simulation-distance</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/server-properties#simulation-distance\" aria-label=\"Link to section: simulation-distance\">#</a>\n</div>\n<pre><code class=\"language-properties\">simulation-distance=10\n</code></pre>\n<p>\nHow many chunks around each player have mobs, crops, and redstone ticking.\nLower values reduce entity lag, but farms only run inside this range.\n</p>\n<div class=\"markdown-alert markdown-alert-tip\">\n<p class=\"markdown-alert-title\">Tip</p>\n<p>\nFor a laggy server, start with <code>view-distance=8</code> and <code>simulation-distance=6</code>,\nthen adjust from there.\n</p>\n</div>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"server-list-message\">Server list message</h2>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/server-properties#server-list-message\" aria-label=\"Link to section: Server list message\">#</a>\n</div>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"motd\">motd</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/server-properties#motd\" aria-label=\"Link to section: motd\">#</a>\n</div>\n<pre><code class=\"language-properties\">motd=Welcome to my server!\n</code></pre>\n<p>\nThe message shown under the server name in the multiplayer list. Use <code>\\n</code> for a\nsecond line. The <a href=\"https://mctools.org/motd-creator\">mctools.org MOTD Creator</a>\n\nbuilds color and formatting codes.\n</p>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"resource-packs\">Resource packs</h2>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/server-properties#resource-packs\" aria-label=\"Link to section: Resource packs\">#</a>\n</div>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"resource-pack\">resource-pack</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/server-properties#resource-pack\" aria-label=\"Link to section: resource-pack\">#</a>\n</div>\n<pre><code class=\"language-properties\">resource-pack=https://download.mc-packs.net/pack/example.zip\n</code></pre>\n<p>A direct download URL for the pack. Players download it when they join.</p>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"resource-pack-sha1\">resource-pack-sha1</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/server-properties#resource-pack-sha1\" aria-label=\"Link to section: resource-pack-sha1\">#</a>\n</div>\n<pre><code class=\"language-properties\">resource-pack-sha1=ae1f474756c0011f0837188b6be478da5764d495\n</code></pre>\n<p>\nThe SHA-1 hash of the pack file. Clients use it to check the download and to\nreuse a cached copy instead of downloading again.\n</p>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"require-resource-pack\">require-resource-pack</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/server-properties#require-resource-pack\" aria-label=\"Link to section: require-resource-pack\">#</a>\n</div>\n<pre><code class=\"language-properties\">require-resource-pack=false\n</code></pre>\n<p>When <code>true</code>, players who decline the pack are disconnected.</p>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"security-settings\">Security settings</h2>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/server-properties#security-settings\" aria-label=\"Link to section: Security settings\">#</a>\n</div>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"enforce-secure-profile\">enforce-secure-profile</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/server-properties#enforce-secure-profile\" aria-label=\"Link to section: enforce-secure-profile\">#</a>\n</div>\n<pre><code class=\"language-properties\">enforce-secure-profile=true\n</code></pre>\n<p>\nWhen <code>true</code>, players must have a Mojang-signed chat key to join, which chat\nreporting relies on. Some proxies and services, such as Minehut, require\n<code>false</code>.\n</p>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"allow-flight\">allow-flight</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/server-properties#allow-flight\" aria-label=\"Link to section: allow-flight\">#</a>\n</div>\n<pre><code class=\"language-properties\">allow-flight=true\n</code></pre>\n<p>\nEnabled by default on ExampleNode. Prevents false \"flying\" kicks when players use minecarts or boats.\n</p>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"settings-moved-to-game-rules\">Settings moved to game rules</h2>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/server-properties#settings-moved-to-game-rules\" aria-label=\"Link to section: Settings moved to game rules\">#</a>\n</div>\n<p>\nMinecraft 1.21.9 removed some properties from <code>server.properties</code> and replaced\nthem with game rules. Since 1.21.11, game rule names use snake_case. Set them\nwith <code>/gamerule</code>, for example <code>gamerule pvp false</code>.\n</p>\n<div class=\"kb-table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Table\">\n<table>\n<thead><tr><th>Old property</th><th>Game rule</th></tr></thead>\n<tbody>\n<tr><td><code>pvp</code></td><td><code>pvp</code></td></tr>\n<tr><td><code>enable-command-block</code></td><td><code>command_blocks_work</code></td></tr>\n<tr><td><code>allow-nether</code></td><td><code>allow_entering_nether_using_portals</code></td></tr>\n<tr><td><code>spawn-monsters</code></td><td><code>spawn_monsters</code></td></tr>\n</tbody>\n</table>\n</div>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"quick-reference\">Quick reference</h2>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/server-properties#quick-reference\" aria-label=\"Link to section: Quick reference\">#</a>\n</div>\n<div class=\"kb-table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Table\">\n<table>\n<thead><tr><th>Setting</th><th>Suggested value</th><th>Purpose</th></tr></thead>\n<tbody>\n<tr><td><code>online-mode</code></td><td><code>true</code></td><td>Account verification</td></tr>\n<tr><td><code>white-list</code></td><td><code>true</code></td><td>Only listed players can join</td></tr>\n<tr><td><code>view-distance</code></td><td><code>8-10</code></td><td>Performance</td></tr>\n<tr><td><code>simulation-distance</code></td><td><code>6-10</code></td><td>Performance</td></tr>\n<tr><td><code>spawn-protection</code></td><td><code>0-16</code></td><td>Build protection at spawn</td></tr>\n</tbody>\n</table>\n</div>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"troubleshooting\">Troubleshooting</h2>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/server-properties#troubleshooting\" aria-label=\"Link to section: Troubleshooting\">#</a>\n</div>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"a-change-has-no-effect\">A change has no effect</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/server-properties#a-change-has-no-effect\" aria-label=\"Link to section: A change has no effect\">#</a>\n</div>\n<p>\nRestart the server after saving. If a world generation setting still has no\neffect, the world already exists. Reset the world to apply it.\n</p>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"the-file-resets-after-a-restart\">The file resets after a restart</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/server-properties#the-file-resets-after-a-restart\" aria-label=\"Link to section: The file resets after a restart\">#</a>\n</div>\n<p>\nCheck for a startup variable on the <strong>Startup</strong> page that controls the same\nsetting. Startup variables are written to the file when the server starts.\n</p>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"related-guides\">Related guides</h2>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/server-properties#related-guides\" aria-label=\"Link to section: Related guides\">#</a>\n</div>\n<ul>\n<li><a href=\"/game-servers/minecraft/commands\">Server Commands</a></li>\n<li><a href=\"/game-servers/minecraft/reset-world\">Resetting a World</a></li>\n<li><a href=\"/game-servers/minecraft/diagnosing-lag\">Diagnosing Server Lag</a></li>\n</ul>\n"
+  },
+  {
+   "route": "/game-servers/minecraft/server-software",
+   "view": {
+    "breadcrumbs": [
+     "Home /",
+     "Game Servers /game-servers",
+     "Minecraft /game-servers/minecraft",
+     "Choosing Minecraft Server Software"
+    ],
+    "neighbors": [
+     "previous Minecraft Server Guides /game-servers/minecraft",
+     "next Configuring server.properties /game-servers/minecraft/server-properties"
+    ]
+   }
+  },
+  {
+   "route": "/game-servers/minecraft/velocity-proxy",
+   "view": {
+    "header": [],
+    "details": [
+     "3 min read",
+     "Robin Miller"
+    ],
+    "contents": [
+     "Before you start #before-you-start",
+     "Configure the proxy #configure-the-proxy",
+     "Configure each Paper backend #configure-each-paper-backend",
+     "Fabric and other modded backends #fabric-and-other-modded-backends",
+     "Bedrock players #bedrock-players",
+     "Verify #verify",
+     "Useful proxy plugins #useful-proxy-plugins",
+     "Troubleshooting #troubleshooting",
+     "  \"If you wish to use IP forwarding, please enable it in your BungeeCord config as well!\" #if-you-wish-to-use-ip-forwarding-please-enable-it-in-your-bungeecord-config-as-well",
+     "  \"Unable to verify player details\" #unable-to-verify-player-details",
+     "  Players can't switch servers #players-cant-switch-servers",
+     "  High latency between servers #high-latency-between-servers",
+     "Related guides #related-guides"
+    ],
+    "breadcrumbs": [
+     "Home /",
+     "Game Servers /game-servers",
+     "Minecraft /game-servers/minecraft",
+     "Velocity Proxy Setup"
+    ],
+    "neighbors": [
+     "previous MySQL Databases /game-servers/minecraft/mysql-database",
+     "next Proxy Software Comparison /game-servers/minecraft/proxy-comparison"
+    ]
+   },
+   "article": "\n<h1 id=\"velocity-proxy-setup\">Velocity Proxy Setup</h1>\n<p>\n<a href=\"https://papermc.io/software/velocity\">Velocity</a> is a proxy that puts several\nMinecraft servers behind one address. Players connect to the proxy and move\nbetween backend servers, such as a lobby and a survival world, with <code>/server</code>\n\nand without disconnecting. Set one up when you run more than one server and want\nplayers to share a single address.\n</p>\n<pre><code class=\"language-text\">Players\n   |\n   v\n[Velocity proxy] ----+---- [Lobby server]\n                     |\n                     +---- [Survival server]\n                     |\n                     +---- [Creative server]\n</code></pre>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"before-you-start\">Before you start</h2>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/velocity-proxy#before-you-start\" aria-label=\"Link to section: Before you start\">#</a>\n</div>\n<ul>\n<li>\nTwo or more backend servers running Paper or a Paper fork, or Fabric with a\nforwarding mod (see below).\n</li>\n<li>A Velocity proxy server (contact ExampleNode support to provision one).</li>\n<li>\nThe address and port of each backend server, from that server's <strong>Console</strong>\nor <strong>Network</strong> page in the server panel.\n</li>\n</ul>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"configure-the-proxy\">Configure the proxy</h2>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/velocity-proxy#configure-the-proxy\" aria-label=\"Link to section: Configure the proxy\">#</a>\n</div>\n<ol>\n<li><p>In the server panel, open the proxy server and go to <strong>Files</strong>.</p></li>\n<li><p>Open <code>velocity.toml</code>.</p></li>\n<li>\n<p>Set modern forwarding:</p><pre><code class=\"language-toml\">player-info-forwarding-mode = \"modern\"\n</code></pre>\n</li>\n<li>\n<p>List your backend servers in the <code>[servers]</code> section, and set which server\nplayers join first with <code>try</code>:</p><pre><code class=\"language-toml\">[servers]\nlobby = \"LOBBY_HOST_FROM_PANEL:LOBBY_PORT_FROM_PANEL\"\nsurvival = \"SURVIVAL_HOST_FROM_PANEL:SURVIVAL_PORT_FROM_PANEL\"\ncreative = \"CREATIVE_HOST_FROM_PANEL:CREATIVE_PORT_FROM_PANEL\"\n\ntry = [\"lobby\"]\n</code></pre><p>Replace each placeholder with the host and port shown for that backend\nserver. Don't copy an address from another account or an example.</p>\n</li>\n<li>\n<p>Open <code>forwarding.secret</code> and copy its contents. Backend servers use this\nsecret to confirm that connections come from your proxy.</p>\n</li>\n<li><p>Save the files and restart the proxy.</p></li>\n</ol>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"configure-each-paper-backend\">Configure each Paper backend</h2>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/velocity-proxy#configure-each-paper-backend\" aria-label=\"Link to section: Configure each Paper backend\">#</a>\n</div>\n<p>Repeat these steps on every backend server.</p>\n<ol>\n<li><p>Stop the server.</p></li>\n<li>\n<p>In <code>server.properties</code>, set:</p><pre><code class=\"language-properties\">online-mode=false\nnetwork-compression-threshold=-1\n</code></pre><p>The proxy authenticates players, and it handles compression, so the backend\ndoesn't need to.</p>\n</li>\n<li>\n<p>In <code>spigot.yml</code>, make sure BungeeCord forwarding is off:</p><pre><code class=\"language-yaml\">settings:\n  bungeecord: false\n</code></pre>\n</li>\n<li>\n<p>In <code>config/paper-global.yml</code>, turn on Velocity forwarding and paste the\nsecret:</p><pre><code class=\"language-yaml\">proxies:\n  velocity:\n    enabled: true\n    online-mode: true\n    secret: \"paste-your-forwarding-secret-here\"\n</code></pre><p>Set <code>online-mode</code> here to the same value as <code>online-mode</code> in\n<code>velocity.toml</code>.</p>\n</li>\n<li><p>Start the server.</p></li>\n</ol>\n<div class=\"markdown-alert markdown-alert-important\">\n<p class=\"markdown-alert-title\">Important</p>\n<p>\nWith modern forwarding on, a backend rejects players who connect to it\ndirectly instead of through the proxy. Keep the forwarding secret private.\nAnyone who has it can connect to your backends as any player.\n</p>\n</div>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"fabric-and-other-modded-backends\">Fabric and other modded backends</h2>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/velocity-proxy#fabric-and-other-modded-backends\" aria-label=\"Link to section: Fabric and other modded backends\">#</a>\n</div>\n<p>\nFabric servers need <a href=\"https://modrinth.com/mod/fabricproxy-lite\">FabricProxy-Lite</a>\nand <a href=\"https://modrinth.com/mod/fabric-api\">Fabric API</a>. Set <code>online-mode=false</code>\nin\n<code>server.properties</code> and put the forwarding secret in FabricProxy-Lite's config\nfile. Forge and NeoForge need a mod that supports Velocity modern forwarding\nfor your Minecraft version.\n</p>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"bedrock-players\">Bedrock players</h2>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/velocity-proxy#bedrock-players\" aria-label=\"Link to section: Bedrock players\">#</a>\n</div>\n<p>Run Geyser on the proxy instead of on each backend:</p>\n<ol>\n<li>Remove Geyser and Floodgate from the backend servers.</li>\n<li>\nInstall the Velocity builds of <a href=\"https://geysermc.org/download\">Geyser and Floodgate</a>\non the proxy.\n</li>\n<li>\nIf you use Floodgate, copy its <code>key.pem</code> from the proxy to the Floodgate\nfolder on each backend that runs Floodgate.\n</li>\n</ol>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"verify\">Verify</h2>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/velocity-proxy#verify\" aria-label=\"Link to section: Verify\">#</a>\n</div>\n<ol>\n<li>Start the proxy and all backends.</li>\n<li>Connect to the proxy's address. You should land on the <code>try</code> server.</li>\n<li>Run <code>/server survival</code> to switch servers.</li>\n</ol>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"useful-proxy-plugins\">Useful proxy plugins</h2>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/velocity-proxy#useful-proxy-plugins\" aria-label=\"Link to section: Useful proxy plugins\">#</a>\n</div>\n<p>\n<a href=\"https://luckperms.net/\">LuckPerms</a> runs on Velocity and on Paper, and can share\npermissions across the network when every server uses the same MySQL database.\nSee <a href=\"/game-servers/minecraft/mysql-database\">MySQL Databases</a>.\n</p>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"troubleshooting\">Troubleshooting</h2>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/velocity-proxy#troubleshooting\" aria-label=\"Link to section: Troubleshooting\">#</a>\n</div>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"if-you-wish-to-use-ip-forwarding-please-enable-it-in-your-bungeecord-config-as-well\">\"If you wish to use IP forwarding, please enable it in your BungeeCord config as well!\"</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/velocity-proxy#if-you-wish-to-use-ip-forwarding-please-enable-it-in-your-bungeecord-config-as-well\" aria-label=\"Link to section: &quot;If you wish to use IP forwarding, please enable it in your BungeeCord config as well!&quot;\">#</a>\n</div>\n<p>\nThe backend expects BungeeCord forwarding. Set <code>bungeecord: false</code> in\n<code>spigot.yml</code> and <code>proxies.velocity.enabled: true</code> in \n<code>config/paper-global.yml</code>.\n</p>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"unable-to-verify-player-details\">\"Unable to verify player details\"</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/velocity-proxy#unable-to-verify-player-details\" aria-label=\"Link to section: &quot;Unable to verify player details&quot;\">#</a>\n</div>\n<p>\nThe secret on the backend doesn't match <code>forwarding.secret</code> on the proxy, or the\nproxy isn't using <code>modern</code> forwarding. Copy the secret again and restart both.\n</p>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"players-cant-switch-servers\">Players can't switch servers</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/velocity-proxy#players-cant-switch-servers\" aria-label=\"Link to section: Players can't switch servers\">#</a>\n</div>\n<ul>\n<li>Check that the names after <code>/server</code> match the names in <code>[servers]</code>.</li>\n<li>Check that the backend is running and its host and port are correct.</li>\n<li>Read the proxy console for the connection error.</li>\n</ul>\n<div class=\"kb-heading kb-heading-h3\">\n<h3 id=\"high-latency-between-servers\">High latency between servers</h3>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/velocity-proxy#high-latency-between-servers\" aria-label=\"Link to section: High latency between servers\">#</a>\n</div>\n<p>\nUse the backend host and port values shown in the server panel. Backends far\nfrom the proxy add their latency to every player connection.\n</p>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"related-guides\">Related guides</h2>\n<a class=\"kb-heading-anchor\" href=\"/game-servers/minecraft/velocity-proxy#related-guides\" aria-label=\"Link to section: Related guides\">#</a>\n</div>\n<ul>\n<li><a href=\"/game-servers/minecraft/proxy-comparison\">Proxy Software Comparison</a></li>\n<li><a href=\"/game-servers/minecraft/mysql-database\">MySQL Databases</a></li>\n</ul>\n"
+  },
+  {
+   "route": "/getting-started/account-creation",
+   "view": {
+    "breadcrumbs": [
+     "Home /",
+     "Getting Started /getting-started",
+     "Creating Your Account"
+    ],
+    "neighbors": [
+     "previous Getting Started /getting-started",
+     "next Choosing a Plan /getting-started/choosing-a-plan"
+    ]
+   }
+  },
+  {
+   "route": "/getting-started/choosing-a-plan",
+   "view": {
+    "header": [],
+    "details": [
+     "2 min read",
+     "Robin Miller"
+    ],
+    "contents": [
+     "Plan comparison #plan-comparison",
+     "Starting plan by game #starting-plan-by-game",
+     "Locations #locations",
+     "Before ordering #before-ordering"
+    ],
+    "breadcrumbs": [
+     "Home /",
+     "Getting Started /getting-started",
+     "Choosing a Plan"
+    ],
+    "neighbors": [
+     "previous Creating Your Account /getting-started/account-creation",
+     "next Creating Your First Server /getting-started/first-server"
+    ]
+   },
+   "article": "\n<h1 id=\"choosing-a-plan\">Choosing a Plan</h1>\n<p>\nEvery game server plan runs any game in the supported catalog. Plans differ in\nmemory, CPU, storage, and a few extras. The billing portal shows the current\nprice before you pay.\n</p>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"plan-comparison\">Plan comparison</h2>\n<a class=\"kb-heading-anchor\" href=\"/getting-started/choosing-a-plan#plan-comparison\" aria-label=\"Link to section: Plan comparison\">#</a>\n</div>\n<div class=\"kb-table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Table\">\n<table>\n<thead><tr><th>Feature</th><th>Starter</th><th>Standard</th><th>Performance</th><th>Enterprise</th></tr></thead>\n<tbody>\n<tr><td>RAM</td><td>2 GB</td><td>4 GB</td><td>8 GB</td><td>16 GB</td></tr>\n<tr><td>CPU</td><td>1 vCPU</td><td>2 vCPU</td><td>4 vCPU</td><td>8 vCPU</td></tr>\n<tr><td>Storage</td><td>15 GB NVMe</td><td>30 GB NVMe</td><td>60 GB NVMe</td><td>120 GB NVMe</td></tr>\n<tr><td>Player guidance</td><td>~10</td><td>~25</td><td>~50</td><td>100+</td></tr>\n<tr><td>Price</td><td>$4.99/mo</td><td>$9.99/mo</td><td>$19.99/mo</td><td>$39.99/mo</td></tr>\n</tbody>\n</table>\n</div>\n<p>\nAll plans include DDoS protection, backup controls, and the Pterodactyl game\npanel. Standard adds a custom subdomain. Performance adds a custom domain and a\nMySQL database. Enterprise adds a custom domain, unlimited MySQL databases, a\ndedicated IP, and priority support.\n</p>\n<p>\nPlayer counts are estimates for an unmodded server. Mods, large or old worlds,\nand high entity counts use more memory, so size up if you plan to run them.\n</p>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"starting-plan-by-game\">Starting plan by game</h2>\n<a class=\"kb-heading-anchor\" href=\"/getting-started/choosing-a-plan#starting-plan-by-game\" aria-label=\"Link to section: Starting plan by game\">#</a>\n</div>\n<div class=\"kb-table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Table\">\n<table>\n<thead><tr><th>Starting plan</th><th>Games</th></tr></thead>\n<tbody>\n<tr><td>Starter</td><td>Terraria, Unturned, Quake Live</td></tr>\n<tr>\n<td>Standard</td>\n<td>Minecraft, Valheim, Project Zomboid, Garry's Mod, Rising Storm 2: Vietnam, Farming Simulator</td>\n</tr>\n<tr>\n<td>Performance</td>\n<td>\nHytale, Enshrouded, Factorio, Rust, 7 Days to Die, Conan Exiles, V Rising, Palworld, Counter-Strike 2, Satisfactory\n</td>\n</tr>\n<tr><td>Enterprise</td><td>ARK: Survival Evolved, ARK: Survival Ascended</td></tr>\n</tbody>\n</table>\n</div>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"locations\">Locations</h2>\n<a class=\"kb-heading-anchor\" href=\"/getting-started/choosing-a-plan#locations\" aria-label=\"Link to section: Locations\">#</a>\n</div>\n<div class=\"kb-table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Table\">\n<table>\n<thead><tr><th>Location</th><th>Region</th><th>Endpoint</th></tr></thead>\n<tbody>\n<tr><td>Los Angeles</td><td>Western US</td><td>lax-game-01.example.com</td></tr>\n<tr><td>Buffalo</td><td>Eastern US</td><td>buf-game-01.example.com</td></tr>\n</tbody>\n</table>\n</div>\n<p>Pick the location closest to most of your players.</p>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"before-ordering\">Before ordering</h2>\n<a class=\"kb-heading-anchor\" href=\"/getting-started/choosing-a-plan#before-ordering\" aria-label=\"Link to section: Before ordering\">#</a>\n</div>\n<ol>\n<li>Find your game in the table above.</li>\n<li>Compare RAM, CPU, storage, and player guidance against your player count and mods.</li>\n<li>Check the price and order details in the billing portal.</li>\n<li>If you are unsure which plan fits, open a ticket before ordering.</li>\n</ol>\n<p>Next: <a href=\"/getting-started/first-server\">create your first server</a>.</p>\n"
+  },
+  {
+   "route": "/getting-started/dashboard-overview",
+   "view": {
+    "breadcrumbs": [
+     "Home /",
+     "Getting Started /getting-started",
+     "Dashboard Overview"
+    ],
+    "neighbors": [
+     "previous Creating Your First Server /getting-started/first-server",
+     "next Game Servers /game-servers"
+    ]
+   }
+  },
+  {
+   "route": "/getting-started/first-server",
+   "view": {
+    "breadcrumbs": [
+     "Home /",
+     "Getting Started /getting-started",
+     "Creating Your First Server"
+    ],
+    "neighbors": [
+     "previous Choosing a Plan /getting-started/choosing-a-plan",
+     "next Dashboard Overview /getting-started/dashboard-overview"
+    ]
+   }
+  },
+  {
+   "route": "/getting-started",
+   "view": {
+    "breadcrumbs": [
+     "Home /",
+     "Getting Started"
+    ],
+    "neighbors": [
+     "previous ExampleNode Docs /",
+     "next Creating Your Account /getting-started/account-creation"
+    ]
+   }
+  },
+  {
+   "route": "/",
+   "view": {
+    "header": [],
+    "details": [],
+    "contents": [
+     "Sections #sections",
+     "Where things live #where-things-live",
+     "Support #support"
+    ],
+    "breadcrumbs": [],
+    "neighbors": [],
+    "sidebar": [
+     "Home / current",
+     "open Getting Started",
+     "  Overview /getting-started \"Getting Started overview\"",
+     "  Creating Your Account /getting-started/account-creation",
+     "  Choosing a Plan /getting-started/choosing-a-plan",
+     "  Creating Your First Server /getting-started/first-server",
+     "  Dashboard Overview /getting-started/dashboard-overview",
+     "open Game Servers",
+     "  Overview /game-servers \"Game Servers overview\"",
+     "  closed Minecraft",
+     "    Overview /game-servers/minecraft \"Minecraft overview\"",
+     "    Choosing Minecraft Server Software /game-servers/minecraft/server-software",
+     "    Configuring server.properties /game-servers/minecraft/server-properties",
+     "    Minecraft Server Commands Reference /game-servers/minecraft/commands",
+     "    Adding Datapacks /game-servers/minecraft/datapacks",
+     "    Reset Your World /game-servers/minecraft/reset-world",
+     "    Pre-generate Your World with Chunky /game-servers/minecraft/chunky",
+     "    Diagnosing Server Lag /game-servers/minecraft/diagnosing-lag",
+     "    Changing Software or Version /game-servers/minecraft/change-version",
+     "    MySQL Databases /game-servers/minecraft/mysql-database",
+     "    Velocity Proxy Setup /game-servers/minecraft/velocity-proxy",
+     "    Proxy Software Comparison /game-servers/minecraft/proxy-comparison",
+     "    Connect to Minehut /game-servers/minecraft/minehut",
+     "    Anticheat Options /game-servers/minecraft/anticheat",
+     "open Billing",
+     "  Overview /billing \"Billing overview\"",
+     "  Payment Methods /billing/payment-methods",
+     "  Managing Subscriptions /billing/subscriptions",
+     "  Invoices /billing/invoices",
+     "  Upgrades and Downgrades /billing/plan-changes",
+     "  Refunds /billing/refunds"
+    ]
+   },
+   "article": "\n<h1 id=\"examplenode-docs\">ExampleNode Docs</h1>\n<p>\nExampleNode game servers run on a Pterodactyl-based game panel. Orders,\ninvoices, and support tickets live in a separate billing portal. These guides\ncover both.\n</p>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"sections\">Sections</h2>\n<a class=\"kb-heading-anchor\" href=\"/#sections\" aria-label=\"Link to section: Sections\">#</a>\n</div>\n<ul class=\"kb-section-index\">\n<li class=\"kb-section-index-item\">\n<h3 class=\"kb-section-index-title\"><a href=\"/getting-started\">Getting Started</a></h3><p class=\"kb-section-index-count\">4 guides</p><p class=\"kb-section-index-description\">Create an account, choose a plan, and set up your first ExampleNode game server.</p><ul class=\"kb-section-index-pages\"><li><a href=\"/getting-started/account-creation\">Creating Your Account</a></li><li><a href=\"/getting-started/choosing-a-plan\">Choosing a Plan</a></li><li><a href=\"/getting-started/first-server\">Creating Your First Server</a></li><li><a href=\"/getting-started/dashboard-overview\">Dashboard Overview</a></li></ul>\n</li>\n<li class=\"kb-section-index-item\">\n<h3 class=\"kb-section-index-title\"><a href=\"/game-servers\">Game Servers</a></h3><p class=\"kb-section-index-count\">13 guides</p><p class=\"kb-section-index-description\">Setup and configuration guides for games in the ExampleNode catalog.</p><ul class=\"kb-section-index-pages\"><li><a href=\"/game-servers/minecraft/server-software\">Choosing Minecraft Server Software</a></li><li><a href=\"/game-servers/minecraft/server-properties\">Configuring server.properties</a></li><li><a href=\"/game-servers/minecraft/commands\">Minecraft Server Commands Reference</a></li><li><a href=\"/game-servers/minecraft/datapacks\">Adding Datapacks</a></li><li><a class=\"kb-section-index-all\" href=\"/game-servers/minecraft\">All 13 Minecraft guides</a></li></ul>\n</li>\n<li class=\"kb-section-index-item\">\n<h3 class=\"kb-section-index-title\"><a href=\"/billing\">Billing</a></h3><p class=\"kb-section-index-count\">5 guides</p><p class=\"kb-section-index-description\">Where to manage payments, subscriptions, invoices, plan changes, and refunds.</p><ul class=\"kb-section-index-pages\"><li><a href=\"/billing/payment-methods\">Payment Methods</a></li><li><a href=\"/billing/subscriptions\">Managing Subscriptions</a></li><li><a href=\"/billing/invoices\">Invoices</a></li><li><a href=\"/billing/plan-changes\">Upgrades and Downgrades</a></li><li><a href=\"/billing/refunds\">Refunds</a></li></ul>\n</li>\n</ul>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"where-things-live\">Where things live</h2>\n<a class=\"kb-heading-anchor\" href=\"/#where-things-live\" aria-label=\"Link to section: Where things live\">#</a>\n</div>\n<div class=\"kb-table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Table\">\n<table>\n<thead><tr><th>Site</th><th>Use it for</th></tr></thead>\n<tbody>\n<tr>\n<td><a href=\"https://billing.example.com\">billing.example.com</a></td>\n<td>Account details, orders, invoices, payment methods, support tickets</td>\n</tr>\n<tr>\n<td><a href=\"https://panel.example.com\">panel.example.com</a></td>\n<td>Server console, files, startup settings, backups, schedules</td>\n</tr>\n<tr>\n<td><a href=\"https://example.com/status\">example.com/status</a></td>\n<td>Current service status</td>\n</tr>\n</tbody>\n</table>\n</div>\n<div class=\"kb-heading kb-heading-h2\">\n<h2 id=\"support\">Support</h2>\n<a class=\"kb-heading-anchor\" href=\"/#support\" aria-label=\"Link to section: Support\">#</a>\n</div>\n<p>\nOpen a ticket from the <a href=\"https://billing.example.com/submitticket.php\">billing portal</a>\nor email <a href=\"mailto:support@example.net\">support@example.net</a>. Include the server name and what the console\nshows.\n</p>\n"
+  }
+ ]
+}

@@ -1,73 +1,25 @@
 ---
 title: Search
-description: Runtime search behavior and generated search-index.json
+description: What the search field finds and in which order
 icon: search
-order: 5
-tags:
-  - features
-  - search
-  - reference
+order: 6
 ---
 
-Arcane Lexicon has two related search outputs:
+A search starts with the second letter and shows at most ten pages. A page is a result if it has every word of the query in its title, its description or the beginning of its text.
 
-1. Runtime UI search (client-side, instant).
-2. Optional generated `web/search-index.json` for external consumers.
+Titles that start with the query come first. Titles that contain it follow, then titles that contain all its words, then the remaining pages. Inside each group, pages are sorted by address.
 
-## Runtime UI Search
+## The index file
 
-The built-in UI search is initialized from rendered sidebar links (`.sidebar-link`).
+`arcane_lexicon serve` and `build` write `web/search-index.json`, and the browser loads it when a reader moves to the search field. If the file is missing, the search finds pages by their titles only.
 
-Current behavior:
-- Case-insensitive substring matching.
-- Minimum query length: `2`.
-- Maximum shown results: `10`.
-- Categories inferred from URL path segments.
-- Keyboard shortcuts:
-  - `Cmd/Ctrl + K` focuses search.
-  - `Escape` closes results.
-  - `ArrowUp` / `ArrowDown` navigates result list.
-  - `Enter` opens selected (or first) result.
-
-## Configuration
+Another tool can write the file as well:
 
 ```dart
-SiteConfig(
-  name: 'My Docs',
-  searchEnabled: true,
-)
+final LexiconBook book = compileBook(Directory('content'));
+File('web/search-index.json').writeAsStringSync(
+  encodeSearchIndex(book.searchIndex),
+);
 ```
 
-When `searchEnabled` is `false`, search input is not rendered.
-
-## Generated `search-index.json`
-
-`KnowledgeBaseApp.create()` can generate a search index file at build time.
-
-```dart
-await KnowledgeBaseApp.create(
-  config: config,
-  stylesheet: stylesheet,
-  generateSearchIndex: true, // default
-)
-```
-
-Generated file:
-- `web/search-index.json`
-
-Entry payload includes:
-- `title`
-- `path`
-- `category`
-- `description` (when available)
-- `keywords` (tags/path-derived)
-- `excerpt` (truncated Markdown text; link labels and emphasized words are preserved without their formatting)
-- `icon`
-
-This file is useful for external search integrations or custom client search implementations.
-
-## Notes
-
-- Runtime UI search currently uses sidebar-derived entries, not the generated JSON file.
-- Hidden/draft pages are excluded from manifest-driven search index generation.
-
+Pages with `draft: true` or `hidden: true` are not in the index.

@@ -1,37 +1,22 @@
 ---
-title: Code Blocks
-description: Syntax highlighting for multiple languages
+title: Code blocks
+description: Highlighted code with a copy button
 icon: code
 order: 3
-tags:
-  - code
-  - syntax-highlighting
-  - markdown
-author: Arcane Arts
-date: 2025-01-11
 ---
 
-Code blocks are automatically syntax highlighted using the bundled Highlight.js 11.12.0 assets. Hover over any code block to see the **copy button** in the top-right corner.
-
-> [!TIP]
-> Click the copy icon to copy code to your clipboard. The icon changes to a checkmark for 2 seconds to confirm.
+Lexicon highlights code when it builds the site, so the colors are there without a script. The button in the corner of a block copies its code.
 
 ## Dart
 
 ```dart
-import 'package:arcane_jaspr/arcane_jaspr.dart';
-import 'package:arcane_jaspr/html.dart' show ArcaneDiv;
+class Greeting extends StatelessWidget {
+  final String name;
 
-class Example extends StatelessWidget {
-  final String title;
-
-  const Example({required this.title});
+  const Greeting(this.name, {super.key});
 
   @override
-  Widget build(BuildContext context) => ArcaneDiv(
-    classes: const <String>['example'],
-    children: [Text(title)],
-  );
+  Widget build(BuildContext context) => StyledBox.text('Hello, $name');
 }
 ```
 
@@ -48,36 +33,25 @@ function greet(name) {
 
 ```yaml
 dependencies:
-  arcane_lexicon:
-    git:
-      url: https://github.com/ArcaneArts/arcane_lexicon
+  arcane_lexicon: ^5.0.0
 ```
 
 ## Bash
 
 ```bash
-cd example && jaspr serve
+cd my_docs && dart run arcane_lexicon serve
 ```
 
 ## JSON
 
 ```json
 {
-  "name": "arcane_lexicon",
-  "version": "1.0.0",
-  "dependencies": {}
+  "title": "Guide",
+  "order": 1,
+  "collapsed": false
 }
 ```
 
-## Supported Languages
+## Languages
 
-- Dart
-- JavaScript / TypeScript
-- YAML
-- JSON
-- Bash / Shell
-- HTML
-- CSS
-- Markdown
-
-The site serves Highlight.js and the configured language grammars from its own origin. Pages without code blocks skip those requests. Set `SiteConfig.highlightLanguages` to the extra grammar names your content uses.
+Bash, CSS, Dart, HTML, INI, JavaScript, JSON, Markdown, properties, TOML, TypeScript, XML and YAML. Code in other languages stays plain.

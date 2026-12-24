@@ -1,51 +1,20 @@
 ---
 title: Arcane Lexicon
-description: Transform markdown directories into documentation sites
-order: 0
+description: Documentation websites from Markdown files
 ---
 
-**Arcane Lexicon** transforms markdown content into a documentation site with generated navigation, rich markdown components, and one-line theming.
+# Arcane Lexicon
 
-## Quick Start
+Lexicon reads a folder of Markdown files and writes a documentation website: static pages with a sidebar, search, highlighted code and links between neighbors. The same pages run in Flutter apps.
 
-```dart
-import 'package:arcane_lexicon/arcane_lexicon.dart' hide runApp;
-
-void main() async {
-  Jaspr.initializeApp(options: defaultServerOptions);
-
-  runApp(
-    await KnowledgeBaseApp.create(
-      config: const SiteConfig(
-        name: 'My Docs',
-        contentDirectory: 'content',
-        githubUrl: 'https://github.com/your/repo',
-      ),
-      stylesheet: const ShadcnStylesheet(theme: ShadcnTheme.midnight),
-    ),
-  );
-}
+```bash
+dart pub global activate arcane_lexicon
+arcane_lexicon create my_docs
+cd my_docs
+dart pub get
+dart run arcane_lexicon serve
 ```
 
-## Current Built-In Capabilities
+This website is the `example` folder of the package.
 
-- Auto-generated navigation from folder structure.
-- Top/bottom navigation bar modes.
-- Footer previous/next navigation with global and per-page toggles.
-- Callout markdown + callout tag components.
-- Rich markdown components (cards, steps, fields, tree, colors, tabs, and more).
-- Syntax highlighting and code-copy buttons.
-- Media embed extension (`@[youtube]`, `@[video]`, `@[image]`, etc.).
-- Reading time and metadata row rendering.
-- Optional generated `web/search-index.json` for external search integrations.
-
-## Explore Documentation
-
-| Section | Description |
-|---------|-------------|
-| [Guide](/guide) | Setup and workflow guides |
-| [Features](/features) | Visual behavior and component showcases |
-| [Reference](/reference) | API and implementation reference |
-
-> [!TIP]
-> Start with [Installation](/guide/basics/installation), then review [Rich Markdown Blocks](/features/rich-markdown).
+<SectionIndex />

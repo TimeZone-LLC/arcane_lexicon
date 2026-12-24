@@ -1,78 +1,28 @@
 ---
 title: Navigation
-description: Sidebar, top/bottom nav bar, breadcrumbs, and page navigation
+description: Sidebar, breadcrumbs, contents list and neighbors
 icon: compass
 order: 1
-tags:
-  - navigation
-  - organization
-author: Arcane Arts
-date: 2026-03-03
 ---
 
-Arcane Lexicon navigation is generated from the content tree and section configs.
+Lexicon builds the navigation from the folders in `content/`.
 
-## Sidebar Navigation
+## Sidebar
 
-- Built from folders/files in `contentDirectory`.
-- Controlled with `_section.json5` or `_section.yaml`.
-- Supports section collapse memory via localStorage.
-- Supports one built-in Lucide icon name for each section or page icon.
+Folders are sections. A reader can fold them, and the browser remembers which ones are open. The section of the current page opens by itself. On screens up to 900 px wide, the sidebar is a drawer behind the menu button.
 
-## Top/Bottom Navigation Bar
+`_section.json5` sets the title, icon and order of a section. See [Section configuration](/reference/section-config).
 
-Global top bar behavior:
+## Contents list
 
-```dart
-SiteConfig(
-  name: 'My Docs',
-  navigationBarEnabled: true,
-  navigationBarPosition: KBNavigationBarPosition.top, // or bottom
-)
-```
+Windows from 1201 px have a list of the headings beside the text. It marks the heading that the reader has scrolled to.
 
-Includes:
-- Brand/home link
-- Header links
-- Search (when enabled)
-- Theme toggle (when enabled)
-- GitHub link (when configured)
+## Neighbors
 
-## Breadcrumbs
-
-Breadcrumbs are generated from the current URL path and rendered above page content.
-
-## Footer Prev/Next Navigation
-
-`KBPageNav` is rendered by default and follows manifest order of visible pages.
-
-Global toggle:
-
-```dart
-SiteConfig(
-  name: 'My Docs',
-  pageNavEnabled: true,
-)
-```
-
-Per-page override:
+The end of a page links to the previous and the next one in the order of the sidebar. Turn this off for a page in its frontmatter, or for the site with `pageNav: false` in `LexiconSite`:
 
 ```yaml
 ---
-layout: kb
 pageNav: false
 ---
 ```
-
-## TOC Panel
-
-Right-side TOC is enabled by:
-
-```dart
-SiteConfig(
-  name: 'My Docs',
-  tocEnabled: true,
-)
-```
-
-It tracks heading anchors and highlights the active section during scroll.
